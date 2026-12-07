@@ -29,6 +29,9 @@ export interface SiteDictionary {
     viewWorkCta: string;
     contactCta: string;
     featuredEyebrow: string;
+    workspaceEyebrow: string;
+    workspaceTitle: string;
+    workspaceAlt: string;
   };
   projects: {
     eyebrow: string;
@@ -174,6 +177,9 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       viewWorkCta: 'View Work',
       contactCta: 'Contact',
       featuredEyebrow: 'Featured Case Study',
+      workspaceEyebrow: '25+ Years · Systems & Applied AI',
+      workspaceTitle: 'From 24x7 Aviation Core to Autonomous AI Agents',
+      workspaceAlt: 'Senior software architect working at a dual-display engineering desk with architectural topology schematics and design notebook',
     },
     projects: {
       eyebrow: 'Selected Engineering Work',
@@ -334,6 +340,9 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       viewWorkCta: 'Voir les projets',
       contactCta: 'Prendre contact',
       featuredEyebrow: 'Étude de cas à la une',
+      workspaceEyebrow: '25+ ans · Systèmes & IA Appliquée',
+      workspaceTitle: 'Des systèmes aériens 24h/24 aux agents IA autonomes',
+      workspaceAlt: 'Architecte logiciel senior travaillant à son bureau devant un écran affichant une topologie système et des schémas d’architecture',
     },
     projects: {
       eyebrow: 'Réalisations sélectionnées',

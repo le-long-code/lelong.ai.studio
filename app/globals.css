@@ -21,3 +21,37 @@
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
+
+@keyframes svg-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-svg-flow {
+  animation: svg-flow 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-svg-flow {
+    animation: none;
+  }
+}
+
+.hero-atmospheric-glow {
+  background-image:
+    radial-gradient(60% 55% at 18% 8%, rgba(79, 70, 229, 0.09), transparent 70%),
+    radial-gradient(50% 45% at 86% 12%, rgba(6, 182, 212, 0.08), transparent 72%),
+    radial-gradient(45% 40% at 55% 88%, rgba(16, 185, 129, 0.05), transparent 75%);
+}
+
+.dark .hero-atmospheric-glow {
+  background-image:
+    radial-gradient(60% 55% at 18% 8%, rgba(79, 70, 229, 0.16), transparent 70%),
+    radial-gradient(50% 45% at 86% 12%, rgba(6, 182, 212, 0.13), transparent 72%),
+    radial-gradient(45% 40% at 55% 88%, rgba(217, 119, 6, 0.08), transparent 75%);
+}
+

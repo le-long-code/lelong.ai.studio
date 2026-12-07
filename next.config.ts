@@ -38,9 +38,7 @@ export default function createNextConfig(phase: string): NextConfig {
       ];
     },
     images: {
-      dangerouslyAllowSVG: true,
-      contentDispositionType: 'attachment',
-      contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+      contentDispositionType: 'inline',
       remotePatterns: [
         {
           protocol: 'https',

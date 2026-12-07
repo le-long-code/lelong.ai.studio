@@ -1,12 +1,14 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, MessageSquare } from 'lucide-react';
+import ResilientImage from '@/components/ResilientImage';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
+import AnimatedProjectDiagram from '@/components/AnimatedProjectDiagram';
 import { getAdjacentProjects, type ProjectItem } from '@/lib/portfolio';
 import { getDictionary, getHomeHref, getProjectHref, type Locale } from '@/lib/i18n';
 import { buildCanonicalUrl } from '@/lib/site';
+import { getProjectAccent } from '@/lib/theme-accents';
 
 interface ProjectCaseStudyViewProps {
   project: ProjectItem;
@@ -22,6 +24,7 @@ export default function ProjectCaseStudyView({
   const { prev, next } = getAdjacentProjects(project.slug, locale);
   const canonicalUrl = buildCanonicalUrl(getProjectHref(project.slug, locale));
   const homeCanonicalUrl = buildCanonicalUrl(homeHref);
+  const accent = getProjectAccent(project.slug, project.category);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -97,7 +100,7 @@ export default function ProjectCaseStudyView({
 
           <header className="mt-8 border-b border-zinc-200 pb-8 dark:border-zinc-800">
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              <span className="font-medium text-blue-600 dark:text-blue-400">
+              <span className={`font-semibold ${accent.textClass}`}>
                 {project.categoryLabel}
               </span>
               <span aria-hidden="true">·</span>
@@ -141,33 +144,40 @@ export default function ProjectCaseStudyView({
           </header>
 
           <div className="mt-10 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className={`h-[3px] w-full bg-gradient-to-r ${accent.topAccentGradientClass}`} />
             <div className="relative aspect-[4/3] w-full">
-              <Image
+              <ResilientImage
                 src={project.thumbnail}
                 alt={project.thumbnailAlt}
                 fill
                 priority
-                referrerPolicy="no-referrer"
                 sizes="(max-width: 1024px) 100vw, 1024px"
                 className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
               />
             </div>
           </div>
 
           <section
             aria-label={dict.projects.resultsAria}
-            className="mt-10 grid grid-cols-2 gap-4 rounded-xl border border-zinc-200 bg-white p-6 sm:grid-cols-4 dark:border-zinc-800 dark:bg-[#111114]"
+            className="mt-10 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111114]"
           >
-            {project.metrics.map((metric) => (
-              <div key={metric.label}>
-                <p className="font-mono text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
-                  {metric.value}
-                </p>
-                <p className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
+            <div className={`h-[2px] w-full bg-gradient-to-r ${accent.topAccentGradientClass}`} />
+            <div className={`grid grid-cols-2 gap-4 bg-gradient-to-br p-6 sm:grid-cols-4 ${accent.softWashClass}`}>
+              {project.metrics.map((metric) => (
+                <div key={metric.label}>
+                  <p className="font-mono text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                    {metric.value}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -197,11 +207,14 @@ export default function ProjectCaseStudyView({
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {dict.projects.sections.architecture}
                 </h2>
+
+                <AnimatedProjectDiagram slug={project.slug} locale={locale} />
+
                 <ul className="mt-5 space-y-3 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
                   {project.architecture.map((point) => (
                     <li key={point} className="flex gap-3">
                       <span
-                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-400"
+                        className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${accent.bulletClass}`}
                         aria-hidden="true"
                       />
                       <span>{point}</span>
@@ -264,7 +277,7 @@ export default function ProjectCaseStudyView({
                       <li key={section.id}>
                         <a
                           href={`#${section.id}`}
-                          className="block py-1 text-xs font-medium text-zinc-600 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
+                          className={`block py-1 text-xs font-medium text-zinc-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50`}
                         >
                           {section.label}
                         </a>

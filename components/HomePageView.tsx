@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import ResilientImage from '@/components/ResilientImage';
 import Navbar from '@/components/Navbar';
 import MotionReveal from '@/components/MotionReveal';
+import { HeroTopologyBackdrop } from '@/components/AnimatedProjectDiagram';
 import ProjectsGrid from '@/components/ProjectsGrid';
 import SkillsSection from '@/components/SkillsSection';
 import ExperienceSection from '@/components/ExperienceSection';
@@ -10,18 +11,23 @@ import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import TopicIntentLinks from '@/components/TopicIntentLinks';
-import { getProfile, getProjects } from '@/lib/portfolio';
-import { getDictionary, getProjectHref, type Locale } from '@/lib/i18n';
+import { getProfile } from '@/lib/portfolio';
+import { getDictionary, type Locale } from '@/lib/i18n';
 
 interface HomePageViewProps {
   locale: Locale;
 }
 
+const METRIC_GRADIENTS = [
+  'from-indigo-600 via-blue-500 to-cyan-400',
+  'from-emerald-600 via-teal-500 to-cyan-400',
+  'from-blue-600 via-sky-500 to-indigo-400',
+  'from-amber-500 via-orange-500 to-sky-500',
+];
+
 export default function HomePageView({ locale }: HomePageViewProps) {
   const profile = getProfile(locale);
-  const projects = getProjects(locale);
   const dict = getDictionary(locale);
-  const spotlightProject = projects[0];
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -29,12 +35,14 @@ export default function HomePageView({ locale }: HomePageViewProps) {
       <Navbar locale={locale} />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        <section className="py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-6xl px-6">
+        <section className="hero-atmospheric-glow relative overflow-hidden py-16 sm:py-20 lg:py-24">
+          <HeroTopologyBackdrop />
+
+          <div className="relative z-10 mx-auto max-w-6xl px-6">
             <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="flex flex-col justify-between lg:col-span-7">
                 <MotionReveal>
-                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                  <p className="text-sm font-medium text-indigo-600 dark:text-cyan-400">
                     {dict.hero.locationTag}
                   </p>
 
@@ -61,7 +69,7 @@ export default function HomePageView({ locale }: HomePageViewProps) {
 
                     <Link
                       href="#contact"
-                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-zinc-300 bg-white/90 px-5 py-2.5 text-sm font-semibold text-zinc-900 whitespace-nowrap shrink-0 backdrop-blur-sm transition-colors duration-150 hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
                     >
                       {dict.hero.contactCta}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -78,31 +86,35 @@ export default function HomePageView({ locale }: HomePageViewProps) {
               <div className="lg:col-span-5">
                 <MotionReveal delay={0.08} className="h-full">
                   <Link
-                    href={getProjectHref(spotlightProject.slug, locale)}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors duration-150 hover:border-zinc-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-[#111114] dark:hover:border-zinc-700"
+                    href="#experience"
+                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors duration-150 hover:border-indigo-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-[#111114] dark:hover:border-cyan-500/40"
                   >
-                    <div className="relative min-h-[260px] flex-1 overflow-hidden bg-zinc-900">
-                      <Image
-                        src={spotlightProject.thumbnail}
-                        alt={spotlightProject.thumbnailAlt}
+                    <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500" />
+                    <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden bg-zinc-900 lg:aspect-auto lg:min-h-[300px]">
+                      <ResilientImage
+                        src="/images/hero-engineering-workspace.jpg"
+                        alt={dict.hero.workspaceAlt}
                         fill
                         priority
-                        referrerPolicy="no-referrer"
                         sizes="(max-width: 1024px) 100vw, 42vw"
                         className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"
                       />
                     </div>
                     <div className="flex items-center justify-between gap-4 border-t border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                          {dict.hero.featuredEyebrow}
+                        <p className="text-xs font-medium text-indigo-600 dark:text-cyan-400">
+                          {dict.hero.workspaceEyebrow}
                         </p>
                         <p className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                          {spotlightProject.title}
+                          {dict.hero.workspaceTitle}
                         </p>
                       </div>
                       <ArrowRight
-                        className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:text-zinc-400 dark:group-hover:text-blue-400"
+                        className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-indigo-600 dark:text-zinc-400 dark:group-hover:text-cyan-400"
                         aria-hidden="true"
                       />
                     </div>
@@ -111,13 +123,17 @@ export default function HomePageView({ locale }: HomePageViewProps) {
               </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-2 gap-4 border-t border-zinc-200 pt-8 sm:grid-cols-4 dark:border-zinc-800">
-              {profile.keyMetrics.map((metric) => (
-                <div key={metric.label}>
+            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-zinc-200 pt-8 sm:grid-cols-4 dark:border-zinc-800">
+              {profile.keyMetrics.map((metric, idx) => (
+                <div key={metric.label} className="space-y-2">
+                  <div
+                    aria-hidden="true"
+                    className={`h-0.5 w-10 rounded-full bg-gradient-to-r ${METRIC_GRADIENTS[idx % METRIC_GRADIENTS.length]}`}
+                  />
                   <p className="font-mono text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums sm:text-3xl dark:text-zinc-50">
                     {metric.value}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-zinc-500 sm:text-sm dark:text-zinc-400">
+                  <p className="text-xs font-medium text-zinc-500 sm:text-sm dark:text-zinc-400">
                     {metric.label}
                   </p>
                 </div>

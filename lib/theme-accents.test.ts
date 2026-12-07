@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  getExperienceEraAccent,
+  getProjectAccent,
+  getSkillGroupAccent,
+} from './theme-accents';
+
+test('getProjectAccent maps each case study to a distinct domain visual signature', () => {
+  const ai = getProjectAccent('ai-vision-agent-pipeline', 'ai-vision');
+  const community = getProjectAccent('hackathon-community-platform', 'architecture');
+  const lms = getProjectAccent('fullstack-lms-mobile-suite', 'web-mobile');
+  const aviation = getProjectAccent('aviation-core-distribution', 'architecture');
+
+  const domains = new Set([ai.domain, community.domain, lms.domain, aviation.domain]);
+  assert.equal(domains.size, 4);
+  assert.ok(ai.topAccentGradientClass.includes('from-'));
+  assert.ok(aviation.svgPrimaryHex.startsWith('#'));
+});
+
+test('getSkillGroupAccent returns deterministic theme-aware accents for groups 01..06', () => {
+  const accents = ['01', '02', '03', '04', '05', '06'].map(getSkillGroupAccent);
+  for (const accent of accents) {
+    assert.ok(accent.textClass.includes('dark:text-'));
+    assert.ok(accent.topAccentGradientClass.includes('to-'));
+  }
+});
+
+test('getExperienceEraAccent distinguishes modern AI era from foundational aviation era', () => {
+  const modern = getExperienceEraAccent('2007 — 2027');
+  const aviation = getExperienceEraAccent('1998 — 2006');
+  assert.notEqual(modern.domain, aviation.domain);
+  assert.equal(modern.domain, 'ai-vision');
+  assert.equal(aviation.domain, 'aviation-critical');
+});

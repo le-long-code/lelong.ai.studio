@@ -7,11 +7,12 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 ## Features
 
 - **Bilingual Experience (`EN` / `FR`)**: Dedicated localized routes with synchronized SEO metadata (`alternates.languages`), language switching (`getAlternateLocalePath`), and aligned content collections.
-- **Engineering Case Studies**: Filterable project showcase with detailed architecture breakdowns, key technical decisions, metrics, and case study navigation.
-- **Documentation & Tutorials Hub**: Built-in bilingual guides covering [Google AI Studio Best Practices & Agile Workflow](docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md) and [Gmail SMTP & App Password Setup](docs/GMAIL_SMTP_SETUP.md).
+- **Engineering Case Studies & Animated SVGs**: Filterable project showcase with photorealistic domain photography (`public/images/`), theme-aware animated SVG architecture diagrams (`components/AnimatedProjectDiagram.tsx`), key technical decisions, and metrics.
+- **Multi-Domain Color & Gradient System**: 60-30-10 neutral canvas paired with domain-coded accent hues and subtle gradient hairlines (`lib/theme-accents.ts`) across AI & Vision, Distributed Architecture, Web & Mobile, and 24x7 Aviation eras.
+- **Documentation & Tutorials Hub**: Built-in bilingual guides covering [Google AI Studio Best Practices & Agile Workflow](docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md), [Design System & Rebuild Spec](docs/DESIGN_SYSTEM_AND_ASSETS.md), and [Gmail SMTP & App Password Setup](docs/GMAIL_SMTP_SETUP.md).
 - **Server-Side Contact Delivery**: Validated contact form routed through `/api/contact` using `nodemailer` over Gmail SMTP (`smtp.gmail.com`), with CRLF header injection protection and HTML escaping.
 - **Theme Support**: Light and dark mode toggle with persisted preference and no-flash initialization.
-- **Automated Engineering Guardrails**: Built-in `node:test` suites (`lib/*.test.ts`) enforcing i18n parity, SMTP security, `.env.example` coverage, and zero `NEXT_PUBLIC_` secret exposure.
+- **Automated Engineering Guardrails**: Built-in `node:test` suites (`lib/*.test.ts`) enforcing i18n parity, domain accent tokens, SMTP security, `.env.example` coverage, and zero `NEXT_PUBLIC_` secret exposure.
 
 ---
 
@@ -51,7 +52,10 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 │   ├── tutorials/                    # English tutorials & guides
 │   └── tutoriels/                    # French tutorials & guides
 ├── components/                       # Modular UI views & client leaf components
+│   ├── AnimatedProjectDiagram.tsx    # Theme-aware animated SVG topology & case-study diagrams
+│   └── ...
 ├── docs/                             # Repository markdown documentation
+│   ├── DESIGN_SYSTEM_AND_ASSETS.md   # Visual tokens, image prompts & Google AI Studio rebuild blueprint
 │   ├── GMAIL_SMTP_SETUP.md
 │   └── GOOGLE_AI_STUDIO_BEST_PRACTICES.md
 ├── hooks/                            # Reusable React hooks
@@ -62,8 +66,12 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 │   ├── mailer.ts
 │   ├── portfolio.ts / portfolio.test.ts
 │   ├── smtp.ts / smtp.test.ts
+│   ├── theme-accents.ts / theme-accents.test.ts
 │   └── tutorials.ts
-└── public/                           # Static assets & project diagrams
+└── public/                           # Static assets, photorealistic covers & project diagrams
+    └── images/
+        ├── hero-engineering-workspace.jpg
+        └── projects/*.jpg
 ```
 
 ---
@@ -133,4 +141,5 @@ npm run verify
 Engineering standards, bilingual routing rules, and the lean 4-role agile sprint checklist (`Architect`, `Frontend & A11y`, `Security & Backend`, `QA & Verification`) are documented in:
 
 - [AGENTS.md](AGENTS.md)
+- [docs/DESIGN_SYSTEM_AND_ASSETS.md](docs/DESIGN_SYSTEM_AND_ASSETS.md)
 - [docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md](docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md)

@@ -111,7 +111,9 @@ This repository ships with the best-practices guardrails pre-installed:
 | File / Command | Purpose |
 | :--- | :--- |
 | `AGENTS.md` | Root engineering contract defining architecture, bilingual parity, secret boundaries, and agile role checklists. |
+| `docs/DESIGN_SYSTEM_AND_ASSETS.md` | Full visual token spec, domain color palette, animated SVG architecture, and photorealistic asset rebuild prompts. |
 | `lib/invariants.ts` & `lib/invariants.test.ts` | Automated `node:test` assertions verifying `.env.example` keys, zero `NEXT_PUBLIC_` secret leaks, and EN/FR tutorial route parity. |
+| `lib/theme-accents.ts` & `lib/theme-accents.test.ts` | Domain-coded accent tokens and gradient mappings across AI, aviation, web/mobile, and DevOps pillars. |
 | `npm test` | Runs all `lib/*.test.ts` unit and invariant suites via `tsx --test`. |
 | `npm run typecheck` | Runs strict TypeScript checking (`tsc --noEmit`). |
 | `npm run verify` | Full agile Definition of Done gate: runs `test`, `typecheck`, `lint`, and `next build` sequentially. |
