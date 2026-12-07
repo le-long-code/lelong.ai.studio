@@ -64,6 +64,15 @@ export interface GmailSmtpGuideContent {
 export const TUTORIALS_BY_LOCALE: Record<Locale, TutorialSummary[]> = {
   en: [
     {
+      slug: 'google-ai-studio-best-practices',
+      category: 'AI Engineering & Agile',
+      readTime: '6 min read',
+      title: 'Google AI Studio Best Practices & Agile Team Playbook',
+      description:
+        'Architecture guardrails, expert-role checklists vs. roleplay pitfalls, agile sprint slicing, and a copyable prompt template for building this Next.js project.',
+      updatedAt: 'December 2026',
+    },
+    {
       slug: 'gmail-smtp',
       category: 'Email & Integrations',
       readTime: '5 min read',
@@ -74,6 +83,15 @@ export const TUTORIALS_BY_LOCALE: Record<Locale, TutorialSummary[]> = {
     },
   ],
   fr: [
+    {
+      slug: 'google-ai-studio-best-practices',
+      category: 'Ingénierie IA & Agile',
+      readTime: '6 min de lecture',
+      title: 'Bonnes pratiques Google AI Studio & Workflow Agile',
+      description:
+        'Garde-fous d’architecture, conseil sur les équipes d’experts et rôles détaillés en agile, découpage par sprints verticaux et modèle de prompt prêt à l’emploi.',
+      updatedAt: 'Décembre 2026',
+    },
     {
       slug: 'gmail-smtp',
       category: 'E-mail & Intégrations',

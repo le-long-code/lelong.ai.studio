@@ -16,6 +16,7 @@ import {
   validateContactInput,
 } from './portfolio';
 import { getGmailSmtpGuide, getTutorials } from './tutorials';
+import { getAiStudioBestPracticesGuide } from './ai-studio-guide';
 
 test('default locale is English and both dictionaries have complete navigation', () => {
   assert.equal(DEFAULT_LOCALE, 'en');
@@ -56,6 +57,18 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
     getAlternateLocalePath('/docs/gmail-smtp', 'fr'),
     '/tutoriels/gmail-smtp'
   );
+  assert.equal(
+    getAlternateLocalePath('/tutorials/google-ai-studio-best-practices', 'fr'),
+    '/tutoriels/google-ai-studio-best-practices'
+  );
+  assert.equal(
+    getAlternateLocalePath('/tutoriels/google-ai-studio-best-practices', 'en'),
+    '/tutorials/google-ai-studio-best-practices'
+  );
+  assert.equal(
+    getAlternateLocalePath('/docs/google-ai-studio-best-practices', 'fr'),
+    '/tutoriels/google-ai-studio-best-practices'
+  );
 });
 
 test('route href helpers generate expected localized paths', () => {
@@ -65,6 +78,14 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(getProjectHref('demo', 'fr'), '/fr/projets/demo');
   assert.equal(getTutorialHref('gmail-smtp', 'en'), '/tutorials/gmail-smtp');
   assert.equal(getTutorialHref('gmail-smtp', 'fr'), '/tutoriels/gmail-smtp');
+  assert.equal(
+    getTutorialHref('google-ai-studio-best-practices', 'en'),
+    '/tutorials/google-ai-studio-best-practices'
+  );
+  assert.equal(
+    getTutorialHref('google-ai-studio-best-practices', 'fr'),
+    '/tutoriels/google-ai-studio-best-practices'
+  );
 });
 
 test('French and English content collections stay aligned in count and slugs', () => {
@@ -79,8 +100,22 @@ test('French and English content collections stay aligned in count and slugs', (
   assert.equal(getSkillGroups('en').length, getSkillGroups('fr').length);
   assert.equal(getExperienceTimeline('en').length, getExperienceTimeline('fr').length);
   assert.equal(getProfile('en').keyMetrics.length, getProfile('fr').keyMetrics.length);
-  assert.equal(getTutorials('en').length, getTutorials('fr').length);
+  const enTutorials = getTutorials('en');
+  const frTutorials = getTutorials('fr');
+  assert.equal(enTutorials.length, frTutorials.length);
+  assert.deepEqual(
+    enTutorials.map((t) => t.slug),
+    frTutorials.map((t) => t.slug)
+  );
   assert.ok(getGmailSmtpGuide('fr').title.length > 0);
+
+  const enAiGuide = getAiStudioBestPracticesGuide('en');
+  const frAiGuide = getAiStudioBestPracticesGuide('fr');
+  assert.equal(enAiGuide.highlights.length, frAiGuide.highlights.length);
+  assert.equal(enAiGuide.sections.teamMatrix.roles.length, frAiGuide.sections.teamMatrix.roles.length);
+  assert.equal(enAiGuide.sections.agileSteps.steps.length, frAiGuide.sections.agileSteps.steps.length);
+  assert.ok(enAiGuide.sections.promptTemplate.code.length > 0);
+  assert.ok(frAiGuide.sections.promptTemplate.code.length > 0);
 });
 
 test('contact form texts and validation errors are user-friendly and non-technical', () => {
