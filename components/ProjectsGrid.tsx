@@ -27,7 +27,7 @@ export default function ProjectsGrid() {
               Featured Projects & Case Studies
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Production architectures across applied AI vision pipelines, high-concurrency civic APIs, cross-platform mobile education, and 24x7 aviation systems.
+              Production architectures across applied AI &amp; RAG pipelines, high-concurrency community platforms, cross-platform mobile education, and 24x7 aviation systems.
             </p>
           </div>
 

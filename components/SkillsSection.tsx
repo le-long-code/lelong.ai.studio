@@ -1,4 +1,4 @@
-import { SKILL_GROUPS } from '@/lib/portfolio';
+import { PROFILE, SKILL_GROUPS } from '@/lib/portfolio';
 
 export default function SkillsSection() {
   return (
@@ -12,7 +12,7 @@ export default function SkillsSection() {
             Core Skills & Tech Stack
           </h2>
           <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-            End-to-end engineering breadth spanning AI agent orchestration, computer vision, backend frameworks, cross-platform mobile, and containerized infrastructure.
+            End-to-end engineering breadth spanning AI agents, RAG, computer vision, backend frameworks, cross-platform mobile, and containerized infrastructure.
           </p>
         </div>
 
@@ -45,6 +45,55 @@ export default function SkillsSection() {
               </ul>
             </div>
           ))}
+
+          <div className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#111114]">
+            <div className="flex items-baseline justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
+              <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                <span className="mr-2 font-mono text-sm font-medium text-blue-600 tabular-nums dark:text-blue-400">
+                  05.
+                </span>
+                Soft Skills & Management
+              </h3>
+            </div>
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+              Engineering leadership, technical pedagogy, and cross-functional team coordination.
+            </p>
+            <ul className="mt-4 divide-y divide-zinc-100 dark:divide-zinc-800/70">
+              {PROFILE.softSkills.map((item) => (
+                <li
+                  key={item}
+                  className="py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#111114]">
+            <div className="flex items-baseline justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
+              <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                <span className="mr-2 font-mono text-sm font-medium text-blue-600 tabular-nums dark:text-blue-400">
+                  06.
+                </span>
+                Languages, Interests & Details
+              </h3>
+            </div>
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+              Communication languages, personal interests, and practical mobility credentials.
+            </p>
+            <ul className="mt-4 divide-y divide-zinc-100 dark:divide-zinc-800/70">
+              <li className="py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                Languages: {PROFILE.languages.join(' · ')}
+              </li>
+              <li className="py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                Interests: {PROFILE.interests.join(' · ')}
+              </li>
+              <li className="py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                Details: {PROFILE.practicalDetails.join(' · ')}
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

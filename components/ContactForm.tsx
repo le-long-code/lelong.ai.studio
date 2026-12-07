@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, Mail, Send } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Github, Linkedin, Send, ShieldCheck } from 'lucide-react';
 import { PROFILE, validateContactInput, type ContactInput } from '@/lib/portfolio';
 
 export default function ContactForm() {
@@ -48,7 +48,7 @@ export default function ContactForm() {
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch {
-      setServerError('Network error while sending your message. Please try again or email directly.');
+      setServerError('Network error while sending your message. Please try again shortly.');
       setStatus('error');
     }
   };
@@ -68,16 +68,44 @@ export default function ContactForm() {
               Available for Full-Stack AI architecture consulting, technical leadership, custom web/mobile delivery, and intensive engineering team training.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-zinc-200 pt-6 text-sm dark:border-zinc-800">
+            <div className="mt-8 space-y-5 border-t border-zinc-200 pt-6 text-sm dark:border-zinc-800">
               <div>
-                <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Direct Email</p>
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="mt-1 inline-flex items-center gap-2 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
-                >
-                  <Mail className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                  {PROFILE.email}
-                </a>
+                <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  Direct Channels
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+                  >
+                    <Linkedin className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    LinkedIn
+                  </a>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+                  >
+                    <Github className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    GitHub
+                  </a>
+                  <a
+                    href={PROFILE.portfolioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+                  >
+                    <ExternalLink className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    Portfolio
+                  </a>
+                </div>
+                <p className="mt-2.5 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                  To prevent spam, direct email is hidden—please use this form or LinkedIn.
+                </p>
               </div>
               <div>
                 <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Languages</p>
@@ -99,14 +127,7 @@ export default function ContactForm() {
                     Inquiry Received
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    Thank you for reaching out. Your message has been validated and logged—I typically respond within one business day. You can also write directly to{' '}
-                    <a
-                      href={`mailto:${PROFILE.email}`}
-                      className="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
-                    >
-                      {PROFILE.email}
-                    </a>
-                    .
+                    Thank you for reaching out. Your message has been validated and logged—I typically respond within one business day.
                   </p>
                   <button
                     type="button"

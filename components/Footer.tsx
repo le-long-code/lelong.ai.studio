@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, Github, Linkedin, MessageSquare } from 'lucide-react';
 import { PROFILE } from '@/lib/portfolio';
 
 export default function Footer() {
@@ -34,12 +35,21 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            href={`mailto:${PROFILE.email}`}
+            href={PROFILE.portfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-zinc-50"
           >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Email
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            Portfolio
           </a>
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-zinc-50"
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" />
+            Contact
+          </Link>
         </nav>
       </div>
     </footer>

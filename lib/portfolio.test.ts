@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  PROFILE,
   PROJECTS,
+  SKILL_GROUPS,
   getProjectBySlug,
   getAdjacentProjects,
   filterProjectsByCategory,
@@ -54,4 +56,19 @@ test('resolveThemePreference honors explicit storage over system preference', ()
   assert.equal(resolveThemePreference('light', true), 'light');
   assert.equal(resolveThemePreference(null, true), 'dark');
   assert.equal(resolveThemePreference(undefined, false), 'light');
+});
+
+test('PROFILE and SKILL_GROUPS reflect uploaded CV without exposing direct email', () => {
+  assert.equal('email' in PROFILE, false);
+  assert.equal(PROFILE.linkedinUrl, 'https://www.linkedin.com/in/le-long-ai-engineer');
+  assert.equal(PROFILE.githubUrl, 'https://github.com/le-long-code');
+  assert.equal(PROFILE.portfolioUrl, 'https://lelong.ai.studio/');
+  assert.equal(PROFILE.cvPdfUrl, '/assets/aistudio/CV-LE-Long-2612_5496668b.pdf');
+  assert.deepEqual(PROFILE.languages, ['French (Fluent)', 'English (Professional)']);
+
+  const allSkillsText = SKILL_GROUPS.flatMap((g) => g.items).join(' ');
+  assert.ok(allSkillsText.includes('RAG'));
+  assert.ok(allSkillsText.includes('Go'));
+  assert.ok(allSkillsText.includes('NextJS'));
+  assert.ok(allSkillsText.includes('ExpressJS'));
 });
