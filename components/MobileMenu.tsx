@@ -3,17 +3,19 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
-
-interface NavLinkItem {
-  href: string;
-  label: string;
-}
+import type { NavLinkItem } from '@/lib/i18n';
 
 interface MobileMenuProps {
   links: NavLinkItem[];
+  openLabel?: string;
+  closeLabel?: string;
 }
 
-export default function MobileMenu({ links }: MobileMenuProps) {
+export default function MobileMenu({
+  links,
+  openLabel = 'Open navigation menu',
+  closeLabel = 'Close navigation menu',
+}: MobileMenuProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export default function MobileMenu({ links }: MobileMenuProps) {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="mobile-navigation-panel"
-        aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-label={open ? closeLabel : openLabel}
         className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors duration-150 hover:border-zinc-300 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
       >
         {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}

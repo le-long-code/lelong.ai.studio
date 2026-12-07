@@ -1,27 +1,31 @@
 import Link from 'next/link';
 import ThemeToggle from './ThemeToggle';
 import MobileMenu from './MobileMenu';
+import LanguageSwitcher from './LanguageSwitcher';
+import { getDictionary, type Locale } from '@/lib/i18n';
 
-const NAV_LINKS = [
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#contact', label: 'Contact' },
-];
+interface NavbarProps {
+  locale?: Locale;
+}
 
-export default function Navbar() {
+export default function Navbar({ locale = 'en' }: NavbarProps) {
+  const dict = getDictionary(locale);
+
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#FAFAFA]/90 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#09090B]/90">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6 lg:gap-8">
         <Link
-          href="/"
+          href={dict.nav.brandHref}
           className="font-display text-lg font-bold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-50 dark:hover:text-blue-400"
         >
           LE Long
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((link) => (
+        <nav
+          aria-label={locale === 'fr' ? 'Navigation principale' : 'Primary navigation'}
+          className="hidden md:flex items-center gap-6 lg:gap-7"
+        >
+          {dict.nav.links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -33,8 +37,16 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <ThemeToggle />
-          <MobileMenu links={NAV_LINKS} />
+          <LanguageSwitcher locale={locale} />
+          <ThemeToggle
+            lightLabel={dict.nav.lightModeAria}
+            darkLabel={dict.nav.darkModeAria}
+          />
+          <MobileMenu
+            links={dict.nav.links}
+            openLabel={dict.nav.openMenuAria}
+            closeLabel={dict.nav.closeMenuAria}
+          />
         </div>
       </div>
     </header>

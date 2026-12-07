@@ -1,3 +1,5 @@
+import type { Locale } from './i18n';
+
 export type ProjectCategory = 'all' | 'ai-vision' | 'architecture' | 'web-mobile';
 
 export interface ProjectMetric {
@@ -56,7 +58,23 @@ export interface ExperienceRole {
   }[];
 }
 
-export const PROFILE = {
+export interface ProfileData {
+  name: string;
+  headline: string;
+  education: string;
+  bio: string;
+  portfolioUrl: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  cvPdfUrl: string;
+  languages: string[];
+  softSkills: string[];
+  interests: string[];
+  practicalDetails: string[];
+  keyMetrics: { value: string; label: string }[];
+}
+
+export const PROFILE: ProfileData = {
   name: 'LE Long',
   headline: 'Full-Stack AI Software Engineer & Technical Trainer',
   education: 'Software Engineering Degree — ENSIMAG',
@@ -83,9 +101,39 @@ export const PROFILE = {
   ],
 };
 
+export const PROFILE_FR: ProfileData = {
+  ...PROFILE,
+  headline: 'Ingénieur Logiciel Full-Stack, IA & Formateur Technique',
+  education: 'Diplôme d’Ingénieur en Informatique — ENSIMAG',
+  bio: 'Ingénieur diplômé de l’ENSIMAG avec plus de 25 ans d’expérience dans la conception de systèmes critiques 24h/24, d’applications web et mobiles à distance et d’architectures d’IA appliquée (RAG, Vision par ordinateur, LLM et workflows agentiques), complétée par des formations intensives de 1 000 heures en France.',
+  languages: ['Français (Courant)', 'Anglais (Professionnel)'],
+  softSkills: [
+    'Gestion de projet Agile',
+    'Travail d’équipe, leadership et autonomie',
+    'Pédagogie, communication et mentorat',
+    'Management : projets, équipes, plannings, budgets et ressources',
+    'Adaptabilité et résolution de problèmes',
+  ],
+  interests: ['Randonnée', 'Natation', 'Photographie', 'Cinéma'],
+  practicalDetails: ['Permis B', 'Nationalité française'],
+  keyMetrics: [
+    { value: '25+ ans', label: 'Ingénierie en production' },
+    { value: '1 000 h', label: 'Cursus Full-Stack intensifs' },
+    { value: '200+', label: 'Participants Meetups, WordCamps & Hackathons' },
+    { value: '24h/24', label: 'Fiabilité systèmes aériens' },
+  ],
+};
+
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Work' },
   { id: 'ai-vision', label: 'AI & Vision' },
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'web-mobile', label: 'Web & Mobile' },
+];
+
+export const PROJECT_CATEGORIES_FR: { id: ProjectCategory; label: string }[] = [
+  { id: 'all', label: 'Tous les projets' },
+  { id: 'ai-vision', label: 'IA & Vision' },
   { id: 'architecture', label: 'Architecture' },
   { id: 'web-mobile', label: 'Web & Mobile' },
 ];
@@ -287,6 +335,203 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const PROJECTS_FR: ProjectItem[] = [
+  {
+    slug: 'ai-vision-agent-pipeline',
+    title: 'Pipeline Autonome Vision, RAG & Agents LLM',
+    subtitle: 'Inspection spatiale en temps réel associant OpenCV, RAG, World Models et workflows agentiques structurés',
+    category: 'ai-vision',
+    categoryLabel: 'IA & Vision',
+    year: '2025 — 2026',
+    role: 'Architecte Principal IA & Full-Stack',
+    clientOrContext: 'R&D IA Appliquée & Conseil',
+    thumbnail: '/images/projects/ai-vision-agent.svg',
+    thumbnailAlt: 'Pipeline de vision par ordinateur couplé à un moteur de raisonnement LLM multi-étapes',
+    stack: ['Python', 'FastAPI', 'OpenCV', 'RAG', 'LLMs', 'Next.js', 'TypeScript', 'Playwright'],
+    summary:
+      'Pipeline d’inférence multimodale de bout en bout reliant télémétrie visuelle OpenCV et contexte RAG vers des agents LLM déterministes vérifiés automatiquement par Playwright.',
+    overview:
+      'L’automatisation d’entreprise exige davantage que de simples appels conversationnels sans état : les agents doivent percevoir un état visuel structuré, retrouver des connaissances métier fiables via RAG, raisonner sous schéma strict et exécuter des actions vérifiables. Cette plateforme unifie extraction par vision par ordinateur et orchestration agentique sous Google AI Studio, Antigravity, Python et TypeScript.',
+    problem:
+      'L’envoi brut de flux vidéo aux modèles vision-langage entraînait une latence élevée, une surconsommation de jetons et des sorties JSON instables. Les équipes manquaient également de tests automatisés vérifiant les décisions des agents face au DOM réel du navigateur.',
+    architecture: [
+      'Service d’ingestion FastAPI exécutant détection de zones, contours et points clés OpenCV avant l’appel aux modèles multimodaux.',
+      'Orchestrateur RAG et agent déterministe imposant validation de schémas typés, bornes de reprise et instantanés d’état World Model en base SQL.',
+      'Console opérateur Next.js diffusant les journaux d’inférence structurés et annotations visuelles en temps réel.',
+      'Suite de non-régression automatisée sous Playwright et contrôles de sécurité OWASP intégrés aux pipelines CI Jenkins et Docker.',
+    ],
+    decisions: [
+      {
+        title: 'Pré-filtrer les images via OpenCV avant l’appel LLM',
+        rationale:
+          'L’extraction locale des zones d’intérêt et des deltas d’état a réduit de plus de 60 % les appels multimodaux redondants tout en stabilisant la latence p95.',
+      },
+      {
+        title: 'Isoler les workers d’inférence Python de l’interface Next.js',
+        rationale:
+          'Séparer les charges CV, RAG et notebooks Jupyter dans des conteneurs FastAPI dédiés permet une mise à l’échelle CPU/GPU indépendante et une interface fluide sous 100 ms.',
+      },
+      {
+        title: 'Harnais de régression Playwright sur les actions agentiques',
+        rationale:
+          'Chaque évolution de prompt ou de schéma est validée automatiquement sur des scénarios Chromium headless avant mise en production.',
+      },
+    ],
+    metrics: [
+      { label: 'Réduction du coût d’inférence', value: '-62 %' },
+      { label: 'Conformité des schémas', value: '99,4 %' },
+      { label: 'Couverture E2E', value: '100 % flux clés' },
+      { label: 'Déploiement', value: 'CI/CD conteneurisé' },
+    ],
+    liveUrl: '#architecture-overview',
+    githubUrl: 'https://github.com/le-long-code',
+  },
+  {
+    slug: 'hackathon-community-platform',
+    title: 'Plateforme Meetup, WordCamp & Hackathon',
+    subtitle: 'Socle haute concurrence Symfony, WordPress et microservices Go conçu pour plus de 200 participants',
+    category: 'architecture',
+    categoryLabel: 'Architecture',
+    year: '2018 — 2024',
+    role: 'Architecte Logiciel Principal & Co-Organisateur',
+    clientOrContext: 'Meetups · WordCamps WordPress · Hackathons (200+ participants)',
+    thumbnail: '/images/projects/code4marseille-platform.svg',
+    thumbnailAlt: 'Architecture Symfony et microservices reliant clients web, bases SQL et conteneurs Docker',
+    stack: ['Symfony', 'WordPress', 'Go', 'PHP', 'PostgreSQL', 'Docker', 'React'],
+    summary:
+      'Conception et déploiement d’une infrastructure web et API modulaire ayant soutenu plus de 200 développeurs, organisateurs et intervenants lors de Meetups, WordCamps et Hackathons.',
+    overview:
+      'Co-organiser des Meetups techniques, WordCamps WordPress et Hackathons de 48 heures réunissant plus de 200 participants exigeait des portails événementiels fiables, une authentification unifiée et des services API conteneurisés opérationnels dès la première heure.',
+    problem:
+      'Les jeux de données, plannings et dépôts de projets étaient dispersés sur des outils incompatibles sans API unifiée ni environnement de démarrage rapide, faisant perdre un temps précieux aux équipes.',
+    architecture: [
+      'Cœur métier Symfony et WordPress associé à des microservices Go et ExpressJS à haut débit exposant des API REST structurées.',
+      'Schéma relationnel PostgreSQL normalisé avec indexation géospatiale pour les cartes interactives LeafletJS.',
+      'Environnement Docker Compose permettant à chaque équipe de lancer sa pile locale isolée en moins de trois minutes.',
+      'Authentification et validation des entrées durcies selon les recommandations OWASP sur les portails publics et organisateurs.',
+    ],
+    decisions: [
+      {
+        title: 'Allier gestion éditoriale WordPress et services Symfony & Go',
+        rationale:
+          'Les organisateurs non techniques gèrent le contenu éditorial en toute autonomie tandis que les soumissions de hackathon reposent sur des services fortement typés.',
+      },
+      {
+        title: 'Standardiser l’environnement local avec Docker',
+        rationale:
+          'Suppression des écarts d’environnement entre macOS, Linux et Windows lors des sprints intensifs de 48 heures.',
+      },
+      {
+        title: 'Services modulaires guidés par les Design Patterns',
+        rationale:
+          'Une séparation objet nette entre adaptateurs et entités métier a facilité la réutilisation d’une édition à l’autre.',
+      },
+    ],
+    metrics: [
+      { label: 'Participants accompagnés', value: '200+' },
+      { label: 'Démarrage environnement local', value: '< 3 min' },
+      { label: 'Socle sécurité', value: 'Durci OWASP' },
+      { label: 'Disponibilité événementielle', value: '100 %' },
+    ],
+    liveUrl: '#architecture-overview',
+    githubUrl: 'https://github.com/le-long-code',
+  },
+  {
+    slug: 'fullstack-lms-mobile-suite',
+    title: 'Suite LMS Multiplateforme & Apps Mobiles',
+    subtitle: 'Portail de formation Full-Stack de 1 000 heures accompagné d’applications Flutter Android et iOS',
+    category: 'web-mobile',
+    categoryLabel: 'Web & Mobile',
+    year: '2019 — 2025',
+    role: 'Ingénieur Principal Full-Stack & Mobile',
+    clientOrContext: 'Réalisation à distance / Digital Nomad & Formation',
+    thumbnail: '/images/projects/lms-mobile-suite.svg',
+    thumbnailAlt: 'Tableau de bord pédagogique web associé à une interface compagnon mobile Flutter',
+    stack: ['Flutter', 'Android', 'React', 'Vue', 'Laravel', 'PostgreSQL', 'Moodle'],
+    summary:
+      'Développement et exploitation d’applications web et mobiles publiées sur Google Play et App Store pour accompagner des cursus Full-Stack de 1 000 heures dans cinq villes françaises.',
+    overview:
+      'Dispenser des cursus intensifs de 1 000 heures à Marseille, Paris, Lyon, Toulouse et Nice — tout en livrant des produits à distance — nécessitait une synchronisation fluide entre supports de cours, dépôts de live-coding et compagnons mobiles hors ligne sur Google Play et l’App Store.',
+    problem:
+      'Les plateformes LMS classiques créaient des ruptures entre parcours Moodle, documentation technique Markdown versionnée, évaluations de code et notifications mobiles, ralentissant formateurs et apprenants.',
+    architecture: [
+      'Backend unifié Laravel et PostgreSQL reliant inscriptions Moodle, bases de connaissances Markdown et suivis d’évaluation.',
+      'Tableaux de bord formateurs React et Vue pour suivre jalons de promotion, sessions de live-coding et revues de sprint.',
+      'Client mobile multiplateforme Flutter et Android compilé pour Google Play et Apple App Store avec cache hors ligne.',
+      'Déploiement automatisé sur VPS Linux, serveurs dédiés et Docker garantissant une disponibilité continue pour les équipes distribuées.',
+    ],
+    decisions: [
+      {
+        title: 'Base de code unique Flutter pour Android et iOS',
+        rationale:
+          'Maintien d’une fluidité native à 60 ips et d’une vélocité unifiée sur Google Play et App Store sans dupliquer la logique métier.',
+      },
+      {
+        title: 'Supports pédagogiques au format Markdown',
+        rationale:
+          'Le stockage des travaux pratiques en Markdown versionné s’intègre naturellement aux workflows Git sans enfermement propriétaire.',
+      },
+      {
+        title: 'Suivi granulaire de progression par module',
+        rationale:
+          'La visibilité en temps réel par module permet aux formateurs d’intervenir rapidement durant les bootcamps intensifs.',
+      },
+    ],
+    metrics: [
+      { label: 'Volume pédagogique', value: '1 000 h' },
+      { label: 'Villes déployées', value: '5 campus' },
+      { label: 'Diffusion mobile', value: 'Play + App Store' },
+      { label: 'Unification', value: 'Web + Mobile' },
+    ],
+    liveUrl: '#architecture-overview',
+    githubUrl: 'https://github.com/le-long-code',
+  },
+  {
+    slug: 'aviation-core-distribution',
+    title: 'Systèmes Critiques Aériens & Trafic 24h/24',
+    subtitle: 'Ingénierie Java, C++ et Oracle SQL haute disponibilité pour Amadeus, Air France, Qantas et Eurocontrol',
+    category: 'architecture',
+    categoryLabel: 'Architecture',
+    year: '1998 — 2006',
+    role: 'Ingénieur Logiciel Senior & Product Owner',
+    clientOrContext: 'Amadeus · Qantas · British Airways · Air France · Eurocontrol',
+    thumbnail: '/images/projects/aviation-core.svg',
+    thumbnailAlt: 'Architecture distribuée haute disponibilité pour la distribution aérienne et le contrôle du trafic',
+    stack: ['Java', 'C++', 'JavaScript', 'Oracle SQL', 'OOP', 'Design Patterns', 'QA'],
+    summary:
+      'Conception et validation de logiciels en production critique 24h/24 pour la distribution aérienne mondiale et le contrôle aérien européen à Sydney, Londres, Maastricht et Bruxelles.',
+    overview:
+      'Avant de me consacrer à la formation technique et à l’IA appliquée, j’ai exercé plus de sept ans au sein d’équipes d’ingénierie aéronautique et défense en production critique 24h/24, à la fois sur le code C++/Java/Oracle SQL et en tant que Product Owner.',
+    problem:
+      'La distribution de réservations aériennes et les outils de contrôle du trafic ne tolèrent aucune interruption imprévue. Les migrations internationales exigeaient une maîtrise stricte de la mémoire, des performances SQL déterministes et des campagnes de validation rigoureuses.',
+    architecture: [
+      'Services centraux C++ et Java à haut débit structurés par Design Patterns orientés objet pour des équipes de plus de 12 ingénieurs.',
+      'Schémas transactionnels Oracle SQL optimisés pour l’inventaire de vols, la tarification et la supervision opérationnelle.',
+      'Spécifications fonctionnelles Product Owner, campagnes de tests de recette et coordination internationale sur quatre pôles.',
+    ],
+    decisions: [
+      {
+        title: 'Application stricte des Design Patterns et frontières objet',
+        rationale:
+          'Permettre à des équipes de 6 à 12 ingénieurs de livrer en parallèle sans introduire de régression en production 24h/24.',
+      },
+      {
+        title: 'Coupler développement et campagnes formelles de validation QA',
+        rationale:
+          'L’écriture conjointe des spécifications fonctionnelles et matrices de tests détectait les anomalies de concurrence avant les déploiements internationaux.',
+      },
+    ],
+    metrics: [
+      { label: 'Disponibilité production', value: '24h/24 Critique' },
+      { label: 'Plus grande équipe', value: '12+ ingénieurs' },
+      { label: 'Pôles internationaux', value: '4 villes' },
+      { label: 'Habilitation', value: 'Confidentiel Défense' },
+    ],
+    liveUrl: '#architecture-overview',
+    githubUrl: 'https://github.com/le-long-code',
+  },
+];
+
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     index: '01',
@@ -330,6 +575,53 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Infrastructure: Dedicated Servers, VPS & Cloud Administration',
       'Automated Testing: Playwright End-to-End Verification',
       'CyberSecurity: OWASP Application Security & Capture The Flag / TryHackMe',
+    ],
+  },
+];
+
+export const SKILL_GROUPS_FR: SkillGroup[] = [
+  {
+    index: '01',
+    title: 'Agents IA & Data Science',
+    summary: 'Workflows LLM appliqués, pipelines RAG et visualisation spatiale ou 3D.',
+    items: [
+      'Agents IA : Google AI Studio, Antigravity, Comet',
+      'IA & Data Science : RAG, Jupyter Notebooks, Vision par ordinateur (OpenCV), LLMs, World Models',
+      'Visualisation de données : LeafletJS, BabylonJS, API Blender',
+      'Architecture : Programmation Orientée Objet, Design Patterns & Microservices',
+    ],
+  },
+  {
+    index: '02',
+    title: 'Langages & Frontend',
+    summary: 'Développement polyglotte, interfaces réactives et applications mobiles multiplateformes.',
+    items: [
+      'Langages : Go, TypeScript/JS, Python, PHP, Markdown',
+      'Frameworks Frontend : React, Vue',
+      'Applications Web & Mobiles : Flutter, Android (Google Play & App Store)',
+      'Plateformes pédagogiques : Moodle & systèmes Markdown',
+    ],
+  },
+  {
+    index: '03',
+    title: 'Backend & Bases de données',
+    summary: 'API haute disponibilité, frameworks web full-stack, CMS et bases SQL.',
+    items: [
+      'Frameworks Backend : FastAPI, NextJS, ExpressJS, Symfony, Laravel',
+      'Plateformes CMS : WordPress',
+      'Bases de données : SQL, PostgreSQL & Oracle SQL',
+      'Produit & Qualité : Spécifications fonctionnelles, validation QA & méthodes Agiles',
+    ],
+  },
+  {
+    index: '04',
+    title: 'DevOps, Tests & Sécurité',
+    summary: 'CI/CD conteneurisé, administration système, tests automatisés et sécurité OWASP.',
+    items: [
+      'DevOps & CI/CD : Docker, Git, Jenkins & Linux',
+      'Infrastructure : Serveurs dédiés, VPS & administration Cloud',
+      'Tests automatisés : Vérification End-to-End avec Playwright',
+      'Cybersécurité : Sécurité applicative OWASP & Capture The Flag / TryHackMe',
     ],
   },
 ];
@@ -392,21 +684,108 @@ export const EXPERIENCE_TIMELINE: ExperienceRole[] = [
   },
 ];
 
-export function getProjectBySlug(slug: string): ProjectItem | undefined {
-  return PROJECTS.find((project) => project.slug === slug);
+export const EXPERIENCE_TIMELINE_FR: ExperienceRole[] = [
+  {
+    period: '2007 — 2027',
+    duration: '20+ ans',
+    title: 'Ingénieur Logiciel Full-Stack & IA · Formateur Technique',
+    organization: 'Conseil Indépendant & Formation',
+    location: 'Marseille, Paris, Lyon, Toulouse, Nice · Remote / Digital Nomad',
+    summary:
+      'Activité indépendante de conseil en architecture logicielle, formation intensive de développeurs et réalisation à distance d’applications web et mobiles.',
+    highlights: [
+      'Animation de formations intensives opérationnelles de 1 000 heures (Développeur Web Fullstack, Symfony, WordPress, Live Coding, POO, Design Patterns, Agile) pour Epitech, Simplon, WebForce3, 3WAcademy et IESA Multimédia à Marseille, Paris, Lyon, Toulouse et Nice depuis 2009.',
+      'Ouverture et direction opérationnelle d’agences de formation (prospection, gestion de projets et management d’équipes) : WebForce3 Marseille & Aix-en-Provence (2017) et 3WAcademy Marseille (2014).',
+      'Co-organisation de Meetups techniques, WordCamps WordPress et Hackathons réunissant plus de 200 participants.',
+      'Développement d’applications web et mobiles à distance (Vue, React, TypeScript/JS, Python, PHP, Laravel, PostgreSQL, Docker, Moodle, Markdown) publiées sur Google Play et Apple App Store.',
+    ],
+  },
+  {
+    period: '1998 — 2006',
+    duration: '7+ ans',
+    title: 'Ingénieur Logiciel Full-Stack & Consultant',
+    organization: 'ESN / Missions Grands Comptes en CDI',
+    location: 'Sydney · Londres · Maastricht · Bruxelles',
+    summary:
+      'Applications critiques en production 24h/24, projets R&D internationaux à distance, Product Ownership, spécifications fonctionnelles et campagnes de validation et tests.',
+    highlights: [
+      'Conception et maintenance de logiciels critiques en production 24h/24 et projets R&D internationaux selon les principes POO, Design Patterns et méthodes Agiles.',
+      'Rôle de Product Owner : pilotage de projet, rédaction des spécifications fonctionnelles et conduite des campagnes de tests sur sites internationaux (Sydney, Londres, Maastricht, Bruxelles).',
+    ],
+    missions: [
+      {
+        client: 'Amadeus + Qantas + British Airways',
+        period: '2004 · 2+ ans',
+        team: '12+ ingénieurs',
+        stack: 'Java, C++, Oracle SQL',
+      },
+      {
+        client: 'Air France',
+        period: '2001 · 2+ ans',
+        team: '6+ ingénieurs',
+        stack: 'JS, C++, Oracle SQL',
+      },
+      {
+        client: 'Eurocontrol',
+        period: '1999 · 2+ ans',
+        team: '3 ingénieurs',
+        stack: 'JS, Visual C++',
+      },
+      {
+        client: 'Thomson CSF',
+        period: '1998 · 3 mois',
+        team: '3 ingénieurs',
+        stack: 'Visual C++',
+        note: 'Habilitation Confidentiel Défense',
+      },
+    ],
+  },
+];
+
+export function getProfile(locale: Locale = 'en'): ProfileData {
+  return locale === 'fr' ? PROFILE_FR : PROFILE;
 }
 
-export function getAdjacentProjects(slug: string): {
+export function getProjectCategories(
+  locale: Locale = 'en'
+): { id: ProjectCategory; label: string }[] {
+  return locale === 'fr' ? PROJECT_CATEGORIES_FR : PROJECT_CATEGORIES;
+}
+
+export function getProjects(locale: Locale = 'en'): ProjectItem[] {
+  return locale === 'fr' ? PROJECTS_FR : PROJECTS;
+}
+
+export function getSkillGroups(locale: Locale = 'en'): SkillGroup[] {
+  return locale === 'fr' ? SKILL_GROUPS_FR : SKILL_GROUPS;
+}
+
+export function getExperienceTimeline(locale: Locale = 'en'): ExperienceRole[] {
+  return locale === 'fr' ? EXPERIENCE_TIMELINE_FR : EXPERIENCE_TIMELINE;
+}
+
+export function getProjectBySlug(
+  slug: string,
+  locale: Locale = 'en'
+): ProjectItem | undefined {
+  return getProjects(locale).find((project) => project.slug === slug);
+}
+
+export function getAdjacentProjects(
+  slug: string,
+  locale: Locale = 'en'
+): {
   prev: ProjectItem | null;
   next: ProjectItem | null;
 } {
-  const idx = PROJECTS.findIndex((p) => p.slug === slug);
+  const list = getProjects(locale);
+  const idx = list.findIndex((p) => p.slug === slug);
   if (idx === -1) {
     return { prev: null, next: null };
   }
   return {
-    prev: idx > 0 ? PROJECTS[idx - 1] : null,
-    next: idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null,
+    prev: idx > 0 ? list[idx - 1] : null,
+    next: idx < list.length - 1 ? list[idx + 1] : null,
   };
 }
 
@@ -432,23 +811,35 @@ export interface ContactValidationResult {
   errors: Partial<Record<keyof ContactInput, string>>;
 }
 
-export function validateContactInput(input: ContactInput): ContactValidationResult {
+export function validateContactInput(
+  input: ContactInput,
+  locale: Locale = 'en'
+): ContactValidationResult {
   const errors: Partial<Record<keyof ContactInput, string>> = {};
   const name = input.name.trim();
   const email = input.email.trim();
   const message = input.message.trim();
 
   if (name.length < 2) {
-    errors.name = 'Please enter your name (at least 2 characters).';
+    errors.name =
+      locale === 'fr'
+        ? 'Merci d’indiquer votre nom (au moins 2 caractères).'
+        : 'Please enter your name (at least 2 characters).';
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    errors.email = 'Please enter a valid email address.';
+    errors.email =
+      locale === 'fr'
+        ? 'Merci de vérifier votre adresse e-mail, elle semble incomplète.'
+        : 'Please check your email address — it does not look quite right.';
   }
 
   if (message.length < 10) {
-    errors.message = 'Please include a short message (at least 10 characters).';
+    errors.message =
+      locale === 'fr'
+        ? 'Merci d’écrire quelques mots sur votre demande (au moins 10 caractères).'
+        : 'Please write a short message so I know how I can help (at least 10 characters).';
   }
 
   return {

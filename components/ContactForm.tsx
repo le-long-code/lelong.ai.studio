@@ -2,9 +2,18 @@
 
 import { useState } from 'react';
 import { CheckCircle2, ExternalLink, Github, Linkedin, Send, ShieldCheck } from 'lucide-react';
-import { PROFILE, validateContactInput, type ContactInput } from '@/lib/portfolio';
+import { getProfile, validateContactInput, type ContactInput } from '@/lib/portfolio';
+import { getDictionary, type Locale } from '@/lib/i18n';
 
-export default function ContactForm() {
+interface ContactFormProps {
+  locale?: Locale;
+}
+
+export default function ContactForm({ locale = 'en' }: ContactFormProps) {
+  const profile = getProfile(locale);
+  const dict = getDictionary(locale);
+  const formCopy = dict.contact.form;
+
   const [formData, setFormData] = useState<ContactInput>({
     name: '',
     email: '',
@@ -14,12 +23,14 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string>>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [serverError, setServerError] = useState<string>('');
+  const [showLinkedinFallback, setShowLinkedinFallback] = useState<boolean>(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setServerError('');
+    setShowLinkedinFallback(false);
 
-    const validation = validateContactInput(formData);
+    const validation = validateContactInput(formData, locale);
     if (!validation.valid) {
       setErrors(validation.errors);
       return;
@@ -32,7 +43,7 @@ export default function ContactForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, locale }),
       });
 
       const payload = await response.json();
@@ -40,7 +51,12 @@ export default function ContactForm() {
         if (payload?.errors) {
           setErrors(payload.errors);
         }
-        setServerError(payload?.message || 'Unable to send your message right now.');
+        if (response.status >= 500) {
+          setServerError(formCopy.unavailableError);
+          setShowLinkedinFallback(true);
+        } else {
+          setServerError(payload?.message || formCopy.genericError);
+        }
         setStatus('error');
         return;
       }
@@ -48,7 +64,7 @@ export default function ContactForm() {
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch {
-      setServerError('Network error while sending your message. Please try again shortly.');
+      setServerError(formCopy.networkError);
       setStatus('error');
     }
   };
@@ -59,23 +75,23 @@ export default function ContactForm() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-              Start a Conversation
+              {dict.contact.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 [text-wrap:balance]">
-              Let&apos;s Build Something Reliable
+              {dict.contact.heading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Available for Full-Stack AI architecture consulting, technical leadership, custom web/mobile delivery, and intensive engineering team training.
+              {dict.contact.description}
             </p>
 
             <div className="mt-8 space-y-5 border-t border-zinc-200 pt-6 text-sm dark:border-zinc-800">
               <div>
                 <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  Direct Channels
+                  {dict.contact.directChannelsLabel}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
                   <a
-                    href={PROFILE.linkedinUrl}
+                    href={profile.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
@@ -84,7 +100,7 @@ export default function ContactForm() {
                     LinkedIn
                   </a>
                   <a
-                    href={PROFILE.githubUrl}
+                    href={profile.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
@@ -93,24 +109,26 @@ export default function ContactForm() {
                     GitHub
                   </a>
                   <a
-                    href={PROFILE.portfolioUrl}
+                    href={profile.portfolioUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
                   >
                     <ExternalLink className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                    Portfolio
+                    {dict.contact.portfolioLabel}
                   </a>
                 </div>
                 <p className="mt-2.5 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                  To prevent spam, direct email is hidden—please use this form or LinkedIn.
+                  {dict.contact.privacyNote}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Languages</p>
+                <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  {dict.contact.languagesLabel}
+                </p>
                 <p className="mt-1 text-zinc-700 dark:text-zinc-300">
-                  {PROFILE.languages.join(' · ')}
+                  {profile.languages.join(' · ')}
                 </p>
               </div>
             </div>
@@ -124,17 +142,17 @@ export default function ContactForm() {
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-display text-xl font-semibold text-zinc-950 dark:text-zinc-50">
-                    Inquiry Received
+                    {formCopy.successTitle}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    Thank you for reaching out. Your message has been validated and logged—I typically respond within one business day.
+                    {formCopy.successBody}
                   </p>
                   <button
                     type="button"
                     onClick={() => setStatus('idle')}
                     className="mt-6 inline-flex min-h-10 items-center rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
                   >
-                    Send Another Message
+                    {formCopy.successReset}
                   </button>
                 </div>
               ) : (
@@ -145,7 +163,7 @@ export default function ContactForm() {
                         htmlFor="contact-name"
                         className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                       >
-                        Name
+                        {formCopy.nameLabel}
                       </label>
                       <input
                         id="contact-name"
@@ -156,7 +174,7 @@ export default function ContactForm() {
                         onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                        placeholder="Your full name"
+                        placeholder={formCopy.namePlaceholder}
                         className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-blue-400"
                       />
                       {errors.name && (
@@ -171,7 +189,7 @@ export default function ContactForm() {
                         htmlFor="contact-email"
                         className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                       >
-                        Email
+                        {formCopy.emailLabel}
                       </label>
                       <input
                         id="contact-email"
@@ -182,7 +200,7 @@ export default function ContactForm() {
                         onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                        placeholder="you@company.com"
+                        placeholder={formCopy.emailPlaceholder}
                         className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-blue-400"
                       />
                       {errors.email && (
@@ -198,7 +216,8 @@ export default function ContactForm() {
                       htmlFor="contact-subject"
                       className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                     >
-                      Topic <span className="font-normal text-zinc-400">(optional)</span>
+                      {formCopy.topicLabel}{' '}
+                      <span className="font-normal text-zinc-400">{formCopy.topicOptional}</span>
                     </label>
                     <input
                       id="contact-subject"
@@ -206,7 +225,7 @@ export default function ContactForm() {
                       type="text"
                       value={formData.subject}
                       onChange={(e) => setFormData((prev) => ({ ...prev, subject: e.target.value }))}
-                      placeholder="AI Architecture, Full-Stack Consulting, or Technical Training"
+                      placeholder={formCopy.topicPlaceholder}
                       className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-blue-400"
                     />
                   </div>
@@ -216,7 +235,7 @@ export default function ContactForm() {
                       htmlFor="contact-message"
                       className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                     >
-                      Project or Inquiry Details
+                      {formCopy.messageLabel}
                     </label>
                     <textarea
                       id="contact-message"
@@ -227,7 +246,7 @@ export default function ContactForm() {
                       onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      placeholder="Share a brief overview of your goals, timeline, and technical stack..."
+                      placeholder={formCopy.messagePlaceholder}
                       className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-blue-400"
                     />
                     {errors.message && (
@@ -238,14 +257,26 @@ export default function ContactForm() {
                   </div>
 
                   {serverError && (
-                    <p role="alert" className="text-sm font-medium text-red-600 dark:text-red-400">
-                      {serverError}
-                    </p>
+                    <div role="alert" className="rounded-lg border border-red-200 bg-red-50/70 p-3.5 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
+                      <p className="font-medium">{serverError}</p>
+                      {showLinkedinFallback && (
+                        <p className="mt-2 text-xs">
+                          <a
+                            href={profile.linkedinUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold underline underline-offset-4 hover:text-red-900 dark:hover:text-red-200"
+                          >
+                            {formCopy.linkedinFallbackCta}
+                          </a>
+                        </p>
+                      )}
+                    </div>
                   )}
 
                   <div className="flex items-center justify-between gap-4 pt-1">
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      Responds within 24 hours.
+                      {formCopy.replyNote}
                     </p>
                     <button
                       type="submit"
@@ -253,7 +284,7 @@ export default function ContactForm() {
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-600"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
-                      {status === 'submitting' ? 'Sending...' : 'Send Message'}
+                      {status === 'submitting' ? formCopy.submitPending : formCopy.submitIdle}
                     </button>
                   </div>
                 </form>

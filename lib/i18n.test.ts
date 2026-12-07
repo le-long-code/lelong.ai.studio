@@ -1,0 +1,125 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  DEFAULT_LOCALE,
+  getAlternateLocalePath,
+  getDictionary,
+  getHomeHref,
+  getProjectHref,
+  getTutorialHref,
+} from './i18n';
+import {
+  getExperienceTimeline,
+  getProfile,
+  getProjects,
+  getSkillGroups,
+  validateContactInput,
+} from './portfolio';
+import { getGmailSmtpGuide, getTutorials } from './tutorials';
+
+test('default locale is English and both dictionaries have complete navigation', () => {
+  assert.equal(DEFAULT_LOCALE, 'en');
+  const en = getDictionary('en');
+  const fr = getDictionary('fr');
+
+  assert.equal(en.nav.links.length, 5);
+  assert.equal(fr.nav.links.length, 5);
+  assert.ok(en.nav.links.some((l) => l.href === '/tutorials'));
+  assert.ok(fr.nav.links.some((l) => l.href === '/tutoriels'));
+});
+
+test('getAlternateLocalePath maps every route accurately between en and fr', () => {
+  assert.equal(getAlternateLocalePath('/', 'fr'), '/fr');
+  assert.equal(getAlternateLocalePath('/fr', 'en'), '/');
+  assert.equal(getAlternateLocalePath('/en', 'fr'), '/fr');
+
+  assert.equal(
+    getAlternateLocalePath('/projects/ai-vision-agent-pipeline', 'fr'),
+    '/fr/projets/ai-vision-agent-pipeline'
+  );
+  assert.equal(
+    getAlternateLocalePath('/fr/projets/ai-vision-agent-pipeline', 'en'),
+    '/projects/ai-vision-agent-pipeline'
+  );
+
+  assert.equal(getAlternateLocalePath('/tutorials', 'fr'), '/tutoriels');
+  assert.equal(getAlternateLocalePath('/tutoriels', 'en'), '/tutorials');
+  assert.equal(
+    getAlternateLocalePath('/tutorials/gmail-smtp', 'fr'),
+    '/tutoriels/gmail-smtp'
+  );
+  assert.equal(
+    getAlternateLocalePath('/tutoriels/gmail-smtp', 'en'),
+    '/tutorials/gmail-smtp'
+  );
+  assert.equal(
+    getAlternateLocalePath('/docs/gmail-smtp', 'fr'),
+    '/tutoriels/gmail-smtp'
+  );
+});
+
+test('route href helpers generate expected localized paths', () => {
+  assert.equal(getHomeHref('en'), '/');
+  assert.equal(getHomeHref('fr'), '/fr');
+  assert.equal(getProjectHref('demo', 'en'), '/projects/demo');
+  assert.equal(getProjectHref('demo', 'fr'), '/fr/projets/demo');
+  assert.equal(getTutorialHref('gmail-smtp', 'en'), '/tutorials/gmail-smtp');
+  assert.equal(getTutorialHref('gmail-smtp', 'fr'), '/tutoriels/gmail-smtp');
+});
+
+test('French and English content collections stay aligned in count and slugs', () => {
+  const enProjects = getProjects('en');
+  const frProjects = getProjects('fr');
+  assert.equal(enProjects.length, frProjects.length);
+  assert.deepEqual(
+    enProjects.map((p) => p.slug),
+    frProjects.map((p) => p.slug)
+  );
+
+  assert.equal(getSkillGroups('en').length, getSkillGroups('fr').length);
+  assert.equal(getExperienceTimeline('en').length, getExperienceTimeline('fr').length);
+  assert.equal(getProfile('en').keyMetrics.length, getProfile('fr').keyMetrics.length);
+  assert.equal(getTutorials('en').length, getTutorials('fr').length);
+  assert.ok(getGmailSmtpGuide('fr').title.length > 0);
+});
+
+test('contact form texts and validation errors are user-friendly and non-technical', () => {
+  const technicalTerms = [
+    /\bsmtp\b/i,
+    /\bgmail_smtp\b/i,
+    /\bapp password\b/i,
+    /\bjson\b/i,
+    /\bpayload\b/i,
+    /\benv\b/i,
+    /\bstack\b/i,
+  ];
+
+  for (const locale of ['en', 'fr'] as const) {
+    const dict = getDictionary(locale);
+    const formStrings = [
+      dict.contact.eyebrow,
+      dict.contact.heading,
+      dict.contact.description,
+      dict.contact.privacyNote,
+      ...Object.values(dict.contact.form),
+    ].join(' ');
+
+    for (const pattern of technicalTerms) {
+      assert.equal(
+        pattern.test(formStrings),
+        false,
+        `Unexpected technical term "${pattern}" in ${locale} contact form copy`
+      );
+    }
+
+    const validation = validateContactInput(
+      { name: '', email: 'invalid', message: 'short' },
+      locale
+    );
+    assert.equal(validation.valid, false);
+    const errorJoined = Object.values(validation.errors).join(' ');
+    for (const pattern of technicalTerms) {
+      assert.equal(pattern.test(errorJoined), false);
+    }
+  }
+});

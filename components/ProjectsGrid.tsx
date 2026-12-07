@@ -5,15 +5,23 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import {
-  PROJECTS,
-  PROJECT_CATEGORIES,
   filterProjectsByCategory,
+  getProjectCategories,
+  getProjects,
   type ProjectCategory,
 } from '@/lib/portfolio';
+import { getDictionary, getProjectHref, type Locale } from '@/lib/i18n';
 
-export default function ProjectsGrid() {
+interface ProjectsGridProps {
+  locale?: Locale;
+}
+
+export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
-  const visibleProjects = filterProjectsByCategory(PROJECTS, activeCategory);
+  const dict = getDictionary(locale);
+  const categories = getProjectCategories(locale);
+  const projects = getProjects(locale);
+  const visibleProjects = filterProjectsByCategory(projects, activeCategory);
 
   return (
     <section id="projects" className="scroll-mt-20 border-t border-zinc-200 py-20 dark:border-zinc-800/80">
@@ -21,22 +29,22 @@ export default function ProjectsGrid() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-              Selected Engineering Work
+              {dict.projects.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 [text-wrap:balance]">
-              Featured Projects & Case Studies
+              {dict.projects.heading}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Production architectures across applied AI &amp; RAG pipelines, high-concurrency community platforms, cross-platform mobile education, and 24x7 aviation systems.
+              {dict.projects.description}
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Filter projects by domain"
+            aria-label={dict.projects.filterAria}
             className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900/80"
           >
-            {PROJECT_CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const isActive = activeCategory === category.id;
               return (
                 <button
@@ -67,7 +75,7 @@ export default function ProjectsGrid() {
               className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors duration-150 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#111114] dark:hover:border-zinc-700"
             >
               <Link
-                href={`/projects/${project.slug}`}
+                href={getProjectHref(project.slug, locale)}
                 className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
@@ -107,7 +115,7 @@ export default function ProjectsGrid() {
                       {project.stack.slice(0, 4).join(' · ')}
                     </p>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 whitespace-nowrap shrink-0 transition-colors group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
-                      Case Study
+                      {dict.projects.caseStudyCta}
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </div>
