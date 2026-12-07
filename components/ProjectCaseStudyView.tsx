@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Github, MessageSquare } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import { getAdjacentProjects, type ProjectItem } from '@/lib/portfolio';
 import { getDictionary, getHomeHref, getProjectHref, type Locale } from '@/lib/i18n';
+import { buildCanonicalUrl } from '@/lib/site';
 
 interface ProjectCaseStudyViewProps {
   project: ProjectItem;
@@ -19,29 +20,68 @@ export default function ProjectCaseStudyView({
   const dict = getDictionary(locale);
   const homeHref = getHomeHref(locale);
   const { prev, next } = getAdjacentProjects(project.slug, locale);
+  const canonicalUrl = buildCanonicalUrl(getProjectHref(project.slug, locale));
+  const homeCanonicalUrl = buildCanonicalUrl(homeHref);
 
-  const articleJsonLd = {
+  const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'TechArticle',
-    headline: project.title,
-    description: project.summary,
-    inLanguage: locale,
-    author: {
-      '@type': 'Person',
-      name: 'LE Long',
-    },
-    keywords: project.stack.join(', '),
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: project.title,
+        description: project.summary,
+        url: canonicalUrl,
+        inLanguage: locale,
+        author: {
+          '@type': 'Person',
+          name: 'LE Long',
+          url: buildCanonicalUrl('/'),
+        },
+        publisher: {
+          '@type': 'Person',
+          name: 'LE Long',
+          url: buildCanonicalUrl('/'),
+        },
+        image: buildCanonicalUrl(project.thumbnail),
+        keywords: project.stack.join(', '),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: locale === 'fr' ? 'Accueil' : 'Home',
+            item: homeCanonicalUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: project.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   };
+
+  const sectionLinks = [
+    { id: 'overview', label: dict.projects.sections.overview },
+    { id: 'problem', label: dict.projects.sections.problem },
+    { id: 'architecture-overview', label: dict.projects.sections.architecture },
+    { id: 'decisions', label: dict.projects.sections.decisions },
+    { id: 'metrics', label: dict.projects.sections.metrics },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col">
       <LocaleHtmlLang locale={locale} />
       <Navbar locale={locale} />
 
-      <main className="flex-1 py-12 sm:py-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 py-12 sm:py-16 focus:outline-none">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
 
         <article className="mx-auto max-w-5xl px-6">
@@ -132,7 +172,7 @@ export default function ProjectCaseStudyView({
 
           <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="space-y-12 lg:col-span-8">
-              <section>
+              <section id="overview" className="scroll-mt-24">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {dict.projects.sections.overview}
                 </h2>
@@ -141,7 +181,7 @@ export default function ProjectCaseStudyView({
                 </p>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="problem" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {dict.projects.sections.problem}
                 </h2>
@@ -170,7 +210,7 @@ export default function ProjectCaseStudyView({
                 </ul>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="decisions" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {dict.projects.sections.decisions}
                 </h2>
@@ -191,7 +231,7 @@ export default function ProjectCaseStudyView({
                 </div>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="metrics" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {dict.projects.sections.metrics}
                 </h2>
@@ -215,7 +255,25 @@ export default function ProjectCaseStudyView({
 
             <aside className="lg:col-span-4">
               <div className="sticky top-24 space-y-6 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#111114]">
-                <div>
+                <nav aria-label={dict.projects.onThisPage}>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    {dict.projects.onThisPage}
+                  </h3>
+                  <ul className="mt-2.5 space-y-1.5">
+                    {sectionLinks.map((section) => (
+                      <li key={section.id}>
+                        <a
+                          href={`#${section.id}`}
+                          className="block py-1 text-xs font-medium text-zinc-600 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
+                        >
+                          {section.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+
+                <div className="border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     {dict.projects.sidebar.role}
                   </h3>
@@ -247,6 +305,16 @@ export default function ProjectCaseStudyView({
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
+                  <Link
+                    href={`${homeHref}?topic=${encodeURIComponent(project.title)}#contact`}
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
+                  >
+                    <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{dict.projects.discussSimilarCta}</span>
+                  </Link>
                 </div>
               </div>
             </aside>

@@ -51,3 +51,18 @@ test('repository engineering contract and best-practices docs exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'AGENTS.md')));
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'docs', 'GOOGLE_AI_STUDIO_BEST_PRACTICES.md')));
 });
+
+test('bilingual legal routes and SEO sitemap/robots routes exist', () => {
+  const requiredRoutes = [
+    path.join(ROOT_DIR, 'app', 'sitemap.ts'),
+    path.join(ROOT_DIR, 'app', 'robots.ts'),
+    path.join(ROOT_DIR, 'app', 'legal-notice', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'mentions-legales', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'privacy', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'confidentialite', 'page.tsx'),
+  ];
+
+  for (const routeFile of requiredRoutes) {
+    assert.ok(fs.existsSync(routeFile), `Missing required route: ${routeFile}`);
+  }
+});

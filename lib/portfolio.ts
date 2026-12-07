@@ -804,6 +804,11 @@ export interface ContactInput {
   email: string;
   subject?: string;
   message: string;
+  consentAccepted?: boolean;
+}
+
+export interface ContactValidationOptions {
+  requireConsent?: boolean;
 }
 
 export interface ContactValidationResult {
@@ -813,11 +818,13 @@ export interface ContactValidationResult {
 
 export function validateContactInput(
   input: ContactInput,
-  locale: Locale = 'en'
+  locale: Locale = 'en',
+  options: ContactValidationOptions = {}
 ): ContactValidationResult {
   const errors: Partial<Record<keyof ContactInput, string>> = {};
   const name = input.name.trim();
   const email = input.email.trim();
+  const subject = (input.subject ?? '').trim();
   const message = input.message.trim();
 
   if (name.length < 2) {
@@ -825,14 +832,26 @@ export function validateContactInput(
       locale === 'fr'
         ? 'Merci d’indiquer votre nom (au moins 2 caractères).'
         : 'Please enter your name (at least 2 characters).';
+  } else if (name.length > 120) {
+    errors.name =
+      locale === 'fr'
+        ? 'Le nom ne doit pas dépasser 120 caractères.'
+        : 'Please keep your name under 120 characters.';
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
+  if (!emailRegex.test(email) || email.length > 160) {
     errors.email =
       locale === 'fr'
         ? 'Merci de vérifier votre adresse e-mail, elle semble incomplète.'
         : 'Please check your email address — it does not look quite right.';
+  }
+
+  if (subject.length > 180) {
+    errors.subject =
+      locale === 'fr'
+        ? 'Le sujet ne doit pas dépasser 180 caractères.'
+        : 'Please keep the topic under 180 characters.';
   }
 
   if (message.length < 10) {
@@ -840,6 +859,18 @@ export function validateContactInput(
       locale === 'fr'
         ? 'Merci d’écrire quelques mots sur votre demande (au moins 10 caractères).'
         : 'Please write a short message so I know how I can help (at least 10 characters).';
+  } else if (message.length > 4000) {
+    errors.message =
+      locale === 'fr'
+        ? 'Votre message est un peu long (4 000 caractères maximum).'
+        : 'Please keep your message under 4,000 characters.';
+  }
+
+  if (options.requireConsent && input.consentAccepted !== true) {
+    errors.consentAccepted =
+      locale === 'fr'
+        ? 'Merci de confirmer votre accord pour le traitement de votre demande.'
+        : 'Please confirm that I may use these details to reply to your message.';
   }
 
   return {

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     languages: {
       en: '/tutorials/google-ai-studio-best-practices',
       fr: '/tutoriels/google-ai-studio-best-practices',
+      'x-default': '/tutorials/google-ai-studio-best-practices',
     },
   },
 };

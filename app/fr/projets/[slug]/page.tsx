@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: FrenchProjectPageProps): Prom
       languages: {
         en: `/projects/${project.slug}`,
         fr: `/fr/projets/${project.slug}`,
+        'x-default': `/projects/${project.slug}`,
       },
     },
     openGraph: {
@@ -39,21 +40,13 @@ export async function generateMetadata({ params }: FrenchProjectPageProps): Prom
       description: project.summary,
       type: 'article',
       locale: 'fr_FR',
+      alternateLocale: ['en_US'],
       url: `/fr/projets/${project.slug}`,
-      images: [
-        {
-          url: project.thumbnail,
-          width: 1200,
-          height: 900,
-          alt: project.thumbnailAlt,
-        },
-      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${project.title} — LE Long`,
       description: project.summary,
-      images: [project.thumbnail],
     },
   };
 }

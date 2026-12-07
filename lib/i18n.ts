@@ -12,6 +12,7 @@ export interface SiteDictionary {
   languageName: string;
   nav: {
     brandHref: string;
+    skipToContent: string;
     links: NavLinkItem[];
     switchToLabel: string;
     switchToAria: string;
@@ -22,6 +23,9 @@ export interface SiteDictionary {
   };
   hero: {
     locationTag: string;
+    availabilityLine: string;
+    engagementLabel: string;
+    engagementPaths: { label: string; topic: string }[];
     viewWorkCta: string;
     contactCta: string;
     featuredEyebrow: string;
@@ -31,10 +35,15 @@ export interface SiteDictionary {
     heading: string;
     description: string;
     filterAria: string;
+    showingCountLabel: string;
+    emptyFilter: string;
+    resetFilter: string;
     caseStudyCta: string;
     backToProjects: string;
     liveDemoCta: string;
     githubCta: string;
+    discussSimilarCta: string;
+    onThisPage: string;
     resultsAria: string;
     sections: {
       overview: string;
@@ -85,11 +94,16 @@ export interface SiteDictionary {
       namePlaceholder: string;
       emailLabel: string;
       emailPlaceholder: string;
+      topicPresetsLabel: string;
+      topicPresets: { label: string; value: string }[];
       topicLabel: string;
       topicOptional: string;
       topicPlaceholder: string;
       messageLabel: string;
       messagePlaceholder: string;
+      consentPrefix: string;
+      consentLinkLabel: string;
+      consentSuffix: string;
       replyNote: string;
       submitIdle: string;
       submitPending: string;
@@ -98,6 +112,7 @@ export interface SiteDictionary {
       successReset: string;
       unavailableError: string;
       networkError: string;
+      rateLimitError: string;
       genericError: string;
       linkedinFallbackCta: string;
     };
@@ -107,6 +122,11 @@ export interface SiteDictionary {
     contactLabel: string;
     tutorialsLabel: string;
     tutorialsHref: string;
+    legalNoticeLabel: string;
+    legalNoticeHref: string;
+    privacyLabel: string;
+    privacyHref: string;
+    cookielessNote: string;
   };
   tutorials: {
     indexPath: string;
@@ -127,6 +147,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     languageName: 'English',
     nav: {
       brandHref: '/',
+      skipToContent: 'Skip to main content',
       links: [
         { href: '/#projects', label: 'Projects' },
         { href: '/#skills', label: 'Skills' },
@@ -143,6 +164,13 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     hero: {
       locationTag: 'Software Engineering Degree — ENSIMAG · France & Remote',
+      availabilityLine: 'Open for advisory, senior full-stack AI delivery, and technical training',
+      engagementLabel: 'Start with an inquiry type:',
+      engagementPaths: [
+        { label: 'AI & RAG Architecture', topic: 'AI & RAG Architecture Consulting' },
+        { label: 'Full-Stack Engineering Role', topic: 'Senior Full-Stack / Lead Engineering Role' },
+        { label: 'Technical Team Training', topic: '1,000h-Grade Technical Training' },
+      ],
       viewWorkCta: 'View Work',
       contactCta: 'Contact',
       featuredEyebrow: 'Featured Case Study',
@@ -153,10 +181,15 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       description:
         'Production architectures across applied AI & RAG pipelines, high-concurrency community platforms, cross-platform mobile education, and 24x7 aviation systems.',
       filterAria: 'Filter projects by domain',
+      showingCountLabel: 'Showing',
+      emptyFilter: 'No case studies match this filter.',
+      resetFilter: 'Show all case studies',
       caseStudyCta: 'Case Study',
       backToProjects: 'Back to Projects',
       liveDemoCta: 'Live Architecture Demo',
       githubCta: 'View on GitHub',
+      discussSimilarCta: 'Discuss a similar architecture',
+      onThisPage: 'On this page',
       resultsAria: 'Results and metrics',
       sections: {
         overview: '01. Overview',
@@ -212,12 +245,22 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
         namePlaceholder: 'e.g. Camille Martin',
         emailLabel: 'Your email',
         emailPlaceholder: 'you@example.com',
+        topicPresetsLabel: 'Quick topic',
+        topicPresets: [
+          { label: 'AI & RAG Architecture', value: 'AI & RAG Architecture Consulting' },
+          { label: 'Lead Engineering Role', value: 'Senior Software / Lead Engineering Role' },
+          { label: 'Technical Training', value: '1,000h-Grade Technical Training' },
+        ],
         topicLabel: 'What is this about?',
         topicOptional: '(optional)',
         topicPlaceholder: 'Project idea, advice, training, or collaboration',
         messageLabel: 'Your message',
         messagePlaceholder:
           "Tell me a little about what you're looking for and when you'd like to start...",
+        consentPrefix:
+          'I agree that the details entered above may be used solely to respond to my inquiry in accordance with the ',
+        consentLinkLabel: 'Privacy & GDPR Policy',
+        consentSuffix: ' (never sold or stored in an external database).',
         replyNote: 'I usually reply within one business day.',
         submitIdle: 'Send message',
         submitPending: 'Sending...',
@@ -229,6 +272,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
           'This contact form is temporarily unavailable. You can message me directly on LinkedIn or try again a little later.',
         networkError:
           'Something went wrong while sending your message. Please check your internet connection and try again.',
+        rateLimitError:
+          'Too many messages were sent in a short window. Please wait a few minutes or message me directly on LinkedIn.',
         genericError: 'We could not send your message right now. Please try again in a moment.',
         linkedinFallbackCta: 'Message on LinkedIn',
       },
@@ -238,6 +283,11 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       contactLabel: 'Contact',
       tutorialsLabel: 'Tutorials',
       tutorialsHref: '/tutorials',
+      legalNoticeLabel: 'Legal Notice',
+      legalNoticeHref: '/legal-notice',
+      privacyLabel: 'Privacy & GDPR',
+      privacyHref: '/privacy',
+      cookielessNote: 'Zero tracking cookies · French LCEN & EU GDPR compliant',
     },
     tutorials: {
       indexPath: '/tutorials',
@@ -257,6 +307,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     languageName: 'Français',
     nav: {
       brandHref: '/fr',
+      skipToContent: 'Aller au contenu principal',
       links: [
         { href: '/fr#projects', label: 'Projets' },
         { href: '/fr#skills', label: 'Compétences' },
@@ -273,6 +324,13 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     hero: {
       locationTag: 'Ingénieur diplômé ENSIMAG · France & Remote',
+      availabilityLine: 'Disponible pour missions d’Architecture IA, Full-Stack & Formation Technique',
+      engagementLabel: 'Accès rapide selon votre besoin :',
+      engagementPaths: [
+        { label: 'Architecture IA & RAG', topic: 'Conseil Architecture IA & RAG' },
+        { label: 'Poste / Mission Lead Full-Stack', topic: 'Poste ou Mission Lead Full-Stack' },
+        { label: 'Formation Technique Équipes', topic: 'Formation Technique Full-Stack / IA' },
+      ],
       viewWorkCta: 'Voir les projets',
       contactCta: 'Prendre contact',
       featuredEyebrow: 'Étude de cas à la une',
@@ -283,10 +341,15 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       description:
         'Architectures de production mêlant IA appliquée et pipelines RAG, plateformes communautaires haute disponibilité, applications mobiles et systèmes aéronautiques 24h/24.',
       filterAria: 'Filtrer les projets par domaine',
+      showingCountLabel: 'Affichage',
+      emptyFilter: 'Aucune étude de cas ne correspond à ce filtre.',
+      resetFilter: 'Afficher tous les projets',
       caseStudyCta: 'Découvrir le cas',
       backToProjects: 'Retour aux projets',
       liveDemoCta: "Aperçu de l'architecture",
       githubCta: 'Voir sur GitHub',
+      discussSimilarCta: 'Échanger sur un projet similaire',
+      onThisPage: 'Sur cette page',
       resultsAria: 'Résultats et indicateurs',
       sections: {
         overview: '01. Vue d’ensemble',
@@ -343,12 +406,22 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
         namePlaceholder: 'Ex. Camille Martin',
         emailLabel: 'Votre adresse e-mail',
         emailPlaceholder: 'vous@exemple.com',
+        topicPresetsLabel: 'Sujet rapide',
+        topicPresets: [
+          { label: 'Architecture IA & RAG', value: 'Conseil Architecture IA & RAG' },
+          { label: 'Poste / Mission Lead', value: 'Poste ou Mission Lead Ingénierie' },
+          { label: 'Formation Technique', value: 'Formation Technique IA & Web' },
+        ],
         topicLabel: 'De quoi s’agit-il ?',
         topicOptional: '(facultatif)',
         topicPlaceholder: 'Idée de projet, conseil, formation ou collaboration',
         messageLabel: 'Votre message',
         messagePlaceholder:
           'Décrivez brièvement votre besoin et le calendrier souhaité...',
+        consentPrefix:
+          'J’accepte que les informations saisies soient utilisées uniquement pour répondre à ma demande conformément à la ',
+        consentLinkLabel: 'Politique de confidentialité & RGPD',
+        consentSuffix: ' (aucun stockage en base ni revente).',
         replyNote: 'Réponse habituelle sous 24 heures ouvrées.',
         submitIdle: 'Envoyer le message',
         submitPending: 'Envoi en cours...',
@@ -360,6 +433,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
           'Le formulaire de contact est momentanément indisponible. Vous pouvez m’écrire directement sur LinkedIn ou réessayer un peu plus tard.',
         networkError:
           'Une erreur est survenue lors de l’envoi. Vérifiez votre connexion internet et réessayez.',
+        rateLimitError:
+          'Trop de messages ont été envoyés en peu de temps. Merci de patienter quelques minutes ou de m’écrire sur LinkedIn.',
         genericError:
           'Impossible d’envoyer votre message pour le moment. Merci de réessayer dans quelques instants.',
         linkedinFallbackCta: 'Écrire sur LinkedIn',
@@ -370,6 +445,11 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       contactLabel: 'Contact',
       tutorialsLabel: 'Tutoriels',
       tutorialsHref: '/tutoriels',
+      legalNoticeLabel: 'Mentions légales',
+      legalNoticeHref: '/mentions-legales',
+      privacyLabel: 'Confidentialité & RGPD',
+      privacyHref: '/confidentialite',
+      cookielessNote: 'Zéro cookie traceur · Conformité LCEN & RGPD / CNIL',
     },
     tutorials: {
       indexPath: '/tutoriels',
@@ -402,6 +482,14 @@ export function getTutorialHref(slug: string, locale: Locale): string {
   return locale === 'fr' ? `/tutoriels/${slug}` : `/tutorials/${slug}`;
 }
 
+export function getLegalNoticeHref(locale: Locale): string {
+  return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
+}
+
+export function getPrivacyHref(locale: Locale): string {
+  return locale === 'fr' ? '/confidentialite' : '/privacy';
+}
+
 export function getAlternateLocalePath(pathname: string, targetLocale: Locale): string {
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
 
@@ -421,6 +509,12 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
     if (cleanPath === '/docs') return '/tutoriels';
     if (cleanPath.startsWith('/docs/')) {
       return cleanPath.replace('/docs/', '/tutoriels/');
+    }
+    if (cleanPath === '/legal-notice' || cleanPath === '/mentions-legales') {
+      return '/mentions-legales';
+    }
+    if (cleanPath === '/privacy' || cleanPath === '/confidentialite') {
+      return '/confidentialite';
     }
     return '/fr';
   }
@@ -443,6 +537,12 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
   if (cleanPath === '/docs') return '/tutorials';
   if (cleanPath.startsWith('/docs/')) {
     return cleanPath.replace('/docs/', '/tutorials/');
+  }
+  if (cleanPath === '/mentions-legales' || cleanPath === '/legal-notice') {
+    return '/legal-notice';
+  }
+  if (cleanPath === '/confidentialite' || cleanPath === '/privacy') {
+    return '/privacy';
   }
   if (cleanPath.startsWith('/projects/')) return cleanPath;
   return '/';

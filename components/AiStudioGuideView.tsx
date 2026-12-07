@@ -12,8 +12,9 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CopyCodeBlock from '@/components/CopyCodeBlock';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
-import { getDictionary, getHomeHref, type Locale } from '@/lib/i18n';
+import { getDictionary, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
 import { getAiStudioBestPracticesGuide } from '@/lib/ai-studio-guide';
+import { buildCanonicalUrl } from '@/lib/site';
 
 interface AiStudioGuideViewProps {
   locale: Locale;
@@ -23,13 +24,69 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
   const dict = getDictionary(locale);
   const guide = getAiStudioBestPracticesGuide(locale);
   const homeHref = getHomeHref(locale);
+  const canonicalUrl = buildCanonicalUrl(
+    getTutorialHref('google-ai-studio-best-practices', locale)
+  );
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: guide.title,
+        description: guide.lead,
+        url: canonicalUrl,
+        inLanguage: locale,
+        author: {
+          '@type': 'Person',
+          name: 'LE Long',
+          url: buildCanonicalUrl('/'),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: locale === 'fr' ? 'Accueil' : 'Home',
+            item: buildCanonicalUrl(homeHref),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: dict.tutorials.title,
+            item: buildCanonicalUrl(dict.tutorials.indexPath),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: guide.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+
+  const sectionAnchors = [
+    { id: 'architecture', label: guide.sections.architecture.heading },
+    { id: 'advisory', label: guide.sections.advisory.heading },
+    { id: 'team-matrix', label: guide.sections.teamMatrix.heading },
+    { id: 'agile-steps', label: guide.sections.agileSteps.heading },
+    { id: 'prompt-template', label: guide.sections.promptTemplate.heading },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col">
       <LocaleHtmlLang locale={locale} />
       <Navbar locale={locale} />
 
-      <main className="flex-1 py-12 sm:py-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 py-12 sm:py-16 focus:outline-none">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <article className="mx-auto max-w-5xl px-6">
           <div className="flex flex-wrap items-center gap-6">
             <Link
@@ -94,7 +151,7 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
 
           <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="space-y-12 lg:col-span-8">
-              <section>
+              <section id="architecture" className="scroll-mt-24">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.sections.architecture.heading}
                 </h2>
@@ -120,7 +177,7 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
                 </ul>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="advisory" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.sections.advisory.heading}
                 </h2>
@@ -184,7 +241,7 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
                 </div>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="team-matrix" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.sections.teamMatrix.heading}
                 </h2>
@@ -221,7 +278,7 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
                 </div>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="agile-steps" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.sections.agileSteps.heading}
                 </h2>
@@ -251,7 +308,7 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
                 </ol>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="prompt-template" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.sections.promptTemplate.heading}
                 </h2>
@@ -272,7 +329,25 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
 
             <aside className="lg:col-span-4">
               <div className="sticky top-24 space-y-6 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#111114]">
-                <div>
+                <nav aria-label={dict.projects.onThisPage}>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    {dict.projects.onThisPage}
+                  </h3>
+                  <ul className="mt-2.5 space-y-1.5">
+                    {sectionAnchors.map((section) => (
+                      <li key={section.id}>
+                        <a
+                          href={`#${section.id}`}
+                          className="block py-1 text-xs font-medium text-zinc-600 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
+                        >
+                          {section.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+
+                <div className="border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
                   <h2 className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
                     {guide.sidebar.title}
                   </h2>

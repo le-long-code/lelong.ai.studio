@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       languages: {
         en: `/projects/${project.slug}`,
         fr: `/fr/projets/${project.slug}`,
+        'x-default': `/projects/${project.slug}`,
       },
     },
     openGraph: {
@@ -39,21 +40,13 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       description: project.summary,
       type: 'article',
       locale: 'en_US',
+      alternateLocale: ['fr_FR'],
       url: `/projects/${project.slug}`,
-      images: [
-        {
-          url: project.thumbnail,
-          width: 1200,
-          height: 900,
-          alt: project.thumbnailAlt,
-        },
-      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${project.title} — LE Long`,
       description: project.summary,
-      images: [project.thumbnail],
     },
   };
 }

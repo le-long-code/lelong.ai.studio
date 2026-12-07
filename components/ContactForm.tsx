@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { CheckCircle2, ExternalLink, Github, Linkedin, Send, ShieldCheck } from 'lucide-react';
 import { getProfile, validateContactInput, type ContactInput } from '@/lib/portfolio';
-import { getDictionary, type Locale } from '@/lib/i18n';
+import { getDictionary, getPrivacyHref, type Locale } from '@/lib/i18n';
 
 interface ContactFormProps {
   locale?: Locale;
@@ -13,24 +14,63 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
   const profile = getProfile(locale);
   const dict = getDictionary(locale);
   const formCopy = dict.contact.form;
+  const privacyHref = getPrivacyHref(locale);
 
   const [formData, setFormData] = useState<ContactInput>({
     name: '',
     email: '',
     subject: '',
     message: '',
+    consentAccepted: false,
   });
+  const [honeypot, setHoneypot] = useState<string>('');
   const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string>>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [serverError, setServerError] = useState<string>('');
   const [showLinkedinFallback, setShowLinkedinFallback] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const topicParam = params.get('topic')?.trim();
+    const timer = topicParam
+      ? window.setTimeout(() => {
+          setFormData((prev) =>
+            prev.subject
+              ? prev
+              : {
+                  ...prev,
+                  subject: topicParam.slice(0, 180),
+                }
+          );
+        }, 0)
+      : undefined;
+
+    const onPrefillTopic = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      if (typeof customEvent.detail === 'string' && customEvent.detail.trim()) {
+        setStatus('idle');
+        setFormData((prev) => ({
+          ...prev,
+          subject: customEvent.detail.trim().slice(0, 180),
+        }));
+      }
+    };
+
+    window.addEventListener('lelong:prefill-topic', onPrefillTopic);
+    return () => {
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+      }
+      window.removeEventListener('lelong:prefill-topic', onPrefillTopic);
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setServerError('');
     setShowLinkedinFallback(false);
 
-    const validation = validateContactInput(formData, locale);
+    const validation = validateContactInput(formData, locale, { requireConsent: true });
     if (!validation.valid) {
       setErrors(validation.errors);
       return;
@@ -43,7 +83,7 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, locale }),
+        body: JSON.stringify({ ...formData, website: honeypot, locale }),
       });
 
       const payload = await response.json();
@@ -51,7 +91,10 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
         if (payload?.errors) {
           setErrors(payload.errors);
         }
-        if (response.status >= 500) {
+        if (response.status === 429) {
+          setServerError(formCopy.rateLimitError);
+          setShowLinkedinFallback(true);
+        } else if (response.status >= 500) {
           setServerError(formCopy.unavailableError);
           setShowLinkedinFallback(true);
         } else {
@@ -62,7 +105,14 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
       }
 
       setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        consentAccepted: false,
+      });
+      setHoneypot('');
     } catch {
       setServerError(formCopy.networkError);
       setStatus('error');
@@ -157,6 +207,50 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="contact-website">Website</label>
+                    <input
+                      id="contact-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      {formCopy.topicPresetsLabel}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {formCopy.topicPresets.map((preset) => {
+                        const selected = formData.subject === preset.value;
+                        return (
+                          <button
+                            key={preset.value}
+                            type="button"
+                            onClick={() =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                subject: selected ? '' : preset.value,
+                              }))
+                            }
+                            aria-pressed={selected}
+                            className={`min-h-9 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                              selected
+                                ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-950/40 dark:text-blue-300'
+                                : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700'
+                            }`}
+                          >
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -169,7 +263,9 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                         id="contact-name"
                         name="name"
                         type="text"
+                        autoComplete="name"
                         required
+                        aria-required="true"
                         value={formData.name}
                         onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                         aria-invalid={Boolean(errors.name)}
@@ -195,7 +291,9 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                         id="contact-email"
                         name="email"
                         type="email"
+                        autoComplete="email"
                         required
+                        aria-required="true"
                         value={formData.email}
                         onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                         aria-invalid={Boolean(errors.email)}
@@ -217,7 +315,7 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                       className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
                     >
                       {formCopy.topicLabel}{' '}
-                      <span className="font-normal text-zinc-400">{formCopy.topicOptional}</span>
+                      <span className="font-normal text-zinc-500 dark:text-zinc-400">{formCopy.topicOptional}</span>
                     </label>
                     <input
                       id="contact-subject"
@@ -225,9 +323,16 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                       type="text"
                       value={formData.subject}
                       onChange={(e) => setFormData((prev) => ({ ...prev, subject: e.target.value }))}
+                      aria-invalid={Boolean(errors.subject)}
+                      aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                       placeholder={formCopy.topicPlaceholder}
                       className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-blue-400"
                     />
+                    {errors.subject && (
+                      <p id="contact-subject-error" role="alert" className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+                        {errors.subject}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -242,6 +347,7 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                       name="message"
                       rows={4}
                       required
+                      aria-required="true"
                       value={formData.message}
                       onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                       aria-invalid={Boolean(errors.message)}
@@ -252,6 +358,42 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                     {errors.message && (
                       <p id="contact-message-error" role="alert" className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400">
                         {errors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-consent"
+                      className="flex items-start gap-3 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400"
+                    >
+                      <input
+                        id="contact-consent"
+                        name="consentAccepted"
+                        type="checkbox"
+                        checked={Boolean(formData.consentAccepted)}
+                        onChange={(e) =>
+                          setFormData((prev) => ({ ...prev, consentAccepted: e.target.checked }))
+                        }
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.consentAccepted)}
+                        aria-describedby={errors.consentAccepted ? 'contact-consent-error' : undefined}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-zinc-300 text-blue-600 focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950"
+                      />
+                      <span>
+                        {formCopy.consentPrefix}
+                        <Link
+                          href={privacyHref}
+                          className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                        >
+                          {formCopy.consentLinkLabel}
+                        </Link>
+                        {formCopy.consentSuffix}
+                      </span>
+                    </label>
+                    {errors.consentAccepted && (
+                      <p id="contact-consent-error" role="alert" className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+                        {errors.consentAccepted}
                       </p>
                     )}
                   </div>
@@ -274,7 +416,7 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between gap-4 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
                       {formCopy.replyNote}
                     </p>

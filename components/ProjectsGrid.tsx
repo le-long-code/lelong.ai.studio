@@ -46,6 +46,7 @@ export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
           >
             {categories.map((category) => {
               const isActive = activeCategory === category.id;
+              const count = filterProjectsByCategory(projects, category.id).length;
               return (
                 <button
                   key={category.id}
@@ -58,13 +59,34 @@ export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
                       : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
                   }`}
                 >
-                  {category.label}
+                  {category.label}{' '}
+                  <span className="ml-1 font-mono text-[11px] tabular-nums opacity-75">
+                    ({count})
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
 
+        <p aria-live="polite" className="sr-only">
+          {dict.projects.showingCountLabel} {visibleProjects.length} / {projects.length}
+        </p>
+
+        {visibleProjects.length === 0 ? (
+          <div className="mt-12 rounded-xl border border-zinc-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-[#111114]">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              {dict.projects.emptyFilter}
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('all')}
+              className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
+            >
+              {dict.projects.resetFilter}
+            </button>
+          </div>
+        ) : (
         <div
           data-testid="projects-grid"
           className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2"
@@ -124,6 +146,7 @@ export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
             </article>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

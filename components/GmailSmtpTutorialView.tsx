@@ -4,8 +4,9 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CopyCodeBlock from '@/components/CopyCodeBlock';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
-import { getDictionary, getHomeHref, type Locale } from '@/lib/i18n';
+import { getDictionary, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
 import { getGmailSmtpGuide } from '@/lib/tutorials';
+import { buildCanonicalUrl } from '@/lib/site';
 
 const ENV_SNIPPET = `GMAIL_SMTP_USER="your.email@gmail.com"
 GMAIL_SMTP_APP_PASSWORD="abcd efgh ijkl mnop"
@@ -43,13 +44,67 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
   const dict = getDictionary(locale);
   const guide = getGmailSmtpGuide(locale);
   const homeHref = getHomeHref(locale);
+  const canonicalUrl = buildCanonicalUrl(getTutorialHref('gmail-smtp', locale));
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: guide.title,
+        description: guide.lead,
+        url: canonicalUrl,
+        inLanguage: locale,
+        author: {
+          '@type': 'Person',
+          name: 'LE Long',
+          url: buildCanonicalUrl('/'),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: locale === 'fr' ? 'Accueil' : 'Home',
+            item: buildCanonicalUrl(homeHref),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: dict.tutorials.title,
+            item: buildCanonicalUrl(dict.tutorials.indexPath),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: guide.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+
+  const sectionAnchors = [
+    { id: 'step-1', label: guide.steps.step1.heading },
+    { id: 'step-2', label: guide.steps.step2.heading },
+    { id: 'step-3', label: guide.steps.step3.heading },
+    { id: 'step-4', label: guide.steps.step4.heading },
+    { id: 'step-5', label: guide.steps.step5.heading },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col">
       <LocaleHtmlLang locale={locale} />
       <Navbar locale={locale} />
 
-      <main className="flex-1 py-12 sm:py-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 py-12 sm:py-16 focus:outline-none">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <article className="mx-auto max-w-5xl px-6">
           <div className="flex flex-wrap items-center gap-6">
             <Link
@@ -114,7 +169,7 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
 
           <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="space-y-12 lg:col-span-8">
-              <section>
+              <section id="step-1" className="scroll-mt-24">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.steps.step1.heading}
                 </h2>
@@ -133,7 +188,7 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
                 </ol>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="step-2" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.steps.step2.heading}
                 </h2>
@@ -152,7 +207,7 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
                 </ol>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="step-3" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.steps.step3.heading}
                 </h2>
@@ -208,7 +263,7 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
                 </div>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="step-4" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.steps.step4.heading}
                 </h2>
@@ -234,7 +289,7 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
                 </ul>
               </section>
 
-              <section className="border-t border-zinc-200 pt-10 dark:border-zinc-800">
+              <section id="step-5" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
                 <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {guide.steps.step5.heading}
                 </h2>
@@ -267,7 +322,25 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
 
             <aside className="lg:col-span-4">
               <div className="sticky top-24 space-y-6 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#111114]">
-                <div>
+                <nav aria-label={dict.projects.onThisPage}>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    {dict.projects.onThisPage}
+                  </h3>
+                  <ul className="mt-2.5 space-y-1.5">
+                    {sectionAnchors.map((section) => (
+                      <li key={section.id}>
+                        <a
+                          href={`#${section.id}`}
+                          className="block py-1 text-xs font-medium text-zinc-600 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
+                        >
+                          {section.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+
+                <div className="border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
                   <h2 className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
                     {guide.sidebar.title}
                   </h2>

@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import { getDictionary, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
 import { getTutorials } from '@/lib/tutorials';
+import { buildCanonicalUrl } from '@/lib/site';
 
 interface TutorialsIndexViewProps {
   locale: Locale;
@@ -14,13 +15,48 @@ export default function TutorialsIndexView({ locale }: TutorialsIndexViewProps) 
   const dict = getDictionary(locale);
   const homeHref = getHomeHref(locale);
   const tutorials = getTutorials(locale);
+  const canonicalUrl = buildCanonicalUrl(dict.tutorials.indexPath);
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: dict.tutorials.title,
+        description: dict.tutorials.description,
+        url: canonicalUrl,
+        inLanguage: locale,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: locale === 'fr' ? 'Accueil' : 'Home',
+            item: buildCanonicalUrl(homeHref),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: dict.tutorials.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
       <LocaleHtmlLang locale={locale} />
       <Navbar locale={locale} />
 
-      <main className="flex-1 py-12 sm:py-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 py-12 sm:py-16 focus:outline-none">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <div className="mx-auto max-w-5xl px-6">
           <div>
             <Link

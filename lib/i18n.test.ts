@@ -69,6 +69,11 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
     getAlternateLocalePath('/docs/google-ai-studio-best-practices', 'fr'),
     '/tutoriels/google-ai-studio-best-practices'
   );
+
+  assert.equal(getAlternateLocalePath('/legal-notice', 'fr'), '/mentions-legales');
+  assert.equal(getAlternateLocalePath('/mentions-legales', 'en'), '/legal-notice');
+  assert.equal(getAlternateLocalePath('/privacy', 'fr'), '/confidentialite');
+  assert.equal(getAlternateLocalePath('/confidentialite', 'en'), '/privacy');
 });
 
 test('route href helpers generate expected localized paths', () => {
@@ -136,7 +141,9 @@ test('contact form texts and validation errors are user-friendly and non-technic
       dict.contact.heading,
       dict.contact.description,
       dict.contact.privacyNote,
-      ...Object.values(dict.contact.form),
+      ...Object.values(dict.contact.form).flatMap((val) =>
+        Array.isArray(val) ? val.map((item) => `${item.label} ${item.value}`) : [String(val)]
+      ),
     ].join(' ');
 
     for (const pattern of technicalTerms) {
@@ -148,10 +155,12 @@ test('contact form texts and validation errors are user-friendly and non-technic
     }
 
     const validation = validateContactInput(
-      { name: '', email: 'invalid', message: 'short' },
-      locale
+      { name: '', email: 'invalid', message: 'short', consentAccepted: false },
+      locale,
+      { requireConsent: true }
     );
     assert.equal(validation.valid, false);
+    assert.ok(validation.errors.consentAccepted);
     const errorJoined = Object.values(validation.errors).join(' ');
     for (const pattern of technicalTerms) {
       assert.equal(pattern.test(errorJoined), false);

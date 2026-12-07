@@ -9,6 +9,7 @@ import ExperienceSection from '@/components/ExperienceSection';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
+import TopicIntentLinks from '@/components/TopicIntentLinks';
 import { getProfile, getProjects } from '@/lib/portfolio';
 import { getDictionary, getProjectHref, type Locale } from '@/lib/i18n';
 
@@ -27,7 +28,7 @@ export default function HomePageView({ locale }: HomePageViewProps) {
       <LocaleHtmlLang locale={locale} />
       <Navbar locale={locale} />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <section className="py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
@@ -45,7 +46,11 @@ export default function HomePageView({ locale }: HomePageViewProps) {
                     {profile.bio}
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <p className="mt-4 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                    {dict.hero.availabilityLine}
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-4">
                     <Link
                       href="#projects"
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
@@ -62,6 +67,11 @@ export default function HomePageView({ locale }: HomePageViewProps) {
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
+
+                  <TopicIntentLinks
+                    heading={dict.hero.engagementLabel}
+                    paths={dict.hero.engagementPaths}
+                  />
                 </MotionReveal>
               </div>
 

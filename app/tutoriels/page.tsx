@@ -2,14 +2,15 @@ import type { Metadata } from 'next';
 import TutorialsIndexView from '@/components/TutorialsIndexView';
 
 export const metadata: Metadata = {
-  title: 'Tutoriels & Guides pratiques',
+  title: 'Tutoriels & Guides d’ingénierie',
   description:
-    'Guides pas à pas et documentation pour configurer et utiliser les fonctionnalités du site.',
+    'Guides pratiques et documentation technique pas à pas : bonnes pratiques Google AI Studio en agile et configuration sécurisée Gmail SMTP.',
   alternates: {
     canonical: '/tutoriels',
     languages: {
       en: '/tutorials',
       fr: '/tutoriels',
+      'x-default': '/tutorials',
     },
   },
 };

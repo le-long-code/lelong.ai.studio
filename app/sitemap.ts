@@ -1,0 +1,124 @@
+import type { MetadataRoute } from 'next';
+import { PROJECTS } from '@/lib/portfolio';
+import { getTutorials } from '@/lib/tutorials';
+import { buildCanonicalUrl } from '@/lib/site';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date('2026-12-07T00:00:00.000Z');
+  const tutorials = getTutorials('en');
+
+  const staticPairs: {
+    en: string;
+    fr: string;
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+    priority: number;
+  }[] = [
+    { en: '/', fr: '/fr', changeFrequency: 'weekly', priority: 1.0 },
+    { en: '/tutorials', fr: '/tutoriels', changeFrequency: 'monthly', priority: 0.8 },
+    { en: '/legal-notice', fr: '/mentions-legales', changeFrequency: 'yearly', priority: 0.3 },
+    { en: '/privacy', fr: '/confidentialite', changeFrequency: 'yearly', priority: 0.3 },
+  ];
+
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const pair of staticPairs) {
+    const enUrl = buildCanonicalUrl(pair.en);
+    const frUrl = buildCanonicalUrl(pair.fr);
+
+    entries.push({
+      url: enUrl,
+      lastModified,
+      changeFrequency: pair.changeFrequency,
+      priority: pair.priority,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+
+    entries.push({
+      url: frUrl,
+      lastModified,
+      changeFrequency: pair.changeFrequency,
+      priority: pair.priority,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+  }
+
+  for (const project of PROJECTS) {
+    const enUrl = buildCanonicalUrl(`/projects/${project.slug}`);
+    const frUrl = buildCanonicalUrl(`/fr/projets/${project.slug}`);
+
+    entries.push({
+      url: enUrl,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+
+    entries.push({
+      url: frUrl,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+  }
+
+  for (const tutorial of tutorials) {
+    const enUrl = buildCanonicalUrl(`/tutorials/${tutorial.slug}`);
+    const frUrl = buildCanonicalUrl(`/tutoriels/${tutorial.slug}`);
+
+    entries.push({
+      url: enUrl,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+
+    entries.push({
+      url: frUrl,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+  }
+
+  return entries;
+}

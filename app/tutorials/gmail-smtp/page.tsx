@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     languages: {
       en: '/tutorials/gmail-smtp',
       fr: '/tutoriels/gmail-smtp',
+      'x-default': '/tutorials/gmail-smtp',
     },
   },
 };
