@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#F4F6FA"/>
+  <defs>
+    <pattern id="dots2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots2)"/>
+
+  <!-- Architecture Diagram Container -->
+  <rect x="96" y="96" width="1008" height="708" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Top Header Strip -->
+  <rect x="144" y="140" width="220" height="14" rx="7" fill="#0F172A"/>
+  <rect x="144" y="168" width="360" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="910" y="140" width="146" height="36" rx="8" fill="#2563EB"/>
+  <rect x="942" y="154" width="82" height="8" rx="4" fill="#FFFFFF"/>
+
+  <line x1="144" y1="212" x2="1056" y2="212" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- API Gateway & Microservices Topology -->
+  <!-- Left Column: Civic Clients -->
+  <rect x="144" y="256" width="220" height="120" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="172" y="286" width="90" height="10" rx="5" fill="#2563EB"/>
+  <rect x="172" y="312" width="156" height="8" rx="4" fill="#64748B"/>
+  <rect x="172" y="332" width="124" height="8" rx="4" fill="#94A3B8"/>
+
+  <rect x="144" y="408" width="220" height="120" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="172" y="438" width="110" height="10" rx="5" fill="#0F172A"/>
+  <rect x="172" y="464" width="144" height="8" rx="4" fill="#64748B"/>
+  <rect x="172" y="484" width="112" height="8" rx="4" fill="#94A3B8"/>
+
+  <rect x="144" y="560" width="220" height="120" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="172" y="590" width="84" height="10" rx="5" fill="#0F172A"/>
+  <rect x="172" y="616" width="150" height="8" rx="4" fill="#64748B"/>
+  <rect x="172" y="636" width="130" height="8" rx="4" fill="#94A3B8"/>
+
+  <!-- Connectors Left -> Center -->
+  <path d="M 364 316 L 444 316 L 444 438 L 496 438" stroke="#94A3B8" stroke-width="2" fill="none"/>
+  <path d="M 364 468 L 496 468" stroke="#2563EB" stroke-width="2.5" fill="none"/>
+  <path d="M 364 620 L 444 620 L 444 498 L 496 498" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+  <!-- Center Core: Symfony + API Platform -->
+  <rect x="496" y="340" width="248" height="256" rx="16" fill="#0F172A"/>
+  <rect x="528" y="376" width="120" height="12" rx="6" fill="#3B82F6"/>
+  <rect x="528" y="408" width="184" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="528" y="428" width="160" height="8" rx="4" fill="#64748B"/>
+  <rect x="528" y="468" width="184" height="44" rx="8" fill="#1E293B" stroke="#334155"/>
+  <rect x="546" y="486" width="110" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="528" y="528" width="184" height="44" rx="8" fill="#1E293B" stroke="#334155"/>
+  <rect x="546" y="546" width="132" height="8" rx="4" fill="#93C5FD"/>
+
+  <!-- Connectors Center -> Right -->
+  <path d="M 744 428 L 836 428 L 836 336 L 876 336" stroke="#2563EB" stroke-width="2.5" fill="none"/>
+  <path d="M 744 508 L 836 508 L 836 600 L 876 600" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+  <!-- Right Column: PostgreSQL & Docker -->
+  <rect x="876" y="256" width="180" height="184" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <ellipse cx="966" cy="306" rx="44" ry="14" fill="#2563EB" opacity="0.2" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 922 306 L 922 366 C 922 374, 1010 374, 1010 366 L 1010 306" stroke="#2563EB" stroke-width="2" fill="none"/>
+  <path d="M 922 336 C 922 344, 1010 344, 1010 336" stroke="#2563EB" stroke-width="2" fill="none"/>
+  <rect x="920" y="398" width="92" height="8" rx="4" fill="#1E40AF"/>
+
+  <rect x="876" y="496" width="180" height="184" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="912" y="534" width="108" height="28" rx="6" fill="#0F172A"/>
+  <rect x="912" y="576" width="108" height="28" rx="6" fill="#334155"/>
+  <rect x="912" y="618" width="108" height="28" rx="6" fill="#64748B"/>
+</svg>

@@ -1,0 +1,122 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  PROJECTS,
+  PROJECT_CATEGORIES,
+  filterProjectsByCategory,
+  type ProjectCategory,
+} from '@/lib/portfolio';
+
+export default function ProjectsGrid() {
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
+  const visibleProjects = filterProjectsByCategory(PROJECTS, activeCategory);
+
+  return (
+    <section id="projects" className="scroll-mt-20 border-t border-zinc-200 py-20 dark:border-zinc-800/80">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+              Selected Engineering Work
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 [text-wrap:balance]">
+              Featured Projects & Case Studies
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Production architectures across applied AI vision pipelines, high-concurrency civic APIs, cross-platform mobile education, and 24x7 aviation systems.
+            </p>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter projects by domain"
+            className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900/80"
+          >
+            {PROJECT_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setActiveCategory(category.id)}
+                  aria-pressed={isActive}
+                  className={`min-h-9 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                    isActive
+                      ? 'bg-white text-zinc-950 dark:bg-zinc-800 dark:text-zinc-50'
+                      : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  }`}
+                >
+                  {category.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div
+          data-testid="projects-grid"
+          className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2"
+        >
+          {visibleProjects.map((project) => (
+            <article
+              key={project.slug}
+              className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors duration-150 hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#111114] dark:hover:border-zinc-700"
+            >
+              <Link
+                href={`/projects/${project.slug}`}
+                className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+                  <Image
+                    src={project.thumbnail}
+                    alt={project.thumbnailAlt}
+                    fill
+                    referrerPolicy="no-referrer"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                      <span className="font-medium text-blue-600 dark:text-blue-400">
+                        {project.categoryLabel}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">{project.year}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="truncate">{project.role}</span>
+                    </div>
+
+                    <h3 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-zinc-50 dark:group-hover:text-blue-400">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-zinc-100 pt-4 dark:border-zinc-800/80">
+                    <p className="truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      {project.stack.slice(0, 4).join(' · ')}
+                    </p>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 whitespace-nowrap shrink-0 transition-colors group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                      Case Study
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

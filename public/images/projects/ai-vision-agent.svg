@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#0D1117"/>
+  <defs>
+    <pattern id="grid1" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#grid1)"/>
+  <rect width="1200" height="900" fill="url(#accent1)"/>
+
+  <!-- Pipeline Window Frame -->
+  <rect x="110" y="100" width="980" height="700" rx="16" fill="#131922" stroke="#263143" stroke-width="2"/>
+  <rect x="110" y="100" width="980" height="52" rx="16" fill="#18202C"/>
+  <rect x="110" y="136" width="980" height="16" fill="#18202C"/>
+  <line x1="110" y1="152" x2="1090" y2="152" stroke="#263143" stroke-width="1.5"/>
+  <circle cx="148" cy="126" r="6" fill="#334155"/>
+  <circle cx="170" cy="126" r="6" fill="#334155"/>
+  <circle cx="192" cy="126" r="6" fill="#334155"/>
+  <rect x="440" y="116" width="320" height="20" rx="6" fill="#0D1117" stroke="#263143"/>
+
+  <!-- Left Vision Frame -->
+  <rect x="150" y="192" width="520" height="400" rx="12" fill="#0B0F16" stroke="#263143" stroke-width="1.5"/>
+  <!-- Bounding Box 1 -->
+  <rect x="206" y="246" width="210" height="170" rx="4" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="8 4"/>
+  <rect x="206" y="222" width="128" height="24" rx="4" fill="#2563EB"/>
+  <rect x="218" y="231" width="94" height="6" rx="3" fill="#FFFFFF"/>
+  <!-- Keypoints inside bbox -->
+  <circle cx="272" cy="306" r="5" fill="#60A5FA"/>
+  <circle cx="344" cy="318" r="5" fill="#60A5FA"/>
+  <circle cx="308" cy="364" r="5" fill="#60A5FA"/>
+  <line x1="272" y1="306" x2="344" y2="318" stroke="#3B82F6" stroke-width="1.5"/>
+  <line x1="344" y1="318" x2="308" y2="364" stroke="#3B82F6" stroke-width="1.5"/>
+  <line x1="272" y1="306" x2="308" y2="364" stroke="#3B82F6" stroke-width="1.5"/>
+
+  <!-- Bounding Box 2 -->
+  <rect x="456" y="348" width="168" height="190" rx="4" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="456" y="324" width="110" height="24" rx="4" fill="#0284C7"/>
+  <rect x="468" y="333" width="76" height="6" rx="3" fill="#FFFFFF"/>
+
+  <!-- Right Agent Reasoning Stack -->
+  <rect x="706" y="192" width="344" height="118" rx="10" fill="#17202D" stroke="#2A3A50" stroke-width="1.5"/>
+  <rect x="730" y="218" width="110" height="10" rx="5" fill="#3B82F6"/>
+  <rect x="730" y="244" width="280" height="8" rx="4" fill="#475569"/>
+  <rect x="730" y="264" width="230" height="8" rx="4" fill="#334155"/>
+  <rect x="730" y="284" width="190" height="8" rx="4" fill="#334155"/>
+
+  <rect x="706" y="332" width="344" height="118" rx="10" fill="#17202D" stroke="#2A3A50" stroke-width="1.5"/>
+  <rect x="730" y="358" width="140" height="10" rx="5" fill="#38BDF8"/>
+  <rect x="730" y="384" width="270" height="8" rx="4" fill="#475569"/>
+  <rect x="730" y="404" width="245" height="8" rx="4" fill="#334155"/>
+  <rect x="730" y="424" width="160" height="8" rx="4" fill="#334155"/>
+
+  <rect x="706" y="472" width="344" height="120" rx="10" fill="#17202D" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="730" y="498" width="96" height="10" rx="5" fill="#60A5FA"/>
+  <rect x="730" y="524" width="290" height="8" rx="4" fill="#64748B"/>
+  <rect x="730" y="544" width="210" height="8" rx="4" fill="#475569"/>
+  <rect x="730" y="564" width="250" height="8" rx="4" fill="#334155"/>
+
+  <!-- Bottom Timeline / Inference Graph -->
+  <rect x="150" y="622" width="900" height="140" rx="12" fill="#0B0F16" stroke="#263143" stroke-width="1.5"/>
+  <path d="M 190 726 C 260 726, 290 664, 360 676 C 430 688, 470 648, 540 658 C 610 668, 660 710, 740 670 C 820 630, 900 662, 1000 646" stroke="#3B82F6" stroke-width="3" fill="none"/>
+  <circle cx="360" cy="676" r="6" fill="#3B82F6"/>
+  <circle cx="540" cy="658" r="6" fill="#38BDF8"/>
+  <circle cx="740" cy="670" r="6" fill="#3B82F6"/>
+  <circle cx="1000" cy="646" r="6" fill="#60A5FA"/>
+</svg>
