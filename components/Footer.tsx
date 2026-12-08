@@ -17,7 +17,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
-            <p className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
+            <p className="font-display text-base font-semibold uppercase tracking-wide text-zinc-950 dark:text-zinc-50">
               {profile.name}
             </p>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">

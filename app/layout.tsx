@@ -91,6 +91,8 @@ const siteJsonLd = {
       '@type': 'Person',
       '@id': `${buildCanonicalUrl('/')}#person`,
       name: 'LE Long',
+      familyName: 'LE',
+      givenName: 'Long',
       jobTitle: 'Full-Stack AI Software Engineer & Technical Trainer',
       url: buildCanonicalUrl('/'),
       alumniOf: {

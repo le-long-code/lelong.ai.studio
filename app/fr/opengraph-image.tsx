@@ -29,8 +29,8 @@ export default function FrenchOpenGraphImage() {
             paddingBottom: '24px',
           }}
         >
-          <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em' }}>
-            LE Long
+          <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: '0.04em' }}>
+            LE LONG
           </span>
           <span style={{ fontSize: 20, color: '#60A5FA', fontWeight: 600 }}>
             lelong.ai.studio/fr

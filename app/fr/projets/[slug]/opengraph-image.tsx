@@ -13,7 +13,7 @@ export default async function FrenchProjectOpenGraphImage({
   const project = getProjectBySlug(slug, 'fr');
 
   const title = project?.title ?? 'Étude de cas technique';
-  const subtitle = project?.summary ?? 'Architecture logicielle & IA par LE Long';
+  const subtitle = project?.summary ?? 'Architecture logicielle & IA — LE Long';
   const category = project?.categoryLabel ?? 'Étude de cas';
   const stack = project?.stack.slice(0, 5).join(' · ') ?? 'Next.js · TypeScript · IA';
 
@@ -41,7 +41,7 @@ export default async function FrenchProjectOpenGraphImage({
             paddingBottom: '24px',
           }}
         >
-          <span style={{ fontSize: 26, fontWeight: 700 }}>LE Long · Étude de cas</span>
+          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.03em' }}>LE LONG · Étude de cas</span>
           <span style={{ fontSize: 20, color: '#60A5FA', fontWeight: 600 }}>
             {category}
           </span>

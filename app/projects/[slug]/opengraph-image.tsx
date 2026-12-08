@@ -41,7 +41,7 @@ export default async function ProjectOpenGraphImage({
             paddingBottom: '24px',
           }}
         >
-          <span style={{ fontSize: 26, fontWeight: 700 }}>LE Long · Case Study</span>
+          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.03em' }}>LE LONG · Case Study</span>
           <span style={{ fontSize: 20, color: '#60A5FA', fontWeight: 600 }}>
             {category}
           </span>

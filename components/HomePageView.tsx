@@ -47,7 +47,7 @@ export default function HomePageView({ locale }: HomePageViewProps) {
                   </p>
 
                   <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08] dark:text-zinc-50 [text-wrap:balance]">
-                    {profile.name} — {profile.headline}
+                    <span className="uppercase tracking-[0.02em]">{profile.name}</span> — {profile.headline}
                   </h1>
 
                   <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">

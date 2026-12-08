@@ -22,7 +22,7 @@ export default function Navbar({ locale = 'en' }: NavbarProps) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6 lg:gap-8">
         <Link
           href={dict.nav.brandHref}
-          className="font-display text-lg font-bold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-50 dark:hover:text-blue-400"
+          className="font-display text-lg font-bold uppercase tracking-wide text-zinc-950 whitespace-nowrap shrink-0 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-50 dark:hover:text-blue-400"
         >
           LE Long
         </Link>
