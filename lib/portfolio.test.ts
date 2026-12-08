@@ -1,8 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  HERO_WORKSPACE_IMAGE,
   PROFILE,
   PROJECTS,
+  PROJECTS_FR,
   SKILL_GROUPS,
   getProjectBySlug,
   getAdjacentProjects,
@@ -71,4 +75,28 @@ test('PROFILE and SKILL_GROUPS reflect uploaded CV without exposing direct email
   assert.ok(allSkillsText.includes('Go'));
   assert.ok(allSkillsText.includes('NextJS'));
   assert.ok(allSkillsText.includes('ExpressJS'));
+});
+
+test('multimedia assets exist locally in public/, mix indoor and outdoor scenes, and stay aligned across locales', () => {
+  const publicDir = path.join(process.cwd(), 'public');
+  const heroAssetPath = path.join(publicDir, HERO_WORKSPACE_IMAGE.replace(/^\//, ''));
+  assert.equal(fs.existsSync(heroAssetPath), true, `Missing hero image: ${heroAssetPath}`);
+
+  const settings = new Set(PROJECTS.map((p) => p.sceneSetting));
+  assert.equal(settings.has('indoor'), true);
+  assert.equal(settings.has('outdoor'), true);
+
+  PROJECTS.forEach((project, idx) => {
+    const frProject = PROJECTS_FR[idx];
+    assert.equal(project.slug, frProject.slug);
+    assert.equal(project.thumbnail, frProject.thumbnail);
+    assert.equal(project.sceneSetting, frProject.sceneSetting);
+    assert.ok(project.thumbnailAlt.length > 20);
+    assert.ok(frProject.thumbnailAlt.length > 20);
+    assert.ok(project.mediaCaption.length > 10);
+    assert.ok(frProject.mediaCaption.length > 10);
+
+    const diskPath = path.join(publicDir, project.thumbnail.replace(/^\//, ''));
+    assert.equal(fs.existsSync(diskPath), true, `Missing project image: ${diskPath}`);
+  });
 });

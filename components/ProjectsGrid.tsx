@@ -110,6 +110,7 @@ export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
                         <ResilientImage
                           src={project.thumbnail}
                           alt={project.thumbnailAlt}
+                          fallbackTitle={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 50vw"
                           className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"

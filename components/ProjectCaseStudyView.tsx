@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, MessageSquare } from 'lucide-react';
-import ResilientImage from '@/components/ResilientImage';
+import CaseStudyMediaViewer from '@/components/CaseStudyMediaViewer';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
@@ -143,23 +143,16 @@ export default function ProjectCaseStudyView({
             </div>
           </header>
 
-          <div className="mt-10 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-            <div className={`h-[3px] w-full bg-gradient-to-r ${accent.topAccentGradientClass}`} />
-            <div className="relative aspect-[4/3] w-full">
-              <ResilientImage
-                src={project.thumbnail}
-                alt={project.thumbnailAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
-              />
-            </div>
-          </div>
+          <CaseStudyMediaViewer
+            src={project.thumbnail}
+            alt={project.thumbnailAlt}
+            title={project.title}
+            caption={project.mediaCaption}
+            metaLine={`${project.categoryLabel} · ${project.year} · ${project.clientOrContext}`}
+            topAccentGradientClass={accent.topAccentGradientClass}
+            expandLabel={dict.projects.expandVisualLabel}
+            closeLabel={dict.projects.closeLightboxLabel}
+          />
 
           <section
             aria-label={dict.projects.resultsAria}

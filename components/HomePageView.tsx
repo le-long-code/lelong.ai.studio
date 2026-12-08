@@ -11,7 +11,7 @@ import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import TopicIntentLinks from '@/components/TopicIntentLinks';
-import { getProfile } from '@/lib/portfolio';
+import { getProfile, HERO_WORKSPACE_IMAGE } from '@/lib/portfolio';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
 interface HomePageViewProps {
@@ -92,8 +92,9 @@ export default function HomePageView({ locale }: HomePageViewProps) {
                     <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500" />
                     <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden bg-zinc-900 lg:aspect-auto lg:min-h-[300px]">
                       <ResilientImage
-                        src="/images/hero-engineering-workspace.jpg"
+                        src={HERO_WORKSPACE_IMAGE}
                         alt={dict.hero.workspaceAlt}
+                        fallbackTitle={dict.hero.workspaceTitle}
                         fill
                         priority
                         sizes="(max-width: 1024px) 100vw, 42vw"

@@ -12,6 +12,10 @@ export interface ProjectDecision {
   rationale: string;
 }
 
+export type SceneSetting = 'indoor' | 'outdoor';
+
+export const HERO_WORKSPACE_IMAGE = '/images/hero-remote-team-terrace.jpg';
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -23,6 +27,8 @@ export interface ProjectItem {
   clientOrContext: string;
   thumbnail: string;
   thumbnailAlt: string;
+  sceneSetting: SceneSetting;
+  mediaCaption: string;
   stack: string[];
   summary: string;
   overview: string;
@@ -148,8 +154,10 @@ export const PROJECTS: ProjectItem[] = [
     year: '2025 — 2026',
     role: 'Principal AI & Full-Stack Architect',
     clientOrContext: 'Applied AI R&D & Consulting',
-    thumbnail: '/images/projects/ai-vision-lab.jpg',
-    thumbnailAlt: 'Precision optical computer vision camera lens over a geometric calibration plate in an applied AI lab',
+    thumbnail: '/images/projects/ai-vision-team.jpg',
+    thumbnailAlt: 'Inclusive team of three engineers collaborating indoors at a sunlit AI computer vision bench with a precision optical lens, calibration target, and live bounding-box telemetry',
+    sceneSetting: 'indoor',
+    mediaCaption: 'Indoor applied AI studio · Inclusive cross-functional engineering review',
     stack: ['Python', 'FastAPI', 'OpenCV', 'RAG', 'LLMs', 'Next.js', 'TypeScript', 'Playwright'],
     summary:
       'End-to-end multimodal inference pipeline routing visual frame telemetry and RAG context through OpenCV pre-processors into deterministic LLM agent workflows with automated Playwright verification.',
@@ -198,8 +206,10 @@ export const PROJECTS: ProjectItem[] = [
     year: '2018 — 2024',
     role: 'Lead Software Architect & Co-Organizer',
     clientOrContext: 'Meetups · WordPress WordCamps · Hackathons (200+ Participants)',
-    thumbnail: '/images/projects/community-hackathon.jpg',
-    thumbnailAlt: 'Software engineers sketching microservices architecture on a glass whiteboard during a hackathon',
+    thumbnail: '/images/projects/community-hackathon-team.jpg',
+    thumbnailAlt: 'Diverse team of four software builders including a wheelchair-using engineer collaborating indoors around a glass microservices diagram during a hackathon',
+    sceneSetting: 'indoor',
+    mediaCaption: 'Indoor community tech loft · Accessible, inclusive hackathon architecture session',
     stack: ['Symfony', 'WordPress', 'Go', 'PHP', 'PostgreSQL', 'Docker', 'React'],
     summary:
       'Designed and shipped modular web and API infrastructure supporting 200+ developers, organizers, and speakers across community Meetups, WordPress WordCamps, and collaborative Hackathons.',
@@ -248,8 +258,10 @@ export const PROJECTS: ProjectItem[] = [
     year: '2019 — 2025',
     role: 'Lead Full-Stack & Mobile Engineer',
     clientOrContext: 'Remote / Digital Nomad Delivery & Training',
-    thumbnail: '/images/projects/lms-mobile-suite.jpg',
-    thumbnailAlt: 'Smartphone and laptop arranged on pale limestone and dark oak in a minimalist engineering studio',
+    thumbnail: '/images/projects/lms-nomad-garden.jpg',
+    thumbnailAlt: 'Diverse remote engineering mentor and learners collaborating outdoors at a wooden garden table with laptops and mobile test devices in warm Mediterranean daylight',
+    sceneSetting: 'outdoor',
+    mediaCaption: 'Outdoor remote coliving garden · Full-remote curriculum and mobile review',
     stack: ['Flutter', 'Android', 'React', 'Vue', 'Laravel', 'PostgreSQL', 'Moodle'],
     summary:
       'Built and operated remote web and mobile applications published to Google Play and App Store, supporting 1,000-hour full-stack engineering curricula across five French cities.',
@@ -298,8 +310,10 @@ export const PROJECTS: ProjectItem[] = [
     year: '1998 — 2006',
     role: 'Senior Software Engineer & Product Owner',
     clientOrContext: 'Amadeus · Qantas · British Airways · Air France · Eurocontrol',
-    thumbnail: '/images/projects/aviation-operations.jpg',
-    thumbnailAlt: 'European air traffic control and airline operations center at twilight with illuminated radar consoles',
+    thumbnail: '/images/projects/aviation-ops-team.jpg',
+    thumbnailAlt: 'Diverse team of senior systems engineers and product owners collaborating indoors at twilight radar and flight operations consoles overlooking an active runway',
+    sceneSetting: 'indoor',
+    mediaCaption: 'Indoor operations center · Diverse engineering and product leadership',
     stack: ['Java', 'C++', 'JavaScript', 'Oracle SQL', 'OOP', 'Design Patterns', 'QA'],
     summary:
       'Engineered and validated 24x7 production software for global airline distribution and European air traffic control across multi-year missions in Sydney, London, Maastricht, and Brussels.',
@@ -345,8 +359,10 @@ export const PROJECTS_FR: ProjectItem[] = [
     year: '2025 — 2026',
     role: 'Architecte Principal IA & Full-Stack',
     clientOrContext: 'R&D IA Appliquée & Conseil',
-    thumbnail: '/images/projects/ai-vision-lab.jpg',
-    thumbnailAlt: 'Banc optique de vision par ordinateur avec objectif de précision au-dessus d’une mire géométrique calibrée',
+    thumbnail: '/images/projects/ai-vision-team.jpg',
+    thumbnailAlt: 'Équipe inclusive de trois ingénieurs collaborant en intérieur dans un studio de vision par ordinateur autour d’une mire optique calibrée et d’une télémétrie en direct',
+    sceneSetting: 'indoor',
+    mediaCaption: 'Studio IA intérieur · Revue technique collaborative et inclusive',
     stack: ['Python', 'FastAPI', 'OpenCV', 'RAG', 'LLMs', 'Next.js', 'TypeScript', 'Playwright'],
     summary:
       'Pipeline d’inférence multimodale de bout en bout reliant télémétrie visuelle OpenCV et contexte RAG vers des agents LLM déterministes vérifiés automatiquement par Playwright.',
@@ -395,8 +411,10 @@ export const PROJECTS_FR: ProjectItem[] = [
     year: '2018 — 2024',
     role: 'Architecte Logiciel Principal & Co-Organisateur',
     clientOrContext: 'Meetups · WordCamps WordPress · Hackathons (200+ participants)',
-    thumbnail: '/images/projects/community-hackathon.jpg',
-    thumbnailAlt: 'Développeurs concevant une architecture microservices sur un tableau en verre durant un hackathon',
+    thumbnail: '/images/projects/community-hackathon-team.jpg',
+    thumbnailAlt: 'Équipe diverse de quatre développeurs incluant un ingénieur en fauteuil roulant échangeant en intérieur devant un tableau en verre sur une architecture microservices',
+    sceneSetting: 'indoor',
+    mediaCaption: 'Loft communautaire intérieur · Session d’architecture hackathon inclusive et accessible',
     stack: ['Symfony', 'WordPress', 'Go', 'PHP', 'PostgreSQL', 'Docker', 'React'],
     summary:
       'Conception et déploiement d’une infrastructure web et API modulaire ayant soutenu plus de 200 développeurs, organisateurs et intervenants lors de Meetups, WordCamps et Hackathons.',
@@ -445,8 +463,10 @@ export const PROJECTS_FR: ProjectItem[] = [
     year: '2019 — 2025',
     role: 'Ingénieur Principal Full-Stack & Mobile',
     clientOrContext: 'Réalisation à distance / Digital Nomad & Formation',
-    thumbnail: '/images/projects/lms-mobile-suite.jpg',
-    thumbnailAlt: 'Smartphone et ordinateur portable posés sur pierre calcaire et chêne foncé dans un studio lumineux',
+    thumbnail: '/images/projects/lms-nomad-garden.jpg',
+    thumbnailAlt: 'Mentor technique et développeuses collaborant en plein air autour d’une table en bois dans un jardin méditerranéen avec ordinateurs portables et smartphone de test',
+    sceneSetting: 'outdoor',
+    mediaCaption: 'Jardin coliving en plein air · Mentorat full-remote et tests mobiles',
     stack: ['Flutter', 'Android', 'React', 'Vue', 'Laravel', 'PostgreSQL', 'Moodle'],
     summary:
       'Développement et exploitation d’applications web et mobiles publiées sur Google Play et App Store pour accompagner des cursus Full-Stack de 1 000 heures dans cinq villes françaises.',
@@ -495,8 +515,10 @@ export const PROJECTS_FR: ProjectItem[] = [
     year: '1998 — 2006',
     role: 'Ingénieur Logiciel Senior & Product Owner',
     clientOrContext: 'Amadeus · Qantas · British Airways · Air France · Eurocontrol',
-    thumbnail: '/images/projects/aviation-operations.jpg',
-    thumbnailAlt: 'Centre de contrôle du trafic aérien et des opérations aéronautiques européennes au crépuscule',
+    thumbnail: '/images/projects/aviation-ops-team.jpg',
+    thumbnailAlt: 'Équipe diverse d’ingénieurs systèmes et Product Owners collaborant en intérieur au crépuscule devant les consoles radar d’un centre d’opérations aériennes',
+    sceneSetting: 'indoor',
+    mediaCaption: 'Centre opérationnel intérieur · Pilotage technique et produit pluridisciplinaire',
     stack: ['Java', 'C++', 'JavaScript', 'Oracle SQL', 'OOP', 'Design Patterns', 'QA'],
     summary:
       'Conception et validation de logiciels en production critique 24h/24 pour la distribution aérienne mondiale et le contrôle aérien européen à Sydney, Londres, Maastricht et Bruxelles.',

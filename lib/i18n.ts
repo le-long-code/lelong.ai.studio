@@ -62,6 +62,8 @@ export interface SiteDictionary {
     };
     prevCaseStudy: string;
     nextCaseStudy: string;
+    expandVisualLabel: string;
+    closeLightboxLabel: string;
     notFoundTitle: string;
     notFoundDescription: string;
   };
@@ -179,7 +181,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       featuredEyebrow: 'Featured Case Study',
       workspaceEyebrow: '25+ Years · Systems & Applied AI',
       workspaceTitle: 'From 24x7 Aviation Core to Autonomous AI Agents',
-      workspaceAlt: 'Senior software architect working at a dual-display engineering desk with architectural topology schematics and design notebook',
+      workspaceAlt: 'Diverse remote software engineering team collaborating outdoors on a sunlit Mediterranean rooftop terrace with laptops and architecture diagrams',
     },
     projects: {
       eyebrow: 'Selected Engineering Work',
@@ -211,6 +213,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       },
       prevCaseStudy: 'Previous Case Study',
       nextCaseStudy: 'Next Case Study',
+      expandVisualLabel: 'Expand visual',
+      closeLightboxLabel: 'Close visual viewer',
       notFoundTitle: 'Project Not Found',
       notFoundDescription: 'The requested engineering case study could not be found.',
     },
@@ -342,7 +346,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       featuredEyebrow: 'Étude de cas à la une',
       workspaceEyebrow: '25+ ans · Systèmes & IA Appliquée',
       workspaceTitle: 'Des systèmes aériens 24h/24 aux agents IA autonomes',
-      workspaceAlt: 'Architecte logiciel senior travaillant à son bureau devant un écran affichant une topologie système et des schémas d’architecture',
+      workspaceAlt: 'Équipe diverse d’ingénieurs logiciels travaillant à distance en plein air sur une terrasse méditerranéenne ensoleillée avec ordinateurs portables et schémas d’architecture',
     },
     projects: {
       eyebrow: 'Réalisations sélectionnées',
@@ -374,6 +378,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       },
       prevCaseStudy: 'Étude de cas précédente',
       nextCaseStudy: 'Étude de cas suivante',
+      expandVisualLabel: "Agrandir l'image",
+      closeLightboxLabel: 'Fermer la visionneuse',
       notFoundTitle: 'Projet introuvable',
       notFoundDescription: "L'étude de cas demandée est introuvable.",
     },
