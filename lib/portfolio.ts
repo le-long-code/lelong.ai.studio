@@ -109,7 +109,7 @@ export const PROFILE: ProfileData = {
 
 export const PROFILE_FR: ProfileData = {
   ...PROFILE,
-  headline: 'Architecte Google AI Studio, Ingénieur Agents IA & Coach Technique',
+  headline: 'Architecte Google AI Studio, Ingénieur Agents IA, Formateur & Coach Bootcamps',
   education: 'Diplôme d’Ingénieur en Informatique — ENSIMAG',
   bio: 'Ingénieur diplômé de l’ENSIMAG alliant plus de 25 ans d’ingénierie système critique 24h/24 à l’écosystème Google AI Studio : fondateur du réseau F.R.A.I.S.E (fraise.ai.studio) pour ingénieurs IA freelances, coach de bootcamps Agents IA (formations.ai.studio) et concepteur de solutions RAG, Vision et Next.js.',
   languages: ['Français (Courant)', 'Anglais (Professionnel)'],
