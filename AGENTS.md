@@ -4,7 +4,7 @@ This repository is a bilingual (**English / French**) Next.js 15+ App Router por
 
 ## 1. Architecture & File Boundaries
 - **Pure logic in `lib/`**: Keep data collections, validation, i18n routing helpers, theme accents, and formatting in `lib/*.ts` (`lib/i18n.ts`, `lib/portfolio.ts`, `lib/theme-accents.ts`, `lib/smtp.ts`, `lib/tutorials.ts`, `lib/ai-studio-guide.ts`, `lib/invariants.ts`).
-- **Server Components by default**: Keep `app/**/page.tsx` and `components/*View.tsx` as Server Components. Add `'use client'` only on leaf interactive or animated components (`ContactForm.tsx`, `CopyCodeBlock.tsx`, `ThemeToggle.tsx`, `MobileMenu.tsx`, `MotionReveal.tsx`, `AnimatedProjectDiagram.tsx`).
+- **Server Components by default**: Keep `app/**/page.tsx` and `components/*View.tsx` as Server Components. Add `'use client'` only on leaf interactive or animated components (`ContactForm.tsx`, `CopyCodeBlock.tsx`, `ThemeToggle.tsx`, `MobileMenu.tsx`, `MotionReveal.tsx`, `AnimatedProjectDiagram.tsx`, `ResilientImage.tsx`).
 - **Visual System & Assets**:
   - Domain-coded accent tokens and subtle gradient hairlines live in `lib/theme-accents.ts` (static Tailwind literal classes, tested in `lib/theme-accents.test.ts`).
   - Photorealistic hero & project imagery lives in `public/images/` and `public/images/projects/*.jpg` (never use fragile external stock URLs).

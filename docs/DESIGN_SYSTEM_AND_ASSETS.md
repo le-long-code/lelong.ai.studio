@@ -44,7 +44,7 @@ All dynamic SVG diagrams are inline React components powered by `motion/react` a
 
 ## 3. Photorealistic Asset Inventory & Rebuild Prompts
 
-All photographic assets are self-hosted in `public/images/` and rendered via Next.js `<Image>` with `referrerPolicy="no-referrer"` and protective gradient scrims:
+All photographic assets are self-hosted in `public/images/` and rendered via `components/ResilientImage.tsx` (wrapping Next.js `<Image>` with `referrerPolicy="no-referrer"`, `contentDispositionType: 'inline'` in `next.config.ts`, and an automatic direct-asset fallback if `/_next/image` optimization is blocked by a proxy) along with protective gradient scrims:
 
 | Target Path | Aspect | Role | Rebuild Prompt Summary |
 | :--- | :--- | :--- | :--- |
