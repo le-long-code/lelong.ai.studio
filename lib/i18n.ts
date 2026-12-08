@@ -44,6 +44,7 @@ export interface SiteDictionary {
     caseStudyCta: string;
     backToProjects: string;
     liveDemoCta: string;
+    visitLiveCta: string;
     githubCta: string;
     discussSimilarCta: string;
     onThisPage: string;
@@ -168,26 +169,26 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       darkModeAria: 'Switch to dark mode',
     },
     hero: {
-      locationTag: 'Software Engineering Degree — ENSIMAG · France & Remote',
-      availabilityLine: 'Open for advisory, senior full-stack AI delivery, and technical training',
+      locationTag: 'Fullstack AI Engineer',
+      availabilityLine: 'Open for AI Studio architecture, F.R.A.I.S.E collaborations, and AI agent bootcamp coaching',
       engagementLabel: 'Start with an inquiry type:',
       engagementPaths: [
-        { label: 'AI & RAG Architecture', topic: 'AI & RAG Architecture Consulting' },
-        { label: 'Full-Stack Engineering Role', topic: 'Senior Full-Stack / Lead Engineering Role' },
-        { label: 'Technical Team Training', topic: '1,000h-Grade Technical Training' },
+        { label: 'AI Studio & F.R.A.I.S.E Network', topic: 'Google AI Studio & F.R.A.I.S.E Ecosystem' },
+        { label: 'AI Agents Bootcamp Coaching', topic: 'Bootcamp Coaching — formations.ai.studio' },
+        { label: 'Applied RAG & Full-Stack AI', topic: 'Applied RAG, Vision & Next.js Delivery' },
       ],
       viewWorkCta: 'View Work',
       contactCta: 'Contact',
       featuredEyebrow: 'Featured Case Study',
-      workspaceEyebrow: '25+ Years · Systems & Applied AI',
-      workspaceTitle: 'From 24x7 Aviation Core to Autonomous AI Agents',
+      workspaceEyebrow: '25+ Years · Systems & Google AI Studio',
+      workspaceTitle: 'From 24x7 Aviation Core to AI Studio & Agent Bootcamps',
       workspaceAlt: 'Diverse remote software engineering team collaborating outdoors on a sunlit Mediterranean rooftop terrace with laptops and architecture diagrams',
     },
     projects: {
       eyebrow: 'Selected Engineering Work',
       heading: 'Featured Projects & Case Studies',
       description:
-        'Production architectures across applied AI & RAG pipelines, high-concurrency community platforms, cross-platform mobile education, and 24x7 aviation systems.',
+        'Google AI Studio ecosystem platforms (F.R.A.I.S.E & Formations AI Studio), applied vision/RAG pipelines, community systems, cross-platform mobile education, and 24x7 aviation software.',
       filterAria: 'Filter projects by domain',
       showingCountLabel: 'Showing',
       emptyFilter: 'No case studies match this filter.',
@@ -195,6 +196,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       caseStudyCta: 'Case Study',
       backToProjects: 'Back to Projects',
       liveDemoCta: 'Live Architecture Demo',
+      visitLiveCta: 'Visit Live Platform',
       githubCta: 'View on GitHub',
       discussSimilarCta: 'Discuss a similar architecture',
       onThisPage: 'On this page',
@@ -222,10 +224,10 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Technical Capabilities',
       heading: 'Core Skills & Tech Stack',
       description:
-        'End-to-end engineering breadth spanning AI agents, RAG, computer vision, backend frameworks, cross-platform mobile, and containerized infrastructure.',
+        'Focused on the Google AI Studio ecosystem, agentic workflows, multimodal Gemini & RAG systems, modern TypeScript/Next.js delivery, and automated verification.',
       softSkillsTitle: 'Soft Skills & Management',
       softSkillsSummary:
-        'Engineering leadership, technical pedagogy, and cross-functional team coordination.',
+        'Engineering leadership, AI bootcamp coaching, and cross-functional team coordination.',
       detailsTitle: 'Languages, Interests & Details',
       detailsSummary:
         'Communication languages, personal interests, and practical mobility credentials.',
@@ -237,7 +239,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Career Track Record',
       heading: 'Experience & Credentials',
       descriptionPrefix:
-        'combining two decades of freelance full-stack AI consulting & technical instruction with foundational enterprise aviation engineering.',
+        'combining Google AI Studio ecosystem building, AI agent bootcamp coaching, and two decades of full-stack consulting with foundational aviation engineering.',
       cvCta: 'Download Full CV (PDF)',
       keyClientsHeading: 'Key Client Engagements',
     },
@@ -245,7 +247,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Get in Touch',
       heading: "Let's Talk About Your Project",
       description:
-        'Have a project in mind, need guidance on AI or software delivery, or want to organize team training? Send me a quick note below.',
+        'Building with Google AI Studio, joining the F.R.A.I.S.E network, or organizing an AI agents bootcamp for your team? Send me a quick note below.',
       directChannelsLabel: 'Other Ways to Connect',
       portfolioLabel: 'Website',
       privacyNote: 'Your email stays private—simply use this form or reach out on LinkedIn.',
@@ -257,9 +259,9 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
         emailPlaceholder: 'you@example.com',
         topicPresetsLabel: 'Quick topic',
         topicPresets: [
-          { label: 'AI & RAG Architecture', value: 'AI & RAG Architecture Consulting' },
-          { label: 'Lead Engineering Role', value: 'Senior Software / Lead Engineering Role' },
-          { label: 'Technical Training', value: '1,000h-Grade Technical Training' },
+          { label: 'AI Studio & F.R.A.I.S.E', value: 'Google AI Studio & F.R.A.I.S.E Ecosystem' },
+          { label: 'AI Agents Bootcamp', value: 'Bootcamp Coaching — formations.ai.studio' },
+          { label: 'Applied RAG & AI Systems', value: 'Applied RAG, Vision & Next.js Delivery' },
         ],
         topicLabel: 'What is this about?',
         topicOptional: '(optional)',
@@ -333,26 +335,26 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       darkModeAria: 'Passer en mode sombre',
     },
     hero: {
-      locationTag: 'Ingénieur diplômé ENSIMAG · France & Remote',
-      availabilityLine: 'Disponible pour missions d’Architecture IA, Full-Stack & Formation Technique',
+      locationTag: 'Ingénieur IA Fullstack',
+      availabilityLine: 'Disponible pour l’architecture AI Studio, le réseau F.R.A.I.S.E et le coaching Bootcamps Agents IA',
       engagementLabel: 'Accès rapide selon votre besoin :',
       engagementPaths: [
-        { label: 'Architecture IA & RAG', topic: 'Conseil Architecture IA & RAG' },
-        { label: 'Poste / Mission Lead Full-Stack', topic: 'Poste ou Mission Lead Full-Stack' },
-        { label: 'Formation Technique Équipes', topic: 'Formation Technique Full-Stack / IA' },
+        { label: 'AI Studio & Réseau F.R.A.I.S.E', topic: 'Écosystème Google AI Studio & F.R.A.I.S.E' },
+        { label: 'Coaching Bootcamp Agents IA', topic: 'Coaching Bootcamp — formations.ai.studio' },
+        { label: 'RAG Appliqué & Full-Stack IA', topic: 'Livraison RAG, Vision & Next.js' },
       ],
       viewWorkCta: 'Voir les projets',
       contactCta: 'Prendre contact',
       featuredEyebrow: 'Étude de cas à la une',
-      workspaceEyebrow: '25+ ans · Systèmes & IA Appliquée',
-      workspaceTitle: 'Des systèmes aériens 24h/24 aux agents IA autonomes',
+      workspaceEyebrow: '25+ ans · Systèmes & Google AI Studio',
+      workspaceTitle: 'Des systèmes aériens 24h/24 à AI Studio & aux Bootcamps Agents IA',
       workspaceAlt: 'Équipe diverse d’ingénieurs logiciels travaillant à distance en plein air sur une terrasse méditerranéenne ensoleillée avec ordinateurs portables et schémas d’architecture',
     },
     projects: {
       eyebrow: 'Réalisations sélectionnées',
       heading: 'Projets & Études de cas',
       description:
-        'Architectures de production mêlant IA appliquée et pipelines RAG, plateformes communautaires haute disponibilité, applications mobiles et systèmes aéronautiques 24h/24.',
+        'Plateformes de l’écosystème Google AI Studio (F.R.A.I.S.E & Formations AI Studio), pipelines Vision/RAG, systèmes communautaires, mobile éducatif et systèmes aéronautiques 24h/24.',
       filterAria: 'Filtrer les projets par domaine',
       showingCountLabel: 'Affichage',
       emptyFilter: 'Aucune étude de cas ne correspond à ce filtre.',
@@ -360,6 +362,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       caseStudyCta: 'Découvrir le cas',
       backToProjects: 'Retour aux projets',
       liveDemoCta: "Aperçu de l'architecture",
+      visitLiveCta: 'Visiter la plateforme',
       githubCta: 'Voir sur GitHub',
       discussSimilarCta: 'Échanger sur un projet similaire',
       onThisPage: 'Sur cette page',
@@ -387,10 +390,10 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Savoir-faire technique',
       heading: 'Compétences & Stack technique',
       description:
-        'Maîtrise de bout en bout : agents IA, RAG, vision par ordinateur, frameworks backend, applications mobiles multiplateformes et infrastructure conteneurisée.',
+        'Expertise centrée sur l’écosystème Google AI Studio, les workflows d’agents IA, le RAG multimodal, la livraison TypeScript/Next.js et la vérification automatisée.',
       softSkillsTitle: 'Savoir-être & Management',
       softSkillsSummary:
-        'Pilotage technique, pédagogie et coordination d’équipes pluridisciplinaires.',
+        'Pilotage technique, coaching de bootcamps IA et coordination d’équipes pluridisciplinaires.',
       detailsTitle: 'Langues, Centres d’intérêt & Infos',
       detailsSummary:
         'Langues de travail, centres d’intérêt et informations pratiques de mobilité.',
@@ -402,7 +405,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Parcours professionnel',
       heading: 'Expérience & Références',
       descriptionPrefix:
-        'alliant deux décennies de conseil Full-Stack IA et de formation intensive à une solide expérience en systèmes aéronautiques critiques.',
+        'alliant l’écosystème Google AI Studio, le coaching de bootcamps Agents IA et deux décennies de conseil Full-Stack à une solide expérience en systèmes aéronautiques critiques.',
       cvCta: 'Télécharger le CV (PDF)',
       keyClientsHeading: 'Missions clients principales',
     },
@@ -410,7 +413,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Prendre contact',
       heading: 'Parlons de votre projet',
       description:
-        'Vous avez un projet en tête, besoin d’un accompagnement en IA ou développement logiciel, ou souhaitez organiser une formation ? Écrivez-moi simplement ci-dessous.',
+        'Un projet sous Google AI Studio, une collaboration F.R.A.I.S.E ou un bootcamp Agents IA pour vos équipes ? Écrivez-moi simplement ci-dessous.',
       directChannelsLabel: 'Autres moyens d’échange',
       portfolioLabel: 'Site web',
       privacyNote:
@@ -423,9 +426,9 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
         emailPlaceholder: 'vous@exemple.com',
         topicPresetsLabel: 'Sujet rapide',
         topicPresets: [
-          { label: 'Architecture IA & RAG', value: 'Conseil Architecture IA & RAG' },
-          { label: 'Poste / Mission Lead', value: 'Poste ou Mission Lead Ingénierie' },
-          { label: 'Formation Technique', value: 'Formation Technique IA & Web' },
+          { label: 'AI Studio & F.R.A.I.S.E', value: 'Écosystème Google AI Studio & F.R.A.I.S.E' },
+          { label: 'Bootcamp Agents IA', value: 'Coaching Bootcamp — formations.ai.studio' },
+          { label: 'RAG Appliqué & Systèmes IA', value: 'Livraison RAG, Vision & Next.js' },
         ],
         topicLabel: 'De quoi s’agit-il ?',
         topicOptional: '(facultatif)',

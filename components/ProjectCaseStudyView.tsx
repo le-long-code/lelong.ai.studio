@@ -120,15 +120,34 @@ export default function ProjectCaseStudyView({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  {dict.projects.liveDemoCta}
-                </a>
-              )}
+              {project.liveUrl && (() => {
+                const isExternal =
+                  project.liveUrl.startsWith('http://') ||
+                  project.liveUrl.startsWith('https://');
+                let externalHost = '';
+                if (isExternal) {
+                  try {
+                    externalHost = new URL(project.liveUrl).hostname;
+                  } catch {
+                    externalHost = '';
+                  }
+                }
+                return (
+                  <a
+                    href={project.liveUrl}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    {isExternal
+                      ? externalHost
+                        ? `${dict.projects.visitLiveCta} (${externalHost})`
+                        : dict.projects.visitLiveCta
+                      : dict.projects.liveDemoCta}
+                  </a>
+                );
+              })()}
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}

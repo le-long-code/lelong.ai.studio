@@ -7,13 +7,22 @@ import {
 } from './theme-accents';
 
 test('getProjectAccent maps each case study to a distinct domain visual signature', () => {
+  const fraise = getProjectAccent('fraise-ai-studio', 'ai-studio');
+  const formations = getProjectAccent('formations-ai-studio', 'ai-studio');
   const ai = getProjectAccent('ai-vision-agent-pipeline', 'ai-vision');
   const community = getProjectAccent('hackathon-community-platform', 'architecture');
   const lms = getProjectAccent('fullstack-lms-mobile-suite', 'web-mobile');
   const aviation = getProjectAccent('aviation-core-distribution', 'architecture');
 
-  const domains = new Set([ai.domain, community.domain, lms.domain, aviation.domain]);
-  assert.equal(domains.size, 4);
+  const domains = new Set([
+    fraise.domain,
+    formations.domain,
+    ai.domain,
+    community.domain,
+    lms.domain,
+    aviation.domain,
+  ]);
+  assert.equal(domains.size, 6);
   assert.ok(ai.topAccentGradientClass.includes('from-'));
   assert.ok(aviation.svgPrimaryHex.startsWith('#'));
 });

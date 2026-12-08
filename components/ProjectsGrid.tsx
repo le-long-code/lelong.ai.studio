@@ -44,7 +44,7 @@ export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
           <div
             role="group"
             aria-label={dict.projects.filterAria}
-            className="inline-flex flex-wrap items-center gap-1 self-start rounded-lg border border-zinc-200 bg-zinc-100/80 p-1 sm:flex-nowrap lg:self-auto lg:shrink-0 dark:border-zinc-800 dark:bg-zinc-900/80"
+            className="inline-flex flex-wrap items-center gap-1 self-start rounded-lg border border-zinc-200 bg-zinc-100/80 p-1 lg:flex-nowrap lg:self-auto lg:shrink-0 dark:border-zinc-800 dark:bg-zinc-900/80"
           >
             {categories.map((category) => {
               const isActive = activeCategory === category.id;

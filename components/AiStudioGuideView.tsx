@@ -369,7 +369,23 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
                   ))}
                 </dl>
 
-                <div className="border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
+                <div className="space-y-2.5 border-t border-zinc-100 pt-5 dark:border-zinc-800/80">
+                  <a
+                    href="https://formations.ai.studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-900 whitespace-nowrap transition-colors hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+                  >
+                    {locale === 'fr' ? 'Bootcamps sur formations.ai.studio' : 'Bootcamps at formations.ai.studio'}
+                  </a>
+                  <a
+                    href="https://fraise.ai.studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-900 whitespace-nowrap transition-colors hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+                  >
+                    {locale === 'fr' ? 'Réseau F.R.A.I.S.E (fraise.ai.studio)' : 'F.R.A.I.S.E Network (fraise.ai.studio)'}
+                  </a>
                   <Link
                     href={`${homeHref}#contact`}
                     className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"

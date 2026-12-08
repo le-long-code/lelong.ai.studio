@@ -1,6 +1,6 @@
 import type { Locale } from './i18n';
 
-export type ProjectCategory = 'all' | 'ai-vision' | 'architecture' | 'web-mobile';
+export type ProjectCategory = 'all' | 'ai-studio' | 'ai-vision' | 'architecture' | 'web-mobile';
 
 export interface ProjectMetric {
   label: string;
@@ -82,56 +82,57 @@ export interface ProfileData {
 
 export const PROFILE: ProfileData = {
   name: 'LE Long',
-  headline: 'Full-Stack AI Software Engineer & Technical Trainer',
+  headline: 'AI Studio Ecosystem Architect, Agentic Engineer & Bootcamp Coach',
   education: 'Software Engineering Degree — ENSIMAG',
-  bio: 'ENSIMAG-trained software engineer with 25+ years building 24x7 mission-critical systems, remote web & mobile products, and applied AI architectures (RAG, Computer Vision, LLMs, and agentic workflows)—alongside 1,000-hour full-stack bootcamps across France.',
+  bio: 'ENSIMAG-trained software engineer uniting 25+ years of 24x7 mission-critical engineering with the Google AI Studio ecosystem—building F.R.A.I.S.E (fraise.ai.studio) for freelance AI engineers, coaching rapid-iteration AI agent bootcamps (formations.ai.studio), and shipping applied RAG, Computer Vision, and Next.js products.',
   portfolioUrl: 'https://lelong.ai.studio/',
   linkedinUrl: 'https://www.linkedin.com/in/le-long-ai-engineer',
   githubUrl: 'https://github.com/le-long-code',
   cvPdfUrl: '/assets/aistudio/CV-LE-Long-2612_5496668b.pdf',
   languages: ['French (Fluent)', 'English (Professional)'],
   softSkills: [
-    'Agile Project Delivery',
-    'Teamwork, Leadership & Autonomy',
-    'Pedagogy, Communication & Mentorship',
+    'Agile Vertical Slicing & AI Product Delivery',
+    'AI Engineering Coaching & Curriculum Design',
+    'Teamwork, Leadership & Ecosystem Building',
     'Management: Projects, Teams, Schedules, Budgets & Resources',
-    'Adaptability & Problem Solving',
+    'Adaptability & Systems Problem Solving',
   ],
   interests: ['Hiking', 'Swimming', 'Photography', 'Cinema'],
   practicalDetails: ['Driver’s License B', 'French Nationality'],
   keyMetrics: [
     { value: '25+ yrs', label: 'Production Engineering' },
-    { value: '1,000 hrs', label: 'Full-Stack Curriculum Scale' },
-    { value: '200+', label: 'Meetup, WordCamp & Hackathon Builders' },
+    { value: 'AI Studio', label: 'F.R.A.I.S.E & Agent Ecosystem' },
+    { value: '1,000 hrs', label: 'Bootcamp Coaching DNA' },
     { value: '24x7', label: 'Airline Systems Reliability' },
   ],
 };
 
 export const PROFILE_FR: ProfileData = {
   ...PROFILE,
-  headline: 'Ingénieur Logiciel Full-Stack, IA & Formateur Technique',
+  headline: 'Architecte Google AI Studio, Ingénieur Agents IA & Coach Technique',
   education: 'Diplôme d’Ingénieur en Informatique — ENSIMAG',
-  bio: 'Ingénieur diplômé de l’ENSIMAG avec plus de 25 ans d’expérience dans la conception de systèmes critiques 24h/24, d’applications web et mobiles à distance et d’architectures d’IA appliquée (RAG, Vision par ordinateur, LLM et workflows agentiques), complétée par des formations intensives de 1 000 heures en France.',
+  bio: 'Ingénieur diplômé de l’ENSIMAG alliant plus de 25 ans d’ingénierie système critique 24h/24 à l’écosystème Google AI Studio : fondateur du réseau F.R.A.I.S.E (fraise.ai.studio) pour ingénieurs IA freelances, coach de bootcamps Agents IA (formations.ai.studio) et concepteur de solutions RAG, Vision et Next.js.',
   languages: ['Français (Courant)', 'Anglais (Professionnel)'],
   softSkills: [
-    'Gestion de projet Agile',
-    'Travail d’équipe, leadership et autonomie',
-    'Pédagogie, communication et mentorat',
+    'Livraison Agile par tranches verticales & Produits IA',
+    'Coaching technique IA & Conception pédagogique',
+    'Travail d’équipe, leadership & animation d’écosystème',
     'Management : projets, équipes, plannings, budgets et ressources',
-    'Adaptabilité et résolution de problèmes',
+    'Adaptabilité et résolution de problèmes complexes',
   ],
   interests: ['Randonnée', 'Natation', 'Photographie', 'Cinéma'],
   practicalDetails: ['Permis B', 'Nationalité française'],
   keyMetrics: [
     { value: '25+ ans', label: 'Ingénierie en production' },
-    { value: '1 000 h', label: 'Cursus Full-Stack intensifs' },
-    { value: '200+', label: 'Participants Meetups, WordCamps & Hackathons' },
+    { value: 'AI Studio', label: 'Écosystème F.R.A.I.S.E & Agents' },
+    { value: '1 000 h', label: 'ADN Bootcamps & Coaching' },
     { value: '24h/24', label: 'Fiabilité systèmes aériens' },
   ],
 };
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Work' },
+  { id: 'ai-studio', label: 'AI Studio' },
   { id: 'ai-vision', label: 'AI & Vision' },
   { id: 'architecture', label: 'Architecture' },
   { id: 'web-mobile', label: 'Web & Mobile' },
@@ -139,12 +140,117 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
 
 export const PROJECT_CATEGORIES_FR: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'Tous les projets' },
+  { id: 'ai-studio', label: 'AI Studio' },
   { id: 'ai-vision', label: 'IA & Vision' },
   { id: 'architecture', label: 'Architecture' },
   { id: 'web-mobile', label: 'Web & Mobile' },
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    slug: 'fraise-ai-studio',
+    title: 'F.R.A.I.S.E — Freelance AI Studio Engineers Network',
+    subtitle: 'Specialized professional network uniting freelance engineers and builders across the Google AI Studio ecosystem',
+    category: 'ai-studio',
+    categoryLabel: 'AI Studio',
+    year: '2026',
+    role: 'Founder & Lead AI Ecosystem Architect',
+    clientOrContext: 'fraise.ai.studio · Freelance AI Studio Engineers Network',
+    thumbnail: '/images/projects/fraise-ai-network.svg',
+    thumbnailAlt: 'Editorial interface preview of the F.R.A.I.S.E Freelance AI Studio Engineers network connecting vetted AI Studio leads, multimodal RAG architects, and full-stack delivery coaches',
+    sceneSetting: 'indoor',
+    mediaCaption: 'F.R.A.I.S.E ecosystem platform · Connecting freelance Google AI Studio engineers',
+    stack: ['Google AI Studio', 'Gemini API', 'Next.js', 'TypeScript', 'Agent Workflows', 'PostgreSQL', 'Playwright', 'Docker'],
+    summary:
+      'Built fraise.ai.studio (FReelance AI Studio Engineers), a specialized professional network connecting independent AI Studio engineers, agent architects, and technical product teams around verified production standards.',
+    overview:
+      'As Google AI Studio and Gemini agent workflows accelerate from prototype to production, companies increasingly seek freelance engineers who know how to turn rapid AI Studio builds into secure, testable software. F.R.A.I.S.E (FReelance AI Studio Engineers) establishes a focused professional network dedicated to practitioners fluent in the AI Studio ecosystem, server-side secret governance, and real-world deployment.',
+    problem:
+      'Generalist freelance marketplaces mix traditional web contractors with superficial prompt-only profiles, making it difficult for technical founders to identify engineers who truly master agentic workflows, structured outputs, RAG grounding, and end-to-end verification—while independent AI builders lack a dedicated peer ecosystem.',
+    architecture: [
+      'Google AI Studio & Next.js App Router platform architecture pairing rapid feature iteration with strict TypeScript contracts and modular lib/ boundaries.',
+      'Domain-verified practitioner graph highlighting specializations across Gemini multimodal APIs, agent orchestration, RAG pipelines, and Playwright E2E QA.',
+      'Server-side API proxy layer keeping model credentials isolated from browser bundles alongside input validation and OWASP security hardening.',
+      'Bilingual-ready technical showcase standards designed for direct collaboration between independent AI Studio engineers and European/international teams.',
+    ],
+    decisions: [
+      {
+        title: 'Specialize strictly around the AI Studio & AI agents ecosystem',
+        rationale:
+          'Focusing exclusively on FReelance AI Studio Engineers creates sharper signal for hiring teams and stronger peer benchmarking than broad generalist directories.',
+      },
+      {
+        title: 'Require verifiable architecture & QA practices over buzzwords',
+        rationale:
+          'Highlighting real engineering gates—server-side API boundaries, typed schemas, and automated tests—separates production AI engineers from fragile demo builders.',
+      },
+      {
+        title: 'Build on the same Google AI Studio production blueprint',
+        rationale:
+          'Dogfooding Next.js, TypeScript, and modular verification inside fraise.ai.studio turns the platform itself into a living reference implementation.',
+      },
+    ],
+    metrics: [
+      { label: 'Network Identity', value: 'F.R.A.I.S.E' },
+      { label: 'Core Ecosystem', value: 'Google AI Studio' },
+      { label: 'Engineering Gate', value: 'Server-Side + QA' },
+      { label: 'Live Platform', value: 'fraise.ai.studio' },
+    ],
+    liveUrl: 'https://fraise.ai.studio',
+    githubUrl: 'https://github.com/le-long-code',
+  },
+  {
+    slug: 'formations-ai-studio',
+    title: 'Formations AI Studio — AI Agents Bootcamp Coaching',
+    subtitle: 'Free and paid modular bootcamp tracks equipping human professionals with best practices for the fast-evolving AI agents ecosystem',
+    category: 'ai-studio',
+    categoryLabel: 'AI Studio',
+    year: '2026',
+    role: 'Lead AI Coach & Curriculum Architect',
+    clientOrContext: 'formations.ai.studio · Free & Paid AI Agent Bootcamps',
+    thumbnail: '/images/projects/formations-ai-bootcamp.jpg',
+    thumbnailAlt: 'Experienced engineering coach mentoring a diverse group of developers outdoors on a sunlit terrace with laptops open to code editors and system architecture diagrams',
+    sceneSetting: 'outdoor',
+    mediaCaption: 'Outdoor coaching workshop · Hands-on AI agents and Google AI Studio bootcamp',
+    stack: ['Google AI Studio', 'AI Agents', 'Antigravity', 'Next.js', 'TypeScript', 'RAG', 'Playwright', 'Markdown'],
+    summary:
+      'Designed and launched formations.ai.studio, a coaching and bootcamp platform offering free foundational modules and paid hands-on cohorts so engineers and teams master fast-moving AI agent best practices.',
+    overview:
+      'The AI agents ecosystem evolves every few weeks—new multimodal models, tool-calling patterns, evaluation loops, and Google AI Studio workflows quickly outdate static video courses. Combining my 1,000-hour full-stack bootcamp track record with live AI Studio production experience, formations.ai.studio delivers continuously updated free and paid training modules grounded in real engineering rigor.',
+    problem:
+      'Human professionals face an overwhelming gap between hype-driven AI demos and reliable production habits. Teams adopting AI agents struggle with prompt drift, verbose persona roleplay pitfalls, client-side key leaks, and unverified UI regressions because few curricula teach disciplined agile slicing and automated testing alongside AI Studio.',
+    architecture: [
+      'Dual-tier curriculum engine combining open-access free starter modules with structured paid bootcamp coaching tracks and live architecture reviews.',
+      'Hands-on Google AI Studio & Antigravity labs teaching vertical agile slicing, modular lib/ contracts, and lightweight expert-role verification checklists.',
+      'Automated quality gate workshops covering node:test unit invariants, TypeScript/ESLint hygiene, and real-browser Playwright inspection.',
+      'Versioned Markdown & interactive playbook guides synchronized with production Next.js starter repositories and bilingual FR/EN developer resources.',
+    ],
+    decisions: [
+      {
+        title: 'Offer both free onboarding modules and paid coaching cohorts',
+        rationale:
+          'Free modules give developers immediate access to safe AI Studio habits, while paid bootcamps provide intensive code reviews, architecture clinics, and team upskilling.',
+      },
+      {
+        title: 'Teach verification-first workflows instead of prompt tricks',
+        rationale:
+          'Models and SDKs upgrade rapidly, but modular separation, server-side secret isolation, and automated E2E tests stay durable across every model generation.',
+      },
+      {
+        title: 'Cross-link open playbooks directly with real portfolio builds',
+        rationale:
+          'Connecting formations.ai.studio with live case studies and this site’s AI Studio Best Practices guide lets learners inspect real production code, not toy snippets.',
+      },
+    ],
+    metrics: [
+      { label: 'Curriculum Access', value: 'Free & Paid' },
+      { label: 'Pedagogical DNA', value: '1,000h Bootcamps' },
+      { label: 'Core Focus', value: 'AI Agents & QA' },
+      { label: 'Live Platform', value: 'formations.ai.studio' },
+    ],
+    liveUrl: 'https://formations.ai.studio',
+    githubUrl: 'https://github.com/le-long-code',
+  },
   {
     slug: 'ai-vision-agent-pipeline',
     title: 'Autonomous Vision, RAG & LLM Agent Pipeline',
@@ -350,6 +456,110 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const PROJECTS_FR: ProjectItem[] = [
+  {
+    slug: 'fraise-ai-studio',
+    title: 'F.R.A.I.S.E — Réseau d’Ingénieurs Freelances AI Studio',
+    subtitle: 'Réseau professionnel spécialisé fédérant les ingénieurs freelances et bâtisseurs de l’écosystème Google AI Studio',
+    category: 'ai-studio',
+    categoryLabel: 'AI Studio',
+    year: '2026',
+    role: 'Fondateur & Architecte Principal Écosystème IA',
+    clientOrContext: 'fraise.ai.studio · Réseau FReelance AI Studio Engineers',
+    thumbnail: '/images/projects/fraise-ai-network.svg',
+    thumbnailAlt: 'Aperçu éditorial de la plateforme F.R.A.I.S.E reliant des ingénieurs freelances Google AI Studio, architectes RAG multimodaux et coachs de livraison full-stack',
+    sceneSetting: 'indoor',
+    mediaCaption: 'Plateforme écosystème F.R.A.I.S.E · Réseau d’ingénieurs freelances Google AI Studio',
+    stack: ['Google AI Studio', 'Gemini API', 'Next.js', 'TypeScript', 'Agent Workflows', 'PostgreSQL', 'Playwright', 'Docker'],
+    summary:
+      'Création de fraise.ai.studio (FReelance AI Studio Engineers), un réseau professionnel spécialisé reliant ingénieurs IA freelances, architectes d’agents et équipes produit autour de standards de production vérifiés.',
+    overview:
+      'Alors que Google AI Studio et les workflows d’agents Gemini passent rapidement du prototype à la production, les entreprises recherchent des ingénieurs freelances capables de transformer des prototypes rapides en logiciels sûrs, testables et maintenables. F.R.A.I.S.E (FReelance AI Studio Engineers) structure un réseau professionnel dédié aux experts de l’écosystème AI Studio.',
+    problem:
+      'Les plateformes généralistes mélangent prestataires web classiques et profils centrés uniquement sur le prompt, rendant difficile l’identification d’ingénieurs maîtrisant réellement l’orchestration d’agents, les schémas typés, le RAG, l’isolation serveur des clés et la vérification automatisée.',
+    architecture: [
+      'Architecture Next.js App Router et Google AI Studio combinant vélocité de prototypage, contrats TypeScript stricts et séparation modulaire dans lib/.',
+      'Graphe de compétences mettant en avant les spécialités vérifiées : API multimodales Gemini, agents, pipelines RAG et tests E2E Playwright.',
+      'Couche proxy API côté serveur isolant les secrets du navigateur avec validation des entrées et durcissement OWASP.',
+      'Standards techniques prêts pour le bilingue FR/EN afin de faciliter la collaboration entre ingénieurs IA indépendants et équipes produit.',
+    ],
+    decisions: [
+      {
+        title: 'Spécialiser le réseau sur l’écosystème Google AI Studio et les agents IA',
+        rationale:
+          'Se concentrer exclusivement sur les FReelance AI Studio Engineers offre un signal nettement plus fort aux décideurs techniques et une entraide entre pairs ciblée.',
+      },
+      {
+        title: 'Valoriser l’architecture vérifiable et la QA plutôt que le battage médiatique',
+        rationale:
+          'Mettre en avant les garde-fous concrets — frontières API serveur, schémas typés et tests automatisés — distingue les ingénieurs de production des simples démonstrateurs.',
+      },
+      {
+        title: 'Appliquer le même socle de production Google AI Studio sur la plateforme',
+        rationale:
+          'Utiliser Next.js, TypeScript et une vérification automatisée au cœur de fraise.ai.studio fait de la plateforme elle-même une architecture de référence.',
+      },
+    ],
+    metrics: [
+      { label: 'Identité du réseau', value: 'F.R.A.I.S.E' },
+      { label: 'Écosystème cœur', value: 'Google AI Studio' },
+      { label: 'Exigence technique', value: 'Serveur + QA' },
+      { label: 'Plateforme en ligne', value: 'fraise.ai.studio' },
+    ],
+    liveUrl: 'https://fraise.ai.studio',
+    githubUrl: 'https://github.com/le-long-code',
+  },
+  {
+    slug: 'formations-ai-studio',
+    title: 'Formations AI Studio — Coaching & Bootcamps Agents IA',
+    subtitle: 'Modules de formation gratuits et payants pour aider les professionnels à maîtriser les bonnes pratiques d’un écosystème d’agents IA en évolution rapide',
+    category: 'ai-studio',
+    categoryLabel: 'AI Studio',
+    year: '2026',
+    role: 'Coach Principal IA & Architecte Pédagogique',
+    clientOrContext: 'formations.ai.studio · Bootcamps Agents IA Gratuits & Payants',
+    thumbnail: '/images/projects/formations-ai-bootcamp.jpg',
+    thumbnailAlt: 'Coach technique expérimenté accompagnant un groupe diversifié de développeurs en plein air sur une terrasse ensoleillée devant ordinateurs portables et schémas d’architecture',
+    sceneSetting: 'outdoor',
+    mediaCaption: 'Atelier de coaching en plein air · Bootcamp pratique Agents IA & Google AI Studio',
+    stack: ['Google AI Studio', 'AI Agents', 'Antigravity', 'Next.js', 'TypeScript', 'RAG', 'Playwright', 'Markdown'],
+    summary:
+      'Conception de formations.ai.studio, une plateforme de coaching et de bootcamps combinant modules gratuits et parcours payants pour permettre aux professionnels de monter rapidement en compétence sur les agents IA.',
+    overview:
+      'L’écosystème des agents IA évolue à une vitesse fulgurante : nouveaux modèles multimodaux, appels d’outils, boucles d’évaluation et workflows Google AI Studio rendent vite caducs les cours figés. En unissant mon expérience de 1 000 heures de bootcamps à la pratique quotidienne d’AI Studio, formations.ai.studio propose des modules gratuits et payants axés sur la mise en production fiable.',
+    problem:
+      'Les professionnels font face à un écart grandissant entre les démos d’IA spectaculaires et les pratiques fiables en production : dérive des prompts, pièges du jeu de rôle dans les prompts, fuites de clés API ou régressions UI non testées.',
+    architecture: [
+      'Double parcours pédagogique associant modules d’initiation gratuits et cohortes de coaching payantes avec revues d’architecture en direct.',
+      'Travaux pratiques Google AI Studio & Antigravity axés sur le découpage vertical agile, les modules lib/ testables et les checklists d’experts.',
+      'Ateliers sur les portes qualité automatisées : invariants unitaires node:test, hygiène TypeScript/ESLint et inspection navigateur sous Playwright.',
+      'Guides Markdown versionnés et playbooks interactifs synchronisés avec des dépôts Next.js de référence bilingues FR/EN.',
+    ],
+    decisions: [
+      {
+        title: 'Combiner modules gratuits en libre accès et bootcamps payants accompagnés',
+        rationale:
+          'Les modules gratuits diffusent immédiatement les bons réflexes AI Studio, tandis que les parcours payants offrent mentorat intensif, revues de code et montée en niveau d’équipe.',
+      },
+      {
+        title: 'Enseigner la vérification avant tout plutôt que de simples astuces de prompt',
+        rationale:
+          'Les modèles changent vite, mais la séparation modulaire, la sécurité côté serveur et les tests E2E automatisés restent durables d’une génération à l’autre.',
+      },
+      {
+        title: 'Relier les playbooks ouverts aux réalisations réelles du portfolio',
+        rationale:
+          'Connecter formations.ai.studio avec des études de cas réelles et le guide Bonnes Pratiques AI Studio de ce site permet d’étudier du code concret en production.',
+      },
+    ],
+    metrics: [
+      { label: 'Format des modules', value: 'Gratuit & Payant' },
+      { label: 'ADN pédagogique', value: 'Bootcamps 1 000 h' },
+      { label: 'Cœur du programme', value: 'Agents IA & QA' },
+      { label: 'Plateforme en ligne', value: 'formations.ai.studio' },
+    ],
+    liveUrl: 'https://formations.ai.studio',
+    githubUrl: 'https://github.com/le-long-code',
+  },
   {
     slug: 'ai-vision-agent-pipeline',
     title: 'Pipeline Autonome Vision, RAG & Agents LLM',
@@ -557,46 +767,46 @@ export const PROJECTS_FR: ProjectItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     index: '01',
-    title: 'AI Agents & Data Science',
-    summary: 'Applied LLM workflows, retrieval pipelines, and spatial & 3D intelligence.',
+    title: 'Google AI Studio & Agentic Systems',
+    summary: 'AI Studio ecosystem architecture, Gemini multimodal workflows, RAG grounding, and spatial intelligence.',
     items: [
-      'AI Agents: Google AI Studio, Antigravity, Comet',
-      'AI & Data Science: RAG, Jupyter Notebooks, Computer Vision (OpenCV), LLMs, World Models',
-      'Data Visualization: LeafletJS, BabylonJS, Blender API',
-      'Architecture: Object-Oriented Programming, Design Patterns & Microservices',
+      'AI Studio Ecosystem: Google AI Studio, F.R.A.I.S.E Network, Antigravity & Comet',
+      'AI Agents & LLMs: Gemini API, Multimodal & Structured Outputs, Tool Calling, RAG & World Models',
+      'Computer Vision & Data: OpenCV, Jupyter Notebooks, BabylonJS, LeafletJS & Blender API',
+      'Bootcamp Coaching: Free & Paid AI Agent Modules (formations.ai.studio) & Agile Vertical Slicing',
     ],
   },
   {
     index: '02',
-    title: 'Languages & Frontend',
-    summary: 'Multi-language engineering, modern reactive UIs, and cross-platform mobile apps.',
+    title: 'Modern Web & Cross-Platform UI',
+    summary: 'Production TypeScript frontends, motion-guided interfaces, and cross-platform mobile apps.',
     items: [
-      'Languages: Go, TypeScript/JS, Python, PHP, Markdown',
-      'Frontend Frameworks: React, Vue',
-      'Web & Mobile Apps: Flutter, Android (Google Play & App Store)',
-      'Learning Platforms: Moodle & Markdown Systems',
+      'Core Languages: TypeScript / JavaScript, Python, Go, Markdown & PHP',
+      'Web Frameworks: NextJS (App Router), React, Vue & Tailwind CSS',
+      'Mobile Publishing: Flutter & Android (Google Play & Apple App Store)',
+      'Learning Systems: Interactive Playbooks, Moodle & Git-Versioned Markdown Curricula',
     ],
   },
   {
     index: '03',
-    title: 'Backend & Databases',
-    summary: 'High-availability APIs, full-stack web frameworks, CMS platforms, and SQL stores.',
+    title: 'Backend, APIs & Data Engineering',
+    summary: 'High-availability APIs, server-side AI proxies, full-stack frameworks, and SQL data stores.',
     items: [
-      'Backend Frameworks: FastAPI, NextJS, ExpressJS, Symfony, Laravel',
-      'CMS Platforms: WordPress',
-      'Databases: SQL, PostgreSQL & Oracle SQL',
-      'Delivery & Product: Functional Specifications, QA Validation & Agile Methods',
+      'Backend & APIs: FastAPI, ExpressJS, NextJS Route Handlers, Symfony & Laravel',
+      'Databases & State: PostgreSQL, SQL & Oracle SQL (Foundational CMS: WordPress)',
+      'Architecture Patterns: Object-Oriented Design Patterns, Microservices & Typed Schema Contracts',
+      'Product & Quality: Functional Specifications, Product Ownership & QA Validation',
     ],
   },
   {
     index: '04',
-    title: 'DevOps, Testing & Security',
-    summary: 'Containerized CI/CD, server administration, automated browser testing, and OWASP security.',
+    title: 'Verification, DevOps & Security',
+    summary: 'Automated browser testing, fast unit invariants, containerized CI/CD, and OWASP defense.',
     items: [
-      'DevOps & CI/CD: Docker, Git, Jenkins & Linux',
-      'Infrastructure: Dedicated Servers, VPS & Cloud Administration',
-      'Automated Testing: Playwright End-to-End Verification',
-      'CyberSecurity: OWASP Application Security & Capture The Flag / TryHackMe',
+      'Automated QA: Playwright End-to-End Verification & node:test Invariant Suites',
+      'DevOps & CI/CD: Docker, Git, Jenkins & Linux Cloud Administration',
+      'Infrastructure: Dedicated Servers, VPS & Zero-Secret Client Boundaries',
+      'CyberSecurity: OWASP Application Security, GDPR/LCEN Compliance & CTF / TryHackMe',
     ],
   },
 ];
@@ -604,46 +814,46 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const SKILL_GROUPS_FR: SkillGroup[] = [
   {
     index: '01',
-    title: 'Agents IA & Data Science',
-    summary: 'Workflows LLM appliqués, pipelines RAG et visualisation spatiale ou 3D.',
+    title: 'Google AI Studio & Systèmes Agentiques',
+    summary: 'Architecture dans l’écosystème AI Studio, workflows multimodaux Gemini, RAG et vision spatiale.',
     items: [
-      'Agents IA : Google AI Studio, Antigravity, Comet',
-      'IA & Data Science : RAG, Jupyter Notebooks, Vision par ordinateur (OpenCV), LLMs, World Models',
-      'Visualisation de données : LeafletJS, BabylonJS, API Blender',
-      'Architecture : Programmation Orientée Objet, Design Patterns & Microservices',
+      'Écosystème AI Studio : Google AI Studio, Réseau F.R.A.I.S.E, Antigravity & Comet',
+      'Agents IA & LLM : API Gemini, sorties structurées multimodales, appels d’outils, RAG & World Models',
+      'Vision & Données : OpenCV, Jupyter Notebooks, BabylonJS, LeafletJS & API Blender',
+      'Coaching Bootcamps : Modules Agents IA gratuits & payants (formations.ai.studio) & Agile vertical',
     ],
   },
   {
     index: '02',
-    title: 'Langages & Frontend',
-    summary: 'Développement polyglotte, interfaces réactives et applications mobiles multiplateformes.',
+    title: 'Web Moderne & Interfaces Multiplateformes',
+    summary: 'Frontends TypeScript de production, interfaces animées et applications mobiles.',
     items: [
-      'Langages : Go, TypeScript/JS, Python, PHP, Markdown',
-      'Frameworks Frontend : React, Vue',
-      'Applications Web & Mobiles : Flutter, Android (Google Play & App Store)',
-      'Plateformes pédagogiques : Moodle & systèmes Markdown',
+      'Langages clés : TypeScript / JavaScript, Python, Go, Markdown & PHP',
+      'Frameworks Web : NextJS (App Router), React, Vue & Tailwind CSS',
+      'Applications Mobiles : Flutter & Android (Google Play & Apple App Store)',
+      'Systèmes pédagogiques : Playbooks interactifs, Moodle & cursus Markdown versionnés sous Git',
     ],
   },
   {
     index: '03',
-    title: 'Backend & Bases de données',
-    summary: 'API haute disponibilité, frameworks web full-stack, CMS et bases SQL.',
+    title: 'Backend, API & Ingénierie des Données',
+    summary: 'API haute disponibilité, proxys IA côté serveur, frameworks full-stack et bases SQL.',
     items: [
-      'Frameworks Backend : FastAPI, NextJS, ExpressJS, Symfony, Laravel',
-      'Plateformes CMS : WordPress',
-      'Bases de données : SQL, PostgreSQL & Oracle SQL',
-      'Produit & Qualité : Spécifications fonctionnelles, validation QA & méthodes Agiles',
+      'Backend & API : FastAPI, ExpressJS, Route Handlers NextJS, Symfony & Laravel',
+      'Bases de données : PostgreSQL, SQL & Oracle SQL (CMS historique : WordPress)',
+      'Architecture : Design Patterns objet, Microservices & contrats de schémas typés',
+      'Produit & Qualité : Spécifications fonctionnelles, Product Ownership & validation QA',
     ],
   },
   {
     index: '04',
-    title: 'DevOps, Tests & Sécurité',
-    summary: 'CI/CD conteneurisé, administration système, tests automatisés et sécurité OWASP.',
+    title: 'Vérification, DevOps & Sécurité',
+    summary: 'Tests navigateur automatisés, invariants unitaires rapides, CI/CD conteneurisé et sécurité OWASP.',
     items: [
-      'DevOps & CI/CD : Docker, Git, Jenkins & Linux',
-      'Infrastructure : Serveurs dédiés, VPS & administration Cloud',
-      'Tests automatisés : Vérification End-to-End avec Playwright',
-      'Cybersécurité : Sécurité applicative OWASP & Capture The Flag / TryHackMe',
+      'QA automatisée : Vérification End-to-End Playwright & suites d’invariants node:test',
+      'DevOps & CI/CD : Docker, Git, Jenkins & administration Cloud Linux',
+      'Infrastructure : Serveurs dédiés, VPS & isolation stricte des secrets côté serveur',
+      'Cybersécurité : Sécurité applicative OWASP, conformité RGPD/LCEN & CTF / TryHackMe',
     ],
   },
 ];
@@ -652,16 +862,17 @@ export const EXPERIENCE_TIMELINE: ExperienceRole[] = [
   {
     period: '2007 — 2027',
     duration: '20+ Years',
-    title: 'Full-Stack AI Software Engineer & Technical Trainer',
-    organization: 'Freelance Consulting & Training',
+    title: 'AI Studio Ecosystem Architect, Full-Stack Engineer & Bootcamp Coach',
+    organization: 'F.R.A.I.S.E · Formations AI Studio · Freelance Consulting',
     location: 'Marseille, Paris, Lyon, Toulouse, Nice · Remote / Digital Nomad',
     summary:
-      'Freelance business development in consulting and intensive developer training, alongside remote web and mobile application engineering.',
+      'Architecting Google AI Studio ecosystem platforms (fraise.ai.studio), coaching free & paid AI agent bootcamps (formations.ai.studio), and shipping remote web, mobile, and applied AI products.',
     highlights: [
+      'Founded F.R.A.I.S.E (fraise.ai.studio), a specialized professional network for Freelance AI Studio Engineers, and launched formations.ai.studio delivering free and paid coaching modules on rapidly evolving AI agent best practices.',
       'Delivered 1,000-hour intensive operational Full-Stack Developer bootcamps (Web Fullstack, Symfony framework, WordPress CMS, Live Coding, OOP, Design Patterns, Agile methods) for Epitech, Simplon, WebForce3, 3WAcademy, and IESA Multimedia across Marseille, Paris, Lyon, Toulouse, and Nice since 2009.',
       'Opened regional training agencies and served as operational director for prospecting, project management, and team leadership: WebForce3 Marseille & Aix-en-Provence (2017) and 3WAcademy Marseille (2014).',
       'Co-organized tech Meetups, WordPress WordCamps, and Hackathons gathering 200+ participants.',
-      'Developed remote web & mobile applications (Vue, React, TypeScript/JS, Python, PHP, Laravel, PostgreSQL, Docker, Moodle, Markdown) published to Google Play and Apple App Store.',
+      'Developed remote web & mobile applications (Next.js, React, Vue, TypeScript/JS, Python, Go, PHP, Laravel, PostgreSQL, Docker, Flutter) published to Google Play and Apple App Store.',
     ],
   },
   {
@@ -710,16 +921,17 @@ export const EXPERIENCE_TIMELINE_FR: ExperienceRole[] = [
   {
     period: '2007 — 2027',
     duration: '20+ ans',
-    title: 'Ingénieur Logiciel Full-Stack & IA · Formateur Technique',
-    organization: 'Conseil Indépendant & Formation',
+    title: 'Architecte Google AI Studio, Ingénieur Full-Stack & Coach Bootcamps IA',
+    organization: 'F.R.A.I.S.E · Formations AI Studio · Conseil Indépendant',
     location: 'Marseille, Paris, Lyon, Toulouse, Nice · Remote / Digital Nomad',
     summary:
-      'Activité indépendante de conseil en architecture logicielle, formation intensive de développeurs et réalisation à distance d’applications web et mobiles.',
+      'Développement de l’écosystème Google AI Studio (fraise.ai.studio), coaching via bootcamps gratuits et payants sur les agents IA (formations.ai.studio) et conception d’applications web, mobiles et IA à distance.',
     highlights: [
+      'Création de F.R.A.I.S.E (fraise.ai.studio), réseau professionnel dédié aux ingénieurs freelances Google AI Studio, et lancement de formations.ai.studio (modules gratuits et payants sur les bonnes pratiques des agents IA).',
       'Animation de formations intensives opérationnelles de 1 000 heures (Développeur Web Fullstack, Symfony, WordPress, Live Coding, POO, Design Patterns, Agile) pour Epitech, Simplon, WebForce3, 3WAcademy et IESA Multimédia à Marseille, Paris, Lyon, Toulouse et Nice depuis 2009.',
       'Ouverture et direction opérationnelle d’agences de formation (prospection, gestion de projets et management d’équipes) : WebForce3 Marseille & Aix-en-Provence (2017) et 3WAcademy Marseille (2014).',
       'Co-organisation de Meetups techniques, WordCamps WordPress et Hackathons réunissant plus de 200 participants.',
-      'Développement d’applications web et mobiles à distance (Vue, React, TypeScript/JS, Python, PHP, Laravel, PostgreSQL, Docker, Moodle, Markdown) publiées sur Google Play et Apple App Store.',
+      'Développement d’applications web et mobiles à distance (Next.js, React, Vue, TypeScript/JS, Python, Go, PHP, Laravel, PostgreSQL, Docker, Flutter) publiées sur Google Play et Apple App Store.',
     ],
   },
   {

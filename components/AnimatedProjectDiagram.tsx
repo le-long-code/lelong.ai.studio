@@ -93,6 +93,176 @@ export default function AnimatedProjectDiagram({ slug, locale }: AnimatedProject
   const isFr = locale === 'fr';
   const flowClass = prefersReduced ? '' : 'animate-svg-flow';
 
+  if (slug === 'fraise-ai-studio') {
+    return (
+      <figure className="my-6 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 sm:p-6 dark:border-zinc-800 dark:bg-[#0D1117]">
+        <svg
+          viewBox="0 0 920 340"
+          fill="none"
+          role="img"
+          aria-label={
+            isFr
+              ? 'Schéma animé du réseau F.R.A.I.S.E reliant ingénieurs freelances AI Studio, standards QA et équipes produit'
+              : 'Animated architecture diagram for the F.R.A.I.S.E Freelance AI Studio Engineers network'
+          }
+          className="h-auto w-full"
+        >
+          <defs>
+            <linearGradient id="fraise-arch-grad" x1="60" y1="160" x2="860" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#E11D48" />
+              <stop offset="50%" stopColor="#6366F1" />
+              <stop offset="100%" stopColor="#0EA5E9" />
+            </linearGradient>
+          </defs>
+
+          <path
+            d="M 225 150 H 290 M 490 150 H 555 M 735 150 H 780"
+            stroke="url(#fraise-arch-grad)"
+            strokeWidth="2.4"
+            strokeDasharray="6 6"
+            className={flowClass}
+          />
+          <path
+            d="M 390 226 V 268 H 645 V 226"
+            stroke="#6366F1"
+            strokeOpacity="0.55"
+            strokeWidth="2"
+            strokeDasharray="6 6"
+            className={flowClass}
+          />
+
+          <rect x="30" y="72" width="195" height="154" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <circle cx="80" cy="122" r="18" className="fill-rose-50 stroke-rose-500 dark:fill-rose-950/40 dark:stroke-rose-400" strokeWidth="1.5" />
+          <circle cx="130" cy="122" r="18" className="fill-indigo-50 stroke-indigo-500 dark:fill-indigo-950/40 dark:stroke-indigo-400" strokeWidth="1.5" />
+          <circle cx="176" cy="122" r="18" className="fill-sky-50 stroke-sky-500 dark:fill-sky-950/40 dark:stroke-sky-400" strokeWidth="1.5" />
+          <text x="48" y="182" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            01. AI Engineers
+          </text>
+          <text x="48" y="204" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
+            {isFr ? 'Freelances AI Studio' : 'F.R.A.I.S.E Practitioners'}
+          </text>
+
+          <rect x="290" y="72" width="200" height="154" rx="12" className="fill-white stroke-rose-400/60 dark:fill-[#131922] dark:stroke-rose-400/50" strokeWidth="1.7" />
+          <rect x="312" y="96" width="156" height="16" rx="4" className="fill-rose-100 dark:fill-rose-950/60" />
+          <rect x="312" y="120" width="132" height="16" rx="4" className="fill-indigo-100 dark:fill-indigo-950/60" />
+          <rect x="312" y="144" width="144" height="16" rx="4" className="fill-sky-100 dark:fill-sky-950/60" />
+          <text x="312" y="184" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            02. Verified Graph
+          </text>
+          <text x="312" y="204" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
+            {isFr ? 'Gemini · RAG · Agents' : 'Gemini · RAG · Agents'}
+          </text>
+
+          <rect x="555" y="72" width="180" height="154" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <rect x="575" y="98" width="140" height="54" rx="8" className="fill-indigo-50/70 stroke-indigo-300 dark:fill-indigo-950/30 dark:stroke-indigo-500/40" strokeWidth="1.2" />
+          <text x="645" y="130" textAnchor="middle" className="fill-indigo-700 dark:fill-indigo-300" fontSize="12" fontWeight="600">
+            OWASP + Playwright
+          </text>
+          <text x="575" y="184" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            03. Production Gate
+          </text>
+          <text x="575" y="204" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
+            {isFr ? 'Secrets serveur isolés' : 'Server-Side Proxy'}
+          </text>
+
+          <rect x="780" y="72" width="110" height="154" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <circle cx="835" cy="124" r="20" className="fill-emerald-50 stroke-emerald-500 dark:fill-emerald-950/40 dark:stroke-emerald-400" strokeWidth="1.6" />
+          <path d="M 826 124 L 833 131 L 845 117" stroke="#10B981" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="835" y="182" textAnchor="middle" className="fill-zinc-900 dark:fill-zinc-100" fontSize="12.5" fontWeight="600">
+            fraise.ai
+          </text>
+          <text x="835" y="204" textAnchor="middle" className="fill-sky-700 dark:fill-sky-400" fontSize="11">
+            .studio
+          </text>
+
+          <text x="518" y="292" textAnchor="middle" className="fill-rose-700 dark:fill-rose-400" fontSize="11" fontWeight="600">
+            {isFr ? 'Mise en relation directe entre équipes produit et ingénieurs AI Studio vérifiés' : 'Direct Match Between Product Teams & Vetted AI Studio Engineers'}
+          </text>
+        </svg>
+        <figcaption className="mt-2 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          {isFr
+            ? 'Architecture réseau F.R.A.I.S.E : profils d’ingénieurs IA, vérification des compétences AI Studio et livraison sécurisée.'
+            : 'F.R.A.I.S.E network flow: independent AI Studio practitioners, verified agentic stack profiles, and production QA standards.'}
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (slug === 'formations-ai-studio') {
+    return (
+      <figure className="my-6 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 sm:p-6 dark:border-zinc-800 dark:bg-[#0D1117]">
+        <svg
+          viewBox="0 0 920 320"
+          fill="none"
+          role="img"
+          aria-label={
+            isFr
+              ? 'Schéma animé des parcours gratuits et payants Formations AI Studio sur les bonnes pratiques des agents IA'
+              : 'Animated architecture diagram of Formations AI Studio free and paid AI agents bootcamp coaching tracks'
+          }
+          className="h-auto w-full"
+        >
+          <defs>
+            <linearGradient id="form-grad" x1="60" y1="160" x2="860" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0D9488" />
+              <stop offset="100%" stopColor="#0EA5E9" />
+            </linearGradient>
+          </defs>
+
+          <path
+            d="M 240 112 C 305 112, 315 155, 365 155 M 240 208 C 305 208, 315 165, 365 165 M 575 160 H 680"
+            stroke="url(#form-grad)"
+            strokeWidth="2.4"
+            strokeDasharray="6 6"
+            className={flowClass}
+          />
+
+          <rect x="40" y="64" width="200" height="86" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <text x="60" y="102" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            {isFr ? 'Modules Gratuits' : 'Free Starter Modules'}
+          </text>
+          <text x="60" y="124" className="fill-teal-700 dark:fill-teal-400" fontSize="11">
+            {isFr ? 'Bases Google AI Studio' : 'AI Studio Foundations'}
+          </text>
+
+          <rect x="40" y="170" width="200" height="86" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <text x="60" y="208" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            {isFr ? 'Bootcamps Payants' : 'Paid Coaching Cohorts'}
+          </text>
+          <text x="60" y="230" className="fill-sky-700 dark:fill-sky-400" fontSize="11">
+            {isFr ? 'Revues d’architecture live' : 'Live Architecture Clinics'}
+          </text>
+
+          <rect x="365" y="84" width="210" height="152" rx="14" className="fill-white stroke-teal-500/60 dark:fill-[#131922] dark:stroke-teal-400/50" strokeWidth="1.8" />
+          <text x="470" y="132" textAnchor="middle" className="fill-zinc-900 dark:fill-zinc-100" fontSize="14" fontWeight="600">
+            AI Agents Playbook
+          </text>
+          <text x="470" y="156" textAnchor="middle" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
+            {isFr ? 'Agile vertical · lib/ pur' : 'Vertical Slicing · Pure lib/'}
+          </text>
+          <text x="470" y="184" textAnchor="middle" className="fill-teal-700 dark:fill-teal-400" fontSize="11" fontWeight="600">
+            node:test · Playwright QA
+          </text>
+
+          <rect x="680" y="84" width="200" height="152" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <circle cx="780" cy="134" r="18" className="fill-teal-50 stroke-teal-500 dark:fill-teal-950/40 dark:stroke-teal-400" strokeWidth="1.6" />
+          <path d="M 772 134 L 778 140 L 789 128" stroke="#0D9488" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="780" y="182" textAnchor="middle" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            formations.ai.studio
+          </text>
+          <text x="780" y="204" textAnchor="middle" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
+            {isFr ? 'Équipes prêtes pour l’IA' : 'Production-Ready Engineers'}
+          </text>
+        </svg>
+        <figcaption className="mt-2 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          {isFr
+            ? 'Parcours double gratuit & payant : apprentissage continu des bonnes pratiques agents IA et validation automatisée.'
+            : 'Dual free & paid training architecture: keeping engineering teams aligned with fast-evolving AI agent best practices.'}
+        </figcaption>
+      </figure>
+    );
+  }
+
   if (slug === 'ai-vision-agent-pipeline') {
     return (
       <figure className="my-6 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 sm:p-6 dark:border-zinc-800 dark:bg-[#0D1117]">

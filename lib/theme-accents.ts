@@ -1,6 +1,8 @@
 import type { ProjectCategory } from './portfolio';
 
 export type AccentDomain =
+  | 'ai-studio-network'
+  | 'ai-studio-coaching'
   | 'ai-vision'
   | 'community-platform'
   | 'web-mobile'
@@ -22,6 +24,32 @@ export interface DomainAccentTokens {
 }
 
 const DOMAIN_ACCENTS: Record<AccentDomain, DomainAccentTokens> = {
+  'ai-studio-network': {
+    domain: 'ai-studio-network',
+    textClass: 'text-rose-700 dark:text-rose-400',
+    hoverTextClass: 'group-hover:text-rose-700 dark:group-hover:text-rose-400',
+    bulletClass: 'bg-rose-600 dark:bg-rose-400',
+    borderHoverClass: 'hover:border-rose-300 dark:hover:border-rose-500/40',
+    topAccentGradientClass: 'from-rose-600 via-indigo-500 to-sky-500',
+    softWashClass:
+      'from-rose-500/[0.06] via-indigo-500/[0.04] to-transparent dark:from-rose-500/[0.11] dark:via-indigo-500/[0.06] dark:to-transparent',
+    timelineDotClass: 'bg-gradient-to-br from-rose-500 to-indigo-500',
+    svgPrimaryHex: '#E11D48',
+    svgSecondaryHex: '#6366F1',
+  },
+  'ai-studio-coaching': {
+    domain: 'ai-studio-coaching',
+    textClass: 'text-teal-700 dark:text-teal-400',
+    hoverTextClass: 'group-hover:text-teal-700 dark:group-hover:text-teal-400',
+    bulletClass: 'bg-teal-600 dark:bg-teal-400',
+    borderHoverClass: 'hover:border-teal-300 dark:hover:border-teal-500/40',
+    topAccentGradientClass: 'from-teal-600 via-cyan-500 to-blue-500',
+    softWashClass:
+      'from-teal-500/[0.06] via-cyan-500/[0.04] to-transparent dark:from-teal-500/[0.11] dark:via-cyan-500/[0.06] dark:to-transparent',
+    timelineDotClass: 'bg-gradient-to-br from-teal-500 to-blue-500',
+    svgPrimaryHex: '#0D9488',
+    svgSecondaryHex: '#0EA5E9',
+  },
   'ai-vision': {
     domain: 'ai-vision',
     textClass: 'text-indigo-600 dark:text-cyan-400',
@@ -104,6 +132,10 @@ const DOMAIN_ACCENTS: Record<AccentDomain, DomainAccentTokens> = {
 
 export function getProjectAccent(slug: string, category?: ProjectCategory): DomainAccentTokens {
   switch (slug) {
+    case 'fraise-ai-studio':
+      return DOMAIN_ACCENTS['ai-studio-network'];
+    case 'formations-ai-studio':
+      return DOMAIN_ACCENTS['ai-studio-coaching'];
     case 'ai-vision-agent-pipeline':
       return DOMAIN_ACCENTS['ai-vision'];
     case 'hackathon-community-platform':
@@ -113,6 +145,7 @@ export function getProjectAccent(slug: string, category?: ProjectCategory): Doma
     case 'aviation-core-distribution':
       return DOMAIN_ACCENTS['aviation-critical'];
     default:
+      if (category === 'ai-studio') return DOMAIN_ACCENTS['ai-studio-network'];
       if (category === 'ai-vision') return DOMAIN_ACCENTS['ai-vision'];
       if (category === 'web-mobile') return DOMAIN_ACCENTS['web-mobile'];
       return DOMAIN_ACCENTS['community-platform'];

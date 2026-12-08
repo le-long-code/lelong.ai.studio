@@ -33,7 +33,12 @@ test('getAdjacentProjects returns proper previous and next case studies', () => 
 });
 
 test('filterProjectsByCategory returns all items or narrows by category', () => {
-  assert.equal(filterProjectsByCategory(PROJECTS, 'all').length, PROJECTS.length);
+  assert.equal(filterProjectsByCategory(PROJECTS, 'all').length, 6);
+  const aiStudioOnly = filterProjectsByCategory(PROJECTS, 'ai-studio');
+  assert.equal(aiStudioOnly.length, 2);
+  assert.equal(aiStudioOnly[0].liveUrl, 'https://fraise.ai.studio');
+  assert.equal(aiStudioOnly[1].liveUrl, 'https://formations.ai.studio');
+
   const aiOnly = filterProjectsByCategory(PROJECTS, 'ai-vision');
   assert.equal(aiOnly.length, 1);
   assert.equal(aiOnly[0].category, 'ai-vision');
@@ -62,7 +67,7 @@ test('resolveThemePreference honors explicit storage over system preference', ()
   assert.equal(resolveThemePreference(undefined, false), 'light');
 });
 
-test('PROFILE and SKILL_GROUPS reflect uploaded CV without exposing direct email', () => {
+test('PROFILE and SKILL_GROUPS reflect Google AI Studio focus without exposing direct email', () => {
   assert.equal('email' in PROFILE, false);
   assert.equal(PROFILE.linkedinUrl, 'https://www.linkedin.com/in/le-long-ai-engineer');
   assert.equal(PROFILE.githubUrl, 'https://github.com/le-long-code');
@@ -71,6 +76,9 @@ test('PROFILE and SKILL_GROUPS reflect uploaded CV without exposing direct email
   assert.deepEqual(PROFILE.languages, ['French (Fluent)', 'English (Professional)']);
 
   const allSkillsText = SKILL_GROUPS.flatMap((g) => g.items).join(' ');
+  assert.ok(allSkillsText.includes('Google AI Studio'));
+  assert.ok(allSkillsText.includes('F.R.A.I.S.E'));
+  assert.ok(allSkillsText.includes('formations.ai.studio'));
   assert.ok(allSkillsText.includes('RAG'));
   assert.ok(allSkillsText.includes('Go'));
   assert.ok(allSkillsText.includes('NextJS'));

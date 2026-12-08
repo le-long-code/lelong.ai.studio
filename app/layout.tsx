@@ -30,24 +30,24 @@ const siteUrl = getSiteOrigin();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'LE Long — Full-Stack AI Engineer & Technical Trainer',
+    default: 'LE Long — AI Studio Ecosystem Architect & Bootcamp Coach',
     template: '%s | LE Long',
   },
   description:
-    'ENSIMAG Software Engineer with 25+ years building mission-critical distributed platforms, AI agent pipelines, and full-stack web & mobile products.',
+    'ENSIMAG Software Engineer building across the Google AI Studio ecosystem (fraise.ai.studio), coaching AI agent bootcamps (formations.ai.studio), and shipping RAG, Vision & Next.js systems.',
   keywords: [
     'LE Long',
-    'Full-Stack AI Engineer',
+    'Google AI Studio',
+    'F.R.A.I.S.E',
+    'fraise.ai.studio',
+    'formations.ai.studio',
+    'AI Agents Bootcamp',
     'ENSIMAG',
     'Software Architect',
     'RAG',
     'NextJS',
     'TypeScript',
-    'Go',
     'Python',
-    'Computer Vision',
-    'Symfony',
-    'Technical Trainer',
   ],
   authors: [{ name: 'LE Long', url: siteUrl }],
   creator: 'LE Long',
@@ -57,15 +57,15 @@ export const metadata: Metadata = {
     alternateLocale: ['fr_FR'],
     url: '/',
     siteName: 'LE Long — Engineering Portfolio',
-    title: 'LE Long — Full-Stack AI Engineer & Technical Trainer',
+    title: 'LE Long — AI Studio Ecosystem Architect & Bootcamp Coach',
     description:
-      'ENSIMAG Software Engineer with 25+ years building mission-critical distributed platforms, AI agent pipelines, and full-stack web & mobile products.',
+      'ENSIMAG Software Engineer building across the Google AI Studio ecosystem (fraise.ai.studio), coaching AI agent bootcamps (formations.ai.studio), and shipping RAG, Vision & Next.js systems.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LE Long — Full-Stack AI Engineer & Technical Trainer',
+    title: 'LE Long — AI Studio Ecosystem Architect & Bootcamp Coach',
     description:
-      'ENSIMAG Software Engineer with 25+ years building mission-critical distributed platforms, AI agent pipelines, and full-stack web & mobile products.',
+      'ENSIMAG Software Engineer building across the Google AI Studio ecosystem (fraise.ai.studio) and coaching AI agent bootcamps (formations.ai.studio).',
   },
 };
 
@@ -93,7 +93,7 @@ const siteJsonLd = {
       name: 'LE Long',
       familyName: 'LE',
       givenName: 'Long',
-      jobTitle: 'Full-Stack AI Software Engineer & Technical Trainer',
+      jobTitle: 'AI Studio Ecosystem Architect, Agentic Engineer & Bootcamp Coach',
       url: buildCanonicalUrl('/'),
       alumniOf: {
         '@type': 'CollegeOrUniversity',
@@ -102,20 +102,22 @@ const siteJsonLd = {
       sameAs: [
         'https://www.linkedin.com/in/le-long-ai-engineer',
         'https://github.com/le-long-code',
+        'https://fraise.ai.studio',
+        'https://formations.ai.studio',
         buildCanonicalUrl('/'),
       ],
       knowsLanguage: ['fr', 'en'],
       knowsAbout: [
-        'Artificial Intelligence',
+        'Google AI Studio Ecosystem',
+        'AI Agents & Agentic Workflows',
         'Retrieval-Augmented Generation (RAG)',
         'Computer Vision',
-        'Large Language Models',
+        'Gemini Multimodal APIs',
         'Full-Stack Software Engineering',
-        'Distributed Systems',
-        'Go',
+        'AI Engineering Bootcamp Coaching',
         'TypeScript',
+        'Next.js',
         'Python',
-        'PHP Symfony',
       ],
     },
     {

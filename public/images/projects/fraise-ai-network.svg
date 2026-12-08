@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="fraise-bg" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <pattern id="fraise-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fraise-flow" x1="180" y1="220" x2="1020" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#fraise-bg)"/>
+  <rect width="1200" height="900" fill="url(#fraise-grid)" opacity="0.75"/>
+
+  <!-- Outer Browser Workspace Frame -->
+  <rect x="86" y="84" width="1028" height="732" rx="18" fill="#0B1120" stroke="#334155" stroke-width="2"/>
+  <rect x="86" y="84" width="1028" height="58" rx="18" fill="#111827"/>
+  <rect x="86" y="124" width="1028" height="18" fill="#111827"/>
+  <line x1="86" y1="142" x2="1114" y2="142" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Window Controls & Domain Bar -->
+  <circle cx="128" cy="113" r="6" fill="#475569"/>
+  <circle cx="150" cy="113" r="6" fill="#475569"/>
+  <circle cx="172" cy="113" r="6" fill="#475569"/>
+  <rect x="380" y="99" width="440" height="28" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text x="600" y="118" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">
+    fraise.ai.studio · F.R.A.I.S.E Network
+  </text>
+
+  <!-- Left Column: Ecosystem Header & Engineer Roster -->
+  <text x="134" y="196" fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="1.2">
+    FREELANCE AI STUDIO ENGINEERS
+  </text>
+  <text x="134" y="234" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">
+    Verified AI Engineering Graph
+  </text>
+  <text x="134" y="266" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="16">
+    Agentic workflows · Gemini multimodal pipelines · Production delivery
+  </text>
+
+  <!-- Network Connection Arcs -->
+  <path d="M 380 420 C 490 420, 500 370, 610 370" stroke="url(#fraise-flow)" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <path d="M 380 560 C 490 560, 500 500, 610 500" stroke="url(#fraise-flow)" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <path d="M 380 700 C 490 700, 500 630, 610 630" stroke="url(#fraise-flow)" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Engineer Node Card 1 -->
+  <rect x="134" y="314" width="320" height="122" rx="12" fill="#131C2E" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="182" cy="364" r="24" fill="#1E293B" stroke="#6366F1" stroke-width="2"/>
+  <text x="182" y="370" text-anchor="middle" fill="#E0E7FF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">AI</text>
+  <text x="224" y="356" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Agentic Systems Lead</text>
+  <text x="224" y="382" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">Google AI Studio · Next.js</text>
+  <text x="224" y="408" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12">Schema Contracts · Playwright</text>
+
+  <!-- Engineer Node Card 2 -->
+  <rect x="134" y="458" width="320" height="122" rx="12" fill="#131C2E" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="182" cy="508" r="24" fill="#1E293B" stroke="#0EA5E9" stroke-width="2"/>
+  <text x="182" y="514" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-size="15" font-weight="700">CV</text>
+  <text x="224" y="500" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Multimodal &amp; RAG Architect</text>
+  <text x="224" y="526" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">Gemini API · FastAPI · OpenCV</text>
+  <text x="224" y="552" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">Vector State · Production SLA</text>
+
+  <!-- Engineer Node Card 3 -->
+  <rect x="134" y="602" width="320" height="122" rx="12" fill="#131C2E" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="182" cy="652" r="24" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+  <text x="182" y="658" text-anchor="middle" fill="#D1FAE5" font-family="system-ui, sans-serif" font-size="15" font-weight="700">FS</text>
+  <text x="224" y="644" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Full-Stack Delivery Coach</text>
+  <text x="224" y="670" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">TypeScript · Go · Docker CI</text>
+  <text x="224" y="696" fill="#A5B4FC" font-family="ui-monospace, monospace" font-size="12">Agile Slicing · OWASP Guards</text>
+
+  <!-- Right Panel: F.R.A.I.S.E Ecosystem Hub -->
+  <rect x="554" y="314" width="512" height="410" rx="14" fill="#111A2B" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.8"/>
+  <text x="588" y="356" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="20" font-weight="700">
+    AI Studio Ecosystem Hub
+  </text>
+  <text x="588" y="384" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">
+    Connecting independent AI builders with production missions
+  </text>
+  <line x1="588" y1="406" x2="1032" y2="406" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Capability Blocks inside Hub -->
+  <rect x="588" y="428" width="210" height="124" rx="10" fill="#172338" stroke="#334155" stroke-width="1.2"/>
+  <text x="608" y="462" fill="#818CF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">01 · PROTOTYPING</text>
+  <text x="608" y="492" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">AI Studio Blueprints</text>
+  <text x="608" y="518" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Typed schemas &amp; proxies</text>
+
+  <rect x="822" y="428" width="210" height="124" rx="10" fill="#172338" stroke="#334155" stroke-width="1.2"/>
+  <text x="842" y="462" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">02 · NETWORKING</text>
+  <text x="842" y="492" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Peer Engineering</text>
+  <text x="842" y="518" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Vetted AI Studio talent</text>
+
+  <rect x="588" y="572" width="444" height="120" rx="10" fill="#0F172A" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="612" y="608" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">03 · PRODUCTION STANDARDS</text>
+  <text x="612" y="640" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Server-Side Security · E2E Verification · Bilingual Delivery</text>
+  <text x="612" y="668" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">https://fraise.ai.studio</text>
+</svg>
