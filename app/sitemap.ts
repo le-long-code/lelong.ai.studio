@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }[] = [
     { en: '/', fr: '/fr', changeFrequency: 'weekly', priority: 1.0 },
+    { en: '/cv', fr: '/fr/cv', changeFrequency: 'monthly', priority: 0.9 },
     { en: '/tutorials', fr: '/tutoriels', changeFrequency: 'monthly', priority: 0.8 },
     { en: '/legal-notice', fr: '/mentions-legales', changeFrequency: 'yearly', priority: 0.3 },
     { en: '/privacy', fr: '/confidentialite', changeFrequency: 'yearly', priority: 0.3 },

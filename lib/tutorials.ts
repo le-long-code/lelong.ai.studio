@@ -81,6 +81,15 @@ export const TUTORIALS_BY_LOCALE: Record<Locale, TutorialSummary[]> = {
         'Step-by-step guide to enabling Google 2-Step Verification, creating a 16-character App Password, and connecting your Gmail inbox to the site contact form.',
       updatedAt: 'December 2026',
     },
+    {
+      slug: 'html-cv-to-pdf',
+      category: 'CV & Print Engineering',
+      readTime: '5 min read',
+      title: 'Exporting an HTML CV to an ATS-Compatible PDF',
+      description:
+        'How to turn a responsive React/Next.js CV into a clean, single-column, selectable-text PDF with @media print CSS and browser Print-to-PDF best practices.',
+      updatedAt: 'December 2026',
+    },
   ],
   fr: [
     {
@@ -99,6 +108,15 @@ export const TUTORIALS_BY_LOCALE: Record<Locale, TutorialSummary[]> = {
       title: 'Configuration Gmail SMTP & Mot de passe d’application',
       description:
         'Guide pas à pas pour activer la validation en deux étapes Google, créer un mot de passe d’application à 16 caractères et relier votre boîte Gmail au formulaire de contact.',
+      updatedAt: 'Décembre 2026',
+    },
+    {
+      slug: 'html-cv-to-pdf',
+      category: 'CV & Impression PDF',
+      readTime: '5 min de lecture',
+      title: 'Exporter un CV HTML en PDF compatible ATS',
+      description:
+        'Comment transformer un CV React/Next.js en un PDF propre sur une colonne, 100 % sélectionnable, grâce à @media print et aux bonnes pratiques d’export.',
       updatedAt: 'Décembre 2026',
     },
   ],

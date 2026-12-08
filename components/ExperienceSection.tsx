@@ -1,7 +1,8 @@
+import Link from 'next/link';
 import { FileText } from 'lucide-react';
 import MotionReveal from '@/components/MotionReveal';
 import { getExperienceTimeline, getProfile } from '@/lib/portfolio';
-import { getDictionary, type Locale } from '@/lib/i18n';
+import { getCvHref, getDictionary, type Locale } from '@/lib/i18n';
 import { getExperienceEraAccent } from '@/lib/theme-accents';
 
 interface ExperienceSectionProps {
@@ -29,15 +30,13 @@ export default function ExperienceSection({ locale = 'en' }: ExperienceSectionPr
             </p>
           </div>
 
-          <a
-            href={profile.cvPdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={getCvHref(locale)}
             className="inline-flex min-h-10 items-center gap-2 self-start rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-800 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-zinc-300 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white md:self-auto"
           >
             <FileText className="h-4 w-4 text-blue-600 dark:text-cyan-400" aria-hidden="true" />
             {dict.experience.cvCta}
-          </a>
+          </Link>
         </div>
 
         <div className="relative mt-12 space-y-8 md:pl-8">

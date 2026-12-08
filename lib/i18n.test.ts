@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DEFAULT_LOCALE,
   getAlternateLocalePath,
+  getCvHref,
   getDictionary,
   getHomeHref,
   getProjectHref,
@@ -74,11 +75,15 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
   assert.equal(getAlternateLocalePath('/mentions-legales', 'en'), '/legal-notice');
   assert.equal(getAlternateLocalePath('/privacy', 'fr'), '/confidentialite');
   assert.equal(getAlternateLocalePath('/confidentialite', 'en'), '/privacy');
+  assert.equal(getAlternateLocalePath('/cv', 'fr'), '/fr/cv');
+  assert.equal(getAlternateLocalePath('/fr/cv', 'en'), '/cv');
 });
 
 test('route href helpers generate expected localized paths', () => {
   assert.equal(getHomeHref('en'), '/');
   assert.equal(getHomeHref('fr'), '/fr');
+  assert.equal(getCvHref('en'), '/cv');
+  assert.equal(getCvHref('fr'), '/fr/cv');
   assert.equal(getProjectHref('demo', 'en'), '/projects/demo');
   assert.equal(getProjectHref('demo', 'fr'), '/fr/projets/demo');
   assert.equal(getTutorialHref('gmail-smtp', 'en'), '/tutorials/gmail-smtp');
@@ -90,6 +95,22 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(
     getTutorialHref('google-ai-studio-best-practices', 'fr'),
     '/tutoriels/google-ai-studio-best-practices'
+  );
+  assert.equal(
+    getTutorialHref('html-cv-to-pdf', 'en'),
+    '/tutorials/html-cv-to-pdf'
+  );
+  assert.equal(
+    getTutorialHref('html-cv-to-pdf', 'fr'),
+    '/tutoriels/html-cv-to-pdf'
+  );
+  assert.equal(
+    getAlternateLocalePath('/tutorials/html-cv-to-pdf', 'fr'),
+    '/tutoriels/html-cv-to-pdf'
+  );
+  assert.equal(
+    getAlternateLocalePath('/tutoriels/html-cv-to-pdf', 'en'),
+    '/tutorials/html-cv-to-pdf'
   );
 });
 

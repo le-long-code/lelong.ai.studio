@@ -55,3 +55,57 @@
     radial-gradient(45% 40% at 55% 88%, rgba(217, 119, 6, 0.08), transparent 75%);
 }
 
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .cv-ats-sheet {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    font-family: Arial, Helvetica, ui-sans-serif, system-ui, sans-serif !important;
+    font-variant-ligatures: none;
+  }
+
+  .cv-ats-sheet * {
+    font-family: Arial, Helvetica, ui-sans-serif, system-ui, sans-serif !important;
+    font-variant-ligatures: none;
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .cv-ats-sheet h1,
+  .cv-ats-sheet h2,
+  .cv-ats-sheet h3,
+  .cv-ats-sheet h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-ats-sheet a {
+    color: #1d4ed8 !important;
+    text-decoration: none;
+  }
+}
+
+

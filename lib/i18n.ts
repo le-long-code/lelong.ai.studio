@@ -125,6 +125,8 @@ export interface SiteDictionary {
   };
   footer: {
     portfolioLabel: string;
+    cvLabel: string;
+    cvHref: string;
     contactLabel: string;
     tutorialsLabel: string;
     tutorialsHref: string;
@@ -240,7 +242,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       heading: 'Experience & Credentials',
       descriptionPrefix:
         'combining Google AI Studio ecosystem building, AI agent bootcamp coaching, and two decades of full-stack consulting with foundational aviation engineering.',
-      cvCta: 'Download Full CV (PDF)',
+      cvCta: 'View & Print CV (PDF)',
       keyClientsHeading: 'Key Client Engagements',
     },
     contact: {
@@ -292,6 +294,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     footer: {
       portfolioLabel: 'Portfolio',
+      cvLabel: 'CV',
+      cvHref: '/cv',
       contactLabel: 'Contact',
       tutorialsLabel: 'Tutorials',
       tutorialsHref: '/tutorials',
@@ -406,7 +410,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       heading: 'Expérience & Références',
       descriptionPrefix:
         'alliant l’écosystème Google AI Studio, le coaching de bootcamps Agents IA et deux décennies de conseil Full-Stack à une solide expérience en systèmes aéronautiques critiques.',
-      cvCta: 'Télécharger le CV (PDF)',
+      cvCta: 'Voir & Imprimer le CV (PDF)',
       keyClientsHeading: 'Missions clients principales',
     },
     contact: {
@@ -460,6 +464,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     footer: {
       portfolioLabel: 'Portfolio',
+      cvLabel: 'CV',
+      cvHref: '/fr/cv',
       contactLabel: 'Contact',
       tutorialsLabel: 'Tutoriels',
       tutorialsHref: '/tutoriels',
@@ -500,6 +506,10 @@ export function getTutorialHref(slug: string, locale: Locale): string {
   return locale === 'fr' ? `/tutoriels/${slug}` : `/tutorials/${slug}`;
 }
 
+export function getCvHref(locale: Locale): string {
+  return locale === 'fr' ? '/fr/cv' : '/cv';
+}
+
 export function getLegalNoticeHref(locale: Locale): string {
   return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
 }
@@ -513,6 +523,9 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
 
   if (targetLocale === 'fr') {
     if (cleanPath === '/' || cleanPath === '/en') return '/fr';
+    if (cleanPath === '/cv' || cleanPath === '/fr/cv' || cleanPath === '/en/cv') {
+      return '/fr/cv';
+    }
     if (cleanPath.startsWith('/fr')) return cleanPath;
     if (cleanPath.startsWith('/projects/')) {
       return cleanPath.replace('/projects/', '/fr/projets/');
@@ -539,6 +552,9 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
 
   // targetLocale === 'en'
   if (cleanPath === '/fr' || cleanPath === '/en' || cleanPath === '/') return '/';
+  if (cleanPath === '/fr/cv' || cleanPath === '/cv' || cleanPath === '/en/cv') {
+    return '/cv';
+  }
   if (cleanPath.startsWith('/fr/projets/')) {
     return cleanPath.replace('/fr/projets/', '/projects/');
   }
