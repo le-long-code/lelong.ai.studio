@@ -9,6 +9,7 @@ import {
   getHomeHref,
   getProjectHref,
   getTutorialHref,
+  getTwoColCvHref,
 } from './i18n';
 import {
   getExperienceTimeline,
@@ -80,6 +81,8 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
   assert.equal(getAlternateLocalePath('/fr/cv', 'en'), '/cv');
   assert.equal(getAlternateLocalePath('/cv-1page', 'fr'), '/fr/cv-1page');
   assert.equal(getAlternateLocalePath('/fr/cv-1page', 'en'), '/cv-1page');
+  assert.equal(getAlternateLocalePath('/cv-1p2c', 'fr'), '/fr/cv-1p2c');
+  assert.equal(getAlternateLocalePath('/fr/cv-1p2c', 'en'), '/cv-1p2c');
 });
 
 test('route href helpers generate expected localized paths', () => {
@@ -89,6 +92,8 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(getCvHref('fr'), '/fr/cv');
   assert.equal(getCompactCvHref('en'), '/cv-1page');
   assert.equal(getCompactCvHref('fr'), '/fr/cv-1page');
+  assert.equal(getTwoColCvHref('en'), '/cv-1p2c');
+  assert.equal(getTwoColCvHref('fr'), '/fr/cv-1p2c');
   assert.equal(getProjectHref('demo', 'en'), '/projects/demo');
   assert.equal(getProjectHref('demo', 'fr'), '/fr/projets/demo');
   assert.equal(getTutorialHref('gmail-smtp', 'en'), '/tutorials/gmail-smtp');

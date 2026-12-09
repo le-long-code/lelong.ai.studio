@@ -1,14 +1,14 @@
 import Link from 'next/link';
-import { ArrowLeft, Columns2 } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import CvPrintActions from '@/components/CvPrintActions';
 import CvPrintEmail from '@/components/CvPrintEmail';
+import CvBenchmarkNav from '@/components/CvBenchmarkNav';
 import { getCompactCvDocument } from '@/lib/cv';
 import {
   getCompactCvHref,
-  getCvHref,
   getHomeHref,
   getTutorialHref,
   type Locale,
@@ -22,7 +22,6 @@ interface CompactCvPageViewProps {
 export default function CompactCvPageView({ locale }: CompactCvPageViewProps) {
   const cv = getCompactCvDocument(locale);
   const homeHref = getHomeHref(locale);
-  const standardCvHref = getCvHref(locale);
   const compactCvPath = getCompactCvHref(locale);
   const canonicalUrl = buildCanonicalUrl(compactCvPath);
 
@@ -90,13 +89,7 @@ export default function CompactCvPageView({ locale }: CompactCvPageViewProps) {
                   {cv.backToPortfolioLabel}
                 </Link>
 
-                <Link
-                  href={standardCvHref}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 whitespace-nowrap transition-colors hover:border-zinc-300 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-50"
-                >
-                  <Columns2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  {cv.switchToStandardLabel}
-                </Link>
+                <CvBenchmarkNav locale={locale} activeEdition="compact-1col" />
               </div>
 
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">

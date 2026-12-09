@@ -93,6 +93,30 @@
     line-height: 1.36;
   }
 
+  .cv-2col-sheet {
+    max-width: 184mm !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-size: 8.8pt;
+    line-height: 1.32;
+    padding-top: 2mm !important;
+    border-top: 3px solid #1d4ed8 !important;
+  }
+
+  .cv-2col-grid {
+    display: grid !important;
+    grid-template-columns: 33% 1fr !important;
+    gap: 5mm !important;
+    align-items: start !important;
+  }
+
+  .cv-2col-rail {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   .cv-ats-sheet * {
     font-family: Arial, Helvetica, ui-sans-serif, system-ui, sans-serif !important;
     font-variant-ligatures: none;

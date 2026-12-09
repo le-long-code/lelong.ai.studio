@@ -13,8 +13,9 @@ test('raw contact email does not appear in runtime source files', () => {
   const cvPath = path.join(process.cwd(), 'lib', 'cv.ts');
   const cvViewPath = path.join(process.cwd(), 'components', 'CvPageView.tsx');
   const compactCvViewPath = path.join(process.cwd(), 'components', 'CompactCvPageView.tsx');
+  const twoColCvViewPath = path.join(process.cwd(), 'components', 'TwoColCvPageView.tsx');
 
-  for (const filePath of [sourcePath, cvPath, cvViewPath, compactCvViewPath]) {
+  for (const filePath of [sourcePath, cvPath, cvViewPath, compactCvViewPath, twoColCvViewPath]) {
     const content = fs.readFileSync(filePath, 'utf8');
     assert.equal(
       content.includes('le-long@laposte.net'),

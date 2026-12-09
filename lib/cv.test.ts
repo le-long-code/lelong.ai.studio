@@ -6,6 +6,8 @@ import {
   getCompactCvPrintFilenameTitle,
   getCvDocument,
   getCvPrintFilenameTitle,
+  getTwoColCvDocument,
+  getTwoColCvPrintFilenameTitle,
 } from './cv';
 
 test('getCvDocument returns complete, aligned EN and FR CV documents', () => {
@@ -55,21 +57,46 @@ test('ATS best practices exist in both English and French with non-empty guidanc
   }
 });
 
+test('getTwoColCvDocument returns aligned 1-page 2-column EN and FR documents', () => {
+  const enTwoCol = getTwoColCvDocument('en');
+  const frTwoCol = getTwoColCvDocument('fr');
+
+  assert.equal(enTwoCol.locale, 'en');
+  assert.equal(frTwoCol.locale, 'fr');
+  assert.equal(enTwoCol.keyFigures.length, frTwoCol.keyFigures.length);
+  assert.equal(enTwoCol.keyClientBadges.length, frTwoCol.keyClientBadges.length);
+  assert.equal(enTwoCol.flagshipPlatforms.length, frTwoCol.flagshipPlatforms.length);
+  assert.ok(enTwoCol.educationShort.school.includes('ENSIMAG'));
+  assert.ok(frTwoCol.educationShort.school.includes('ENSIMAG'));
+});
+
 test('CV print filename titles are clean, ASCII-safe, and locale-specific', () => {
   const enTitle = getCvPrintFilenameTitle('en');
   const frTitle = getCvPrintFilenameTitle('fr');
   const enCompactTitle = getCompactCvPrintFilenameTitle('en');
   const frCompactTitle = getCompactCvPrintFilenameTitle('fr');
+  const enTwoColTitle = getTwoColCvPrintFilenameTitle('en');
+  const frTwoColTitle = getTwoColCvPrintFilenameTitle('fr');
 
-  for (const title of [enTitle, frTitle, enCompactTitle, frCompactTitle]) {
+  for (const title of [
+    enTitle,
+    frTitle,
+    enCompactTitle,
+    frCompactTitle,
+    enTwoColTitle,
+    frTwoColTitle,
+  ]) {
     assert.match(title, /^[A-Za-z0-9-]+$/);
   }
   assert.notEqual(enTitle, frTitle);
   assert.notEqual(enCompactTitle, frCompactTitle);
+  assert.notEqual(enTwoColTitle, frTwoColTitle);
   assert.ok(enTitle.includes('EN'));
   assert.ok(frTitle.includes('FR'));
   assert.ok(enCompactTitle.includes('1Page'));
   assert.ok(frCompactTitle.includes('1Page'));
+  assert.ok(enTwoColTitle.includes('2Col'));
+  assert.ok(frTwoColTitle.includes('2Col'));
 });
 
 test('CV document exposes explicit contact URLs without leaking raw email', () => {
@@ -85,6 +112,12 @@ test('CV document exposes explicit contact URLs without leaking raw email', () =
     assert.ok(compact.linkedinUrl.startsWith('https://'));
     assert.ok(compact.githubUrl.startsWith('https://'));
     assert.equal('email' in compact, false);
+
+    const twoCol = getTwoColCvDocument(locale);
+    assert.ok(twoCol.websiteUrl.startsWith('https://'));
+    assert.ok(twoCol.linkedinUrl.startsWith('https://'));
+    assert.ok(twoCol.githubUrl.startsWith('https://'));
+    assert.equal('email' in twoCol, false);
   }
 });
 

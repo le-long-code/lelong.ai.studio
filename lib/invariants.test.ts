@@ -61,6 +61,8 @@ test('bilingual CV, legal routes and SEO sitemap/robots routes exist', () => {
     path.join(ROOT_DIR, 'app', 'fr', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv-1page', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'cv-1page', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'cv-1p2c', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'fr', 'cv-1p2c', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'legal-notice', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'mentions-legales', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'privacy', 'page.tsx'),

@@ -545,3 +545,150 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
   };
 }
 
+export interface TwoColCvDocument extends CompactCvDocument {
+  keyFigures: { value: string; label: string }[];
+  railHeadings: {
+    metrics: string;
+    skills: string;
+    education: string;
+    clients: string;
+    languagesAndDetails: string;
+  };
+  educationShort: {
+    degree: string;
+    school: string;
+    focus: string;
+  };
+  keyClientBadges: string[];
+  languagesList: string[];
+  leadershipSummary: string;
+  practicalSummary: string;
+  flagshipPlatforms: { name: string; role: string; url: string }[];
+  platformsHeading: string;
+}
+
+export function getTwoColCvPrintFilenameTitle(locale: Locale): string {
+  return locale === 'fr'
+    ? 'CV-LE-Long-FR-1Page-2Col-Ingenieur-IA'
+    : 'CV-LE-Long-EN-1Page-2Col-AI-Engineer';
+}
+
+export function getTwoColCvDocument(locale: Locale = 'en'): TwoColCvDocument {
+  const base = getCompactCvDocument(locale);
+  const profile = getProfile(locale);
+
+  if (locale === 'fr') {
+    return {
+      ...base,
+      printFilenameTitle: getTwoColCvPrintFilenameTitle('fr'),
+      eyebrow: 'Curriculum Vitae · Édition 1 Page · 2 Colonnes (Lecture Humaine)',
+      printPdfButtonLabel: 'Imprimer / PDF 2 Colonnes',
+      atsTipsToggleLabel: 'À propos de ce format 2 colonnes',
+      atsTipsHeading: 'Quand privilégier ce format 2 colonnes vs 1 colonne ATS',
+      atsTipsIntro:
+        'Cette mise en page optimise la lecture humaine en ~65 caractères par ligne tout en tenant sur une page A4 :',
+      atsTips: [
+        {
+          title: 'Idéal pour l’envoi direct aux décideurs',
+          detail:
+            'Recruteurs, fondateurs, CTO et clients finaux scannent immédiatement les chiffres clés (25+ ans, 1 000 h, 24h/24) et la stack à gauche tout en lisant le parcours détaillé à droite.',
+        },
+        {
+          title: 'Longueur de ligne confortable (~65–72 caractères)',
+          detail:
+            'La colonne principale occupe ~66 % de la largeur A4, offrant une lecture fluide sans fatigue oculaire.',
+        },
+        {
+          title: 'Portails ATS stricts : utiliser /fr/cv ou /fr/cv-1page',
+          detail:
+            'Pour les formulaires automatisés anciens (Workday, Taleo, ESN), préférez l’une des versions 1 colonne afin qu’aucun extracteur ligne-par-ligne ne mélange les deux colonnes.',
+        },
+      ],
+      keyFigures: profile.keyMetrics,
+      railHeadings: {
+        metrics: 'Repères clés',
+        skills: 'Stack & Savoir-faire',
+        education: 'Formation',
+        clients: 'Références critiques',
+        languagesAndDetails: 'Langues & Infos',
+      },
+      educationShort: {
+        degree: 'Diplôme d’Ingénieur (Bac +5)',
+        school: 'ENSIMAG — Grenoble INP',
+        focus: 'Génie logiciel & systèmes distribués',
+      },
+      keyClientBadges: [
+        'Amadeus · Qantas · British Airways',
+        'Air France · Eurocontrol',
+        'Thomson CSF (Défense)',
+        'Epitech · Simplon · WebForce3',
+      ],
+      languagesList: profile.languages,
+      leadershipSummary: 'Management projets, budgets, équipes & coaching technique',
+      practicalSummary: 'Permis B · Nationalité française · France & Remote',
+      platformsHeading: 'Écosystème & Plateformes actives',
+      flagshipPlatforms: [
+        { name: 'F.R.A.I.S.E', role: 'Réseau freelances AI Studio', url: 'https://fraise.ai.studio' },
+        { name: 'Formations AI Studio', role: 'Bootcamps Agents IA', url: 'https://formations.ai.studio' },
+        { name: 'Portfolio & Études de cas', role: 'Architecture & Guides', url: 'https://lelong.ai.studio' },
+      ],
+    };
+  }
+
+  return {
+    ...base,
+    printFilenameTitle: getTwoColCvPrintFilenameTitle('en'),
+    eyebrow: 'Curriculum Vitae · 1-Page · 2-Column Edition (Human-First UX)',
+    printPdfButtonLabel: 'Print / 2-Col PDF',
+    atsTipsToggleLabel: 'About this 2-column format',
+    atsTipsHeading: 'When to Use 2 Columns vs. 1-Column ATS',
+    atsTipsIntro:
+      'Built for human scanning (~65-character reading measure) on a single A4 page:',
+    atsTips: [
+      {
+        title: 'Best for direct sharing with recruiters, CTOs & founders',
+        detail:
+          'Left rail surfaces instant proof (25+ yrs, 1,000h coaching, 24x7 aviation, ENSIMAG) while the main column presents experience with comfortable line length.',
+      },
+      {
+        title: 'Optimal typographic line length (~65–72 chars)',
+        detail:
+          'A 67% main column eliminates wide 140-character eye sweeps, making dense 25-year achievements effortless to skim in 30 seconds.',
+      },
+      {
+        title: 'Strict ATS portals: switch to /cv or /cv-1page',
+        detail:
+          'For legacy automated portals (Workday, Taleo, iCIMS) that parse PDF coordinates left-to-right, submit the single-column edition instead.',
+        },
+      ],
+    keyFigures: profile.keyMetrics,
+    railHeadings: {
+      metrics: 'Key Proof',
+      skills: 'Tech Stack',
+      education: 'Education',
+      clients: 'Enterprise & Aviation',
+      languagesAndDetails: 'Languages & Info',
+    },
+    educationShort: {
+      degree: 'M.Eng. Computer Science',
+      school: 'ENSIMAG — Grenoble INP',
+      focus: 'Software Engineering & Distributed Systems',
+    },
+    keyClientBadges: [
+      'Amadeus · Qantas · British Airways',
+      'Air France · Eurocontrol',
+      'Thomson CSF (Defense Clearance)',
+      'Epitech · Simplon · WebForce3',
+    ],
+    languagesList: profile.languages,
+    leadershipSummary: 'Project, team, schedule & budget leadership · AI coaching',
+    practicalSummary: 'Driver’s License B · French Nationality · France & Remote',
+    platformsHeading: 'Active Ecosystem Platforms',
+    flagshipPlatforms: [
+      { name: 'F.R.A.I.S.E', role: 'Freelance AI Studio Network', url: 'https://fraise.ai.studio' },
+      { name: 'Formations AI Studio', role: 'AI Agents Bootcamps', url: 'https://formations.ai.studio' },
+      { name: 'Portfolio & Case Studies', role: 'Architecture & Guides', url: 'https://lelong.ai.studio' },
+    ],
+  };
+}
+

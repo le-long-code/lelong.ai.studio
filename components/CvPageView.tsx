@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { ArrowLeft, FileText } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import CvPrintActions from '@/components/CvPrintActions';
 import CvPrintEmail from '@/components/CvPrintEmail';
+import CvBenchmarkNav from '@/components/CvBenchmarkNav';
 import { getCvDocument } from '@/lib/cv';
-import { getCompactCvHref, getCvHref, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
+import { getCvHref, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
 import { buildCanonicalUrl } from '@/lib/site';
 
 interface CvPageViewProps {
@@ -83,13 +84,7 @@ export default function CvPageView({ locale }: CvPageViewProps) {
                   {cv.backToPortfolioLabel}
                 </Link>
 
-                <Link
-                  href={getCompactCvHref(locale)}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 whitespace-nowrap transition-colors hover:border-zinc-300 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-50"
-                >
-                  <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  {locale === 'fr' ? 'Tester la version compacte 1 page' : 'Try 1-Page Compact Edition'}
-                </Link>
+                <CvBenchmarkNav locale={locale} activeEdition="standard" />
               </div>
 
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
