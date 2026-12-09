@@ -15,6 +15,7 @@ interface CvPrintActionsProps {
   atsTips: AtsBestPracticeItem[];
   guideHref: string;
   guideLinkLabel: string;
+  extraActions?: React.ReactNode;
 }
 
 export default function CvPrintActions({
@@ -26,6 +27,7 @@ export default function CvPrintActions({
   atsTips,
   guideHref,
   guideLinkLabel,
+  extraActions,
 }: CvPrintActionsProps) {
   const [tipsOpen, setTipsOpen] = useState(false);
 
@@ -74,6 +76,8 @@ export default function CvPrintActions({
             aria-hidden="true"
           />
         </button>
+
+        {extraActions}
       </div>
 
       {tipsOpen && (

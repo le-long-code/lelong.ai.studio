@@ -188,7 +188,7 @@ export function getCvDocument(locale: Locale = 'en'): CvDocument {
       atsTips: getAtsBestPractices('fr'),
       contactBar: {
         locationLabel: 'Mobilité',
-        locationValue: 'France (Marseille, Paris, Lyon, Toulouse, Nice) · Remote / International',
+        locationValue: 'France · Remote / International',
         websiteLabel: 'Site web',
         websiteUrl: 'https://lelong.ai.studio',
         linkedinLabel: 'LinkedIn',
@@ -246,7 +246,7 @@ export function getCvDocument(locale: Locale = 'en'): CvDocument {
     atsTips: getAtsBestPractices('en'),
     contactBar: {
       locationLabel: 'Location',
-      locationValue: 'France (Marseille, Paris, Lyon, Toulouse, Nice) · Remote / International',
+      locationValue: 'France · Remote / International',
       websiteLabel: 'Website',
       websiteUrl: 'https://lelong.ai.studio',
       linkedinLabel: 'LinkedIn',
@@ -361,7 +361,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
       atsTips: getAtsBestPractices('fr'),
       name: profile.name,
       headline: 'Architecte Google AI Studio · Ingénieur Agents IA Full-Stack · Coach Bootcamps',
-      locationLine: 'France (Marseille, Paris, Lyon, Toulouse, Nice) · Remote / International',
+      locationLine: 'France · Remote / International',
       focusLine: 'Architecture AI Studio · Agents IA & RAG · Conseil Full-Stack & Bootcamps',
       websiteUrl: 'https://lelong.ai.studio',
       linkedinUrl: profile.linkedinUrl,
@@ -373,17 +373,15 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
         educationAndInfo: 'Formation, Langues & Informations',
       },
       summary:
-        'Ingénieur ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio) et livraison produit RAG, Vision par ordinateur et Next.js / TypeScript.',
+        'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio), RAG...',
       skillLines: [
         {
           category: 'AI Studio & Agents IA',
-          keywords:
-            'Google AI Studio, F.R.A.I.S.E, Antigravity, API Gemini, RAG, Tool Calling, Sorties structurées, World Models, OpenCV, Jupyter',
+          keywords: 'Google AI Studio, Antigravity, API Gemini, RAG',
         },
         {
           category: 'Web & Mobile',
-          keywords:
-            'TypeScript, JavaScript, Python, Go, PHP, NextJS (App Router), React, Vue, Tailwind CSS, Flutter & Android (Play / App Store)',
+          keywords: 'TypeScript, JavaScript, Python, Go, PHP, NextJS, React, Vue',
         },
         {
           category: 'Backend, API & Data',
@@ -431,12 +429,12 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
       ],
       infoItems: [
         {
-          label: 'Formation',
-          text: 'Diplôme d’Ingénieur en Informatique (Bac +5) — ENSIMAG, Grenoble INP (Génie logiciel & systèmes distribués).',
+          label: 'Diplôme',
+          text: 'Ingénieur Logiciel ENSIMAG',
         },
         {
-          label: 'Langues & Leadership',
-          text: 'Français (Courant), Anglais (Professionnel) · Management d’équipes, budgets & plannings · Coaching technique.',
+          label: 'Langues',
+          text: 'Français (Courant), Anglais (Professionnel)',
         },
         {
           label: 'Informations',
@@ -460,7 +458,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
     atsTips: getAtsBestPractices('en'),
     name: profile.name,
     headline: 'Google AI Studio Architect · Full-Stack AI Agent Engineer · Bootcamp Coach',
-    locationLine: 'France (Marseille, Paris, Lyon, Toulouse, Nice) · Remote / International',
+    locationLine: 'France · Remote / International',
     focusLine: 'AI Studio Architecture · AI Agents & RAG · Full-Stack & Bootcamp Coaching',
     websiteUrl: 'https://lelong.ai.studio',
     linkedinUrl: profile.linkedinUrl,
@@ -580,6 +578,21 @@ export function getTwoColCvDocument(locale: Locale = 'en'): TwoColCvDocument {
   if (locale === 'fr') {
     return {
       ...base,
+      summary:
+        'Ingénieur ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio) et livraison produit RAG, Vision par ordinateur et Next.js / TypeScript.',
+      skillLines: [
+        {
+          category: 'AI Studio & Agents IA',
+          keywords:
+            'Google AI Studio, F.R.A.I.S.E, Antigravity, API Gemini, RAG, Tool Calling, Sorties structurées, World Models, OpenCV, Jupyter',
+        },
+        {
+          category: 'Web & Mobile',
+          keywords:
+            'TypeScript, JavaScript, Python, Go, PHP, NextJS (App Router), React, Vue, Tailwind CSS, Flutter & Android (Play / App Store)',
+        },
+        ...base.skillLines.slice(2),
+      ],
       printFilenameTitle: getTwoColCvPrintFilenameTitle('fr'),
       eyebrow: 'Curriculum Vitae · Édition 1 Page · 2 Colonnes (Lecture Humaine)',
       printPdfButtonLabel: 'Imprimer / PDF 2 Colonnes',
