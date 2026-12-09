@@ -66,7 +66,7 @@ export default function ExperienceSection({ locale = 'en' }: ExperienceSectionPr
                           {role.period}
                         </p>
                         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                          {role.duration} · {role.location}
+                          {role.duration ? `${role.duration} · ${role.location}` : role.location}
                         </p>
                         <h3 className="mt-3 font-display text-xl font-semibold text-zinc-950 dark:text-zinc-50">
                           {role.title}

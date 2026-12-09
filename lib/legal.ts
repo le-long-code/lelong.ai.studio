@@ -37,7 +37,7 @@ export const LEGAL_NOTICE_BY_LOCALE: Record<Locale, LegalDocument> = {
     summaryCards: [
       {
         title: 'Publisher',
-        description: 'LE Long — Full-Stack AI Software Engineer & Technical Trainer (France).',
+        description: 'LE Long — Google AI Studio Architect, Full-Stack AI Agents Engineer & Bootcamp Coach (France).',
       },
       {
         title: 'Hosting',
@@ -53,7 +53,7 @@ export const LEGAL_NOTICE_BY_LOCALE: Record<Locale, LegalDocument> = {
         id: 'publisher',
         heading: '01. Website Publisher & Editorial Director',
         paragraphs: [
-          'This website (https://lelong.ai.studio) is published and edited by LE Long, Full-Stack AI Software Engineer and Technical Trainer, acting as Publication Director.',
+          'This website (https://lelong.ai.studio) is published and edited by LE Long, Google AI Studio Architect, Full-Stack AI Agents Engineer and Bootcamp Coach, acting as Publication Director.',
           'To protect personal contact details against automated scraping, inquiries are routed securely through the encrypted site contact form or via the publisher’s verified LinkedIn profile.',
         ],
         bullets: [
@@ -63,7 +63,7 @@ export const LEGAL_NOTICE_BY_LOCALE: Record<Locale, LegalDocument> = {
             value:
               'Personal non-commercial engineering portfolio (Article 6 III-2 of French Law n° 2004-575; publisher identification details are held by the hosting provider)',
           },
-          { label: 'Location', value: 'France (Remote & On-site EU / International)' },
+          { label: 'Location', value: 'France · Remote / International' },
           { label: 'Direct Contact', value: 'Contact form at https://lelong.ai.studio/#contact' },
         ],
       },
@@ -115,7 +115,7 @@ export const LEGAL_NOTICE_BY_LOCALE: Record<Locale, LegalDocument> = {
     summaryCards: [
       {
         title: 'Éditeur',
-        description: 'LE Long — Ingénieur Logiciel Full-Stack IA & Formateur Technique (France).',
+        description: 'LE Long — Architecte Google AI Studio, Ingénieur Agents IA FullStack & Formateur Bootcamps (France).',
       },
       {
         title: 'Hébergeur',
@@ -131,7 +131,7 @@ export const LEGAL_NOTICE_BY_LOCALE: Record<Locale, LegalDocument> = {
         id: 'publisher',
         heading: '01. Éditeur du site & Direction de la publication',
         paragraphs: [
-          'Le présent site (https://lelong.ai.studio) est édité par LE Long, Ingénieur Logiciel Full-Stack IA et Formateur Technique, qui assure également la direction de la publication.',
+          'Le présent site (https://lelong.ai.studio) est édité par LE Long, Architecte Google AI Studio, Ingénieur Agents IA FullStack et Formateur Bootcamps, qui assure également la direction de la publication.',
           'Afin de prévenir la collecte automatisée (spam), la prise de contact s’effectue via le formulaire sécurisé du site ou via le profil LinkedIn officiel de l’éditeur.',
         ],
         bullets: [
@@ -141,7 +141,7 @@ export const LEGAL_NOTICE_BY_LOCALE: Record<Locale, LegalDocument> = {
             value:
               'Site personnel non commercial à vocation de portfolio professionnel (article 6 III-2 de la loi n° 2004-575 ; les éléments d’identification personnelle sont conservés par l’hébergeur)',
           },
-          { label: 'Localisation', value: 'France (Missions en France, Europe & Remote)' },
+          { label: 'Localisation', value: 'France · Remote / International' },
           { label: 'Contact direct', value: 'Formulaire sur https://lelong.ai.studio/fr#contact' },
         ],
       },

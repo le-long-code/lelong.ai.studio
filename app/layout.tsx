@@ -30,21 +30,22 @@ const siteUrl = getSiteOrigin();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'LE Long — AI Studio Ecosystem Architect & Bootcamp Coach',
+    default: 'LE Long — Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach',
     template: '%s | LE Long',
   },
   description:
-    'ENSIMAG Software Engineer building across the Google AI Studio ecosystem (fraise.ai.studio), coaching AI agent bootcamps (formations.ai.studio), and shipping RAG, Vision & Next.js systems.',
+    'ENSIMAG Software Engineer (25+ years, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E), AI Agents bootcamp coaching (formations.ai.studio), RAG & Full-Stack delivery.',
   keywords: [
     'LE Long',
     'Google AI Studio',
     'F.R.A.I.S.E',
     'fraise.ai.studio',
     'formations.ai.studio',
-    'AI Agents Bootcamp',
+    'AI Agents',
+    'Bootcamp Coach',
     'ENSIMAG',
-    'Software Architect',
     'RAG',
+    'FastAPI',
     'NextJS',
     'TypeScript',
     'Python',
@@ -57,15 +58,15 @@ export const metadata: Metadata = {
     alternateLocale: ['fr_FR'],
     url: '/',
     siteName: 'LE Long — Engineering Portfolio',
-    title: 'LE Long — AI Studio Ecosystem Architect & Bootcamp Coach',
+    title: 'LE Long — Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach',
     description:
-      'ENSIMAG Software Engineer building across the Google AI Studio ecosystem (fraise.ai.studio), coaching AI agent bootcamps (formations.ai.studio), and shipping RAG, Vision & Next.js systems.',
+      'ENSIMAG Software Engineer (25+ years, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E), AI Agents bootcamp coaching (formations.ai.studio), RAG & Full-Stack delivery.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LE Long — AI Studio Ecosystem Architect & Bootcamp Coach',
+    title: 'LE Long — Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach',
     description:
-      'ENSIMAG Software Engineer building across the Google AI Studio ecosystem (fraise.ai.studio) and coaching AI agent bootcamps (formations.ai.studio).',
+      'ENSIMAG Software Engineer (25+ years) uniting Google AI Studio architecture (fraise.ai.studio) and AI Agents bootcamp coaching (formations.ai.studio).',
   },
 };
 
@@ -93,7 +94,7 @@ const siteJsonLd = {
       name: 'LE Long',
       familyName: 'LE',
       givenName: 'Long',
-      jobTitle: 'AI Studio Ecosystem Architect, Agentic Engineer & Bootcamp Coach',
+      jobTitle: 'Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach',
       url: buildCanonicalUrl('/'),
       alumniOf: {
         '@type': 'CollegeOrUniversity',
@@ -108,22 +109,22 @@ const siteJsonLd = {
       ],
       knowsLanguage: ['fr', 'en'],
       knowsAbout: [
-        'Google AI Studio Ecosystem',
-        'AI Agents & Agentic Workflows',
+        'Google AI Studio',
+        'Antigravity',
+        'Gemini API',
+        'AI Agents',
         'Retrieval-Augmented Generation (RAG)',
-        'Computer Vision',
-        'Gemini Multimodal APIs',
-        'Full-Stack Software Engineering',
-        'AI Engineering Bootcamp Coaching',
-        'TypeScript',
-        'Next.js',
-        'Python',
+        'Design Patterns & Microservices',
+        'FastAPI & NextJS',
+        'TypeScript & Python',
+        'Playwright & Docker',
+        'OWASP & GDPR',
       ],
     },
     {
       '@type': 'WebSite',
       '@id': `${buildCanonicalUrl('/')}#website`,
-      name: 'LE Long — Full-Stack AI Software Engineer',
+      name: 'LE Long — Google AI Studio Architect · Full-Stack AI Agents Engineer',
       url: buildCanonicalUrl('/'),
       inLanguage: ['en', 'fr'],
       publisher: {

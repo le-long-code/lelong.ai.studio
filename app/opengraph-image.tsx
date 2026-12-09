@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'LE Long — Full-Stack AI Software Engineer & Technical Trainer';
+export const alt = 'LE Long — Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -39,21 +39,21 @@ export default function OpenGraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <span style={{ fontSize: 22, color: '#60A5FA', fontWeight: 600 }}>
-            ENSIMAG Software Engineer · France &amp; Remote
+            ENSIMAG 1998 · France · Remote / International
           </span>
           <h1
             style={{
-              fontSize: 58,
+              fontSize: 50,
               fontWeight: 700,
-              lineHeight: 1.1,
+              lineHeight: 1.12,
               letterSpacing: '-0.03em',
               margin: 0,
             }}
           >
-            Full-Stack AI Software Engineer &amp; Technical Trainer
+            Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach
           </h1>
-          <p style={{ fontSize: 26, color: '#A1A1AA', lineHeight: 1.4, margin: 0 }}>
-            25+ years building 24x7 mission-critical systems, applied AI &amp; RAG pipelines, and full-stack web &amp; mobile products.
+          <p style={{ fontSize: 24, color: '#A1A1AA', lineHeight: 1.4, margin: 0 }}>
+            25+ years including 24x7 critical systems, F.R.A.I.S.E founder, AI agent bootcamps (formations.ai.studio), Vision &amp; RAG pipelines.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function OpenGraphImage() {
         >
           <span>25+ yrs Engineering</span>
           <span>·</span>
-          <span>1,000h Curriculum Scale</span>
+          <span>1,000h Bootcamps</span>
           <span>·</span>
           <span>EN / FR Bilingual</span>
         </div>

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import HomePageView from '@/components/HomePageView';
 
 export const metadata: Metadata = {
-  title: 'LE Long — Architecte Google AI Studio, Agents IA & Coach Bootcamps',
+  title: 'LE Long — Architecte Google AI Studio · Ingénieur Agents IA FullStack · Formateur Bootcamps',
   description:
-    'Ingénieur ENSIMAG : écosystème Google AI Studio (fraise.ai.studio), coaching bootcamps Agents IA gratuits & payants (formations.ai.studio), RAG, Vision et Next.js.',
+    'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio) et RAG.',
   alternates: {
     canonical: '/fr',
     languages: {
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'LE Long — Architecte Google AI Studio, Agents IA & Coach Bootcamps',
+    title: 'LE Long — Architecte Google AI Studio · Ingénieur Agents IA FullStack · Formateur Bootcamps',
     description:
-      'Écosystème Google AI Studio (fraise.ai.studio), coaching bootcamps Agents IA (formations.ai.studio), architectures RAG, Vision et systèmes critiques 24h/24.',
+      'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience) : architecture Google AI Studio (F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio), RAG, Vision et systèmes critiques 24h/24.',
     type: 'website',
     locale: 'fr_FR',
     alternateLocale: ['en_US'],

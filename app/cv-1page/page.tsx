@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import CompactCvPageView from '@/components/CompactCvPageView';
 
 export const metadata: Metadata = {
-  title: '1-Page CV — AI Studio Ecosystem Architect & Full-Stack AI Engineer',
+  title: '1-Page CV — Google AI Studio Architect · Full-Stack AI Agents Engineer',
   description:
-    'Compact 1-page ATS-compatible English Curriculum Vitae of LE Long (ENSIMAG, 25+ years experience, Google AI Studio, RAG/Vision & Next.js) for side-by-side benchmarking.',
+    'Compact 1-page ATS-compatible English Curriculum Vitae of LE Long (ENSIMAG 1998, 25+ years experience, Google AI Studio, F.R.A.I.S.E, RAG & NextJS).',
   alternates: {
     canonical: '/cv-1page',
     languages: {
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: '1-Page CV — LE Long | Full-Stack AI Software Engineer',
+    title: '1-Page CV — LE Long | Google AI Studio Architect · Full-Stack AI Agents Engineer',
     description:
-      'Compact 1-page printable ATS-ready English CV of LE Long (ENSIMAG, 25+ years in production systems, Google AI Studio, RAG, Vision & Next.js).',
+      'Compact 1-page printable ATS-ready English CV of LE Long (ENSIMAG 1998, 25+ years including 24x7 critical systems, Google AI Studio & RAG).',
     type: 'profile',
     locale: 'en_US',
     alternateLocale: ['fr_FR'],

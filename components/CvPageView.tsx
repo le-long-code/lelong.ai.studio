@@ -226,7 +226,7 @@ export default function CvPageView({ locale }: CvPageViewProps) {
                           {role.title}
                         </h3>
                         <p className="font-mono text-xs font-semibold text-zinc-700 tabular-nums dark:text-zinc-300 print:text-xs print:text-zinc-900">
-                          {role.period} ({role.duration})
+                          {role.duration ? `${role.period} (${role.duration})` : role.period}
                         </p>
                       </div>
                       <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 print:text-xs print:text-zinc-800">

@@ -34,10 +34,16 @@ test('getCompactCvDocument returns aligned, compact EN and FR 1-page CV document
   assert.equal(enCompact.locale, 'en');
   assert.equal(frCompact.locale, 'fr');
   assert.equal(enCompact.name, frCompact.name);
-  assert.ok(enCompact.skillLines.length >= 4);
-  assert.ok(frCompact.skillLines.length >= 4);
+  assert.equal(enCompact.skillLines.length, 5);
+  assert.equal(frCompact.skillLines.length, 5);
   assert.equal(enCompact.experience.length, frCompact.experience.length);
   assert.equal(enCompact.experience.length, 3);
+  assert.equal(enCompact.experience[0].period, '2026');
+  assert.equal(frCompact.experience[0].period, '2026');
+  assert.equal(enCompact.experience[1].period, '2007 — 2025');
+  assert.equal(frCompact.experience[1].period, '2007 — 2025');
+  assert.equal(enCompact.experience[2].period, '1998 — 2006');
+  assert.equal(frCompact.experience[2].period, '1998 — 2006');
   assert.ok(
     enCompact.skillLines.every(
       (s) => `${s.category}${s.keywords}`.trim().length > 20
@@ -49,12 +55,12 @@ test('getCompactCvDocument returns aligned, compact EN and FR 1-page CV document
     )
   );
   assert.ok(
-    enCompact.summary.includes('ENSIMAG') ||
-      enCompact.infoItems.some((item) => item.text.includes('ENSIMAG'))
+    enCompact.summary.includes('ENSIMAG') &&
+      enCompact.infoItems.some((item) => item.text.includes('ENSIMAG 1998'))
   );
   assert.ok(
-    frCompact.summary.includes('ENSIMAG') ||
-      frCompact.infoItems.some((item) => item.text.includes('ENSIMAG'))
+    frCompact.summary.includes('ENSIMAG') &&
+      frCompact.infoItems.some((item) => item.text.includes('ENSIMAG 1998'))
   );
   assert.ok(enCompact.summary.length > 50);
   assert.ok(frCompact.summary.length > 50);

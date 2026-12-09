@@ -35,10 +35,12 @@ test('getSkillGroupAccent returns deterministic theme-aware accents for groups 0
   }
 });
 
-test('getExperienceEraAccent distinguishes modern AI era from foundational aviation era', () => {
-  const modern = getExperienceEraAccent('2007 — 2027');
+test('getExperienceEraAccent distinguishes 2026 AI era, 2007-2025 agency/training era, and 1998-2006 aviation era', () => {
+  const aiEra = getExperienceEraAccent('2026');
+  const trainingEra = getExperienceEraAccent('2007 — 2025');
   const aviation = getExperienceEraAccent('1998 — 2006');
-  assert.notEqual(modern.domain, aviation.domain);
-  assert.equal(modern.domain, 'ai-vision');
+  assert.equal(new Set([aiEra.domain, trainingEra.domain, aviation.domain]).size, 3);
+  assert.equal(aiEra.domain, 'ai-vision');
+  assert.equal(trainingEra.domain, 'web-mobile');
   assert.equal(aviation.domain, 'aviation-critical');
 });

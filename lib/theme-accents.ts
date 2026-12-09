@@ -174,5 +174,8 @@ export function getExperienceEraAccent(period: string): DomainAccentTokens {
   if (period.startsWith('1998')) {
     return DOMAIN_ACCENTS['aviation-critical'];
   }
+  if (period.startsWith('2007')) {
+    return DOMAIN_ACCENTS['web-mobile'];
+  }
   return DOMAIN_ACCENTS['ai-vision'];
 }

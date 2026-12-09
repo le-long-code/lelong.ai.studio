@@ -72,8 +72,9 @@ test('PROFILE and SKILL_GROUPS reflect Google AI Studio focus without exposing d
   assert.equal(PROFILE.linkedinUrl, 'https://www.linkedin.com/in/le-long-ai-engineer');
   assert.equal(PROFILE.githubUrl, 'https://github.com/le-long-code');
   assert.equal(PROFILE.portfolioUrl, 'https://lelong.ai.studio/');
-  assert.equal(PROFILE.cvPdfUrl, '/assets/aistudio/CV-LE-Long-2612_5496668b.pdf');
+  assert.equal(PROFILE.cvPdfUrl, '/assets/aistudio/CV-LE-Long-FR-Ingenieur-IA_3873ee03.pdf');
   assert.deepEqual(PROFILE.languages, ['French (Fluent)', 'English (Professional)']);
+  assert.ok(PROFILE.education.includes('ENSIMAG 1998'));
 
   const allSkillsText = SKILL_GROUPS.flatMap((g) => g.items).join(' ');
   assert.ok(allSkillsText.includes('Google AI Studio'));

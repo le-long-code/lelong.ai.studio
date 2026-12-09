@@ -217,9 +217,11 @@ export default function TwoColCvPageView({ locale }: TwoColCvPageViewProps) {
                         <div className="font-semibold text-zinc-950 dark:text-zinc-100 print:text-zinc-950">
                           {skill.category}
                         </div>
-                        <div className="text-zinc-600 dark:text-zinc-400 print:text-zinc-700">
-                          {skill.keywords}
-                        </div>
+                        {skill.keywords && (
+                          <div className="text-zinc-600 dark:text-zinc-400 print:text-zinc-700">
+                            {skill.keywords}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -303,7 +305,7 @@ export default function TwoColCvPageView({ locale }: TwoColCvPageViewProps) {
                             {role.title}
                           </h3>
                           <span className="font-mono text-xs font-semibold text-blue-700 tabular-nums whitespace-nowrap dark:text-cyan-400 print:text-[8.4pt] print:text-blue-800">
-                            {role.period} · {role.duration}
+                            {role.duration ? `${role.period} · ${role.duration}` : role.period}
                           </span>
                         </div>
                         <p className="mt-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 print:text-[8.3pt] print:leading-tight print:text-zinc-700">

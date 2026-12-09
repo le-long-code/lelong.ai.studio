@@ -117,6 +117,9 @@ export default function SkillsSection({ locale = 'en' }: SkillsSectionProps) {
                 </p>
                 <ul className="mt-4 divide-y divide-zinc-200/60 dark:divide-zinc-800/70">
                   <li className="py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                    {locale === 'fr' ? 'Formation' : 'Education'}: {profile.education}
+                  </li>
+                  <li className="py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
                     {dict.skills.languagesLabel}: {profile.languages.join(' · ')}
                   </li>
                   <li className="py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">

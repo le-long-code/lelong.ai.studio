@@ -171,8 +171,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       darkModeAria: 'Switch to dark mode',
     },
     hero: {
-      locationTag: 'Fullstack AI Engineer',
-      availabilityLine: 'Open for AI Studio architecture, F.R.A.I.S.E collaborations, and AI agent bootcamp coaching',
+      locationTag: 'France · Remote / International',
+      availabilityLine: 'Available for Google AI Studio architecture, AI Agent engineering, RAG/Full-Stack delivery & Bootcamp coaching',
       engagementLabel: 'Start with an inquiry type:',
       engagementPaths: [
         { label: 'AI Studio & F.R.A.I.S.E Network', topic: 'Google AI Studio & F.R.A.I.S.E Ecosystem' },
@@ -223,16 +223,16 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       notFoundDescription: 'The requested engineering case study could not be found.',
     },
     skills: {
-      eyebrow: 'Technical Capabilities',
-      heading: 'Core Skills & Tech Stack',
+      eyebrow: 'Key Capabilities',
+      heading: 'Key Skills & Tech Stack',
       description:
-        'Focused on the Google AI Studio ecosystem, agentic workflows, multimodal Gemini & RAG systems, modern TypeScript/Next.js delivery, and automated verification.',
-      softSkillsTitle: 'Soft Skills & Management',
+        'AI Studio & AI Agents, Design Patterns & Microservices, Backend/API & Data (FastAPI, NextJS, PostgreSQL), Web & Mobile, and DevOps/Security/QA (Playwright, Docker, OWASP, GDPR).',
+      softSkillsTitle: 'Leadership & Management',
       softSkillsSummary:
-        'Engineering leadership, AI bootcamp coaching, and cross-functional team coordination.',
-      detailsTitle: 'Languages, Interests & Details',
+        'Agency business development, budgets, 200+ participant tech events, and AI bootcamp coaching.',
+      detailsTitle: 'Education, Languages & Details',
       detailsSummary:
-        'Communication languages, personal interests, and practical mobility credentials.',
+        'ENSIMAG 1998 software engineering foundation, spoken languages, and mobility credentials.',
       languagesLabel: 'Languages',
       interestsLabel: 'Interests',
       detailsLabel: 'Details',
@@ -241,9 +241,9 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Career Track Record',
       heading: 'Experience & Credentials',
       descriptionPrefix:
-        'combining Google AI Studio ecosystem building, AI agent bootcamp coaching, and two decades of full-stack consulting with foundational aviation engineering.',
+        'uniting Google AI Studio architecture (F.R.A.I.S.E), AI agent bootcamp coaching (formations.ai.studio), 18+ years of Full-Stack & mobile consulting, and 24x7 critical aviation systems.',
       cvCta: 'View & Print CV (PDF)',
-      keyClientsHeading: 'Key Client Engagements',
+      keyClientsHeading: 'Key Client References',
     },
     contact: {
       eyebrow: 'Get in Touch',
@@ -339,8 +339,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       darkModeAria: 'Passer en mode sombre',
     },
     hero: {
-      locationTag: 'Ingénieur IA Fullstack',
-      availabilityLine: 'Disponible pour l’architecture AI Studio, le réseau F.R.A.I.S.E et le coaching Bootcamps Agents IA',
+      locationTag: 'France · Remote / International',
+      availabilityLine: 'Disponible pour architecture Google AI Studio, ingénierie Agents IA, livraison RAG/FullStack & coaching Bootcamps',
       engagementLabel: 'Accès rapide selon votre besoin :',
       engagementPaths: [
         { label: 'AI Studio & Réseau F.R.A.I.S.E', topic: 'Écosystème Google AI Studio & F.R.A.I.S.E' },
@@ -391,16 +391,16 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       notFoundDescription: "L'étude de cas demandée est introuvable.",
     },
     skills: {
-      eyebrow: 'Savoir-faire technique',
+      eyebrow: 'Compétences clés',
       heading: 'Compétences & Stack technique',
       description:
-        'Expertise centrée sur l’écosystème Google AI Studio, les workflows d’agents IA, le RAG multimodal, la livraison TypeScript/Next.js et la vérification automatisée.',
-      softSkillsTitle: 'Savoir-être & Management',
+        'AI Studio & Agents IA, Design Patterns & Microservices, Backend/API & Data (FastAPI, NextJS, PostgreSQL), Web & Mobile, et DevOps/Sécurité/QA (Playwright, Docker, OWASP, RGPD).',
+      softSkillsTitle: 'Leadership & Management',
       softSkillsSummary:
-        'Pilotage technique, coaching de bootcamps IA et coordination d’équipes pluridisciplinaires.',
-      detailsTitle: 'Langues, Centres d’intérêt & Infos',
+        'Développement d’agences, budgets, événements tech (200+ participants) et coaching bootcamps IA.',
+      detailsTitle: 'Formation, Langues & Informations',
       detailsSummary:
-        'Langues de travail, centres d’intérêt et informations pratiques de mobilité.',
+        'Diplôme d’Ingénieur Logiciel ENSIMAG 1998, langues de travail et informations pratiques.',
       languagesLabel: 'Langues',
       interestsLabel: 'Centres d’intérêt',
       detailsLabel: 'Informations',
@@ -409,9 +409,9 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Parcours professionnel',
       heading: 'Expérience & Références',
       descriptionPrefix:
-        'alliant l’écosystème Google AI Studio, le coaching de bootcamps Agents IA et deux décennies de conseil Full-Stack à une solide expérience en systèmes aéronautiques critiques.',
+        'alliant architecture Google AI Studio (F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio), 18+ ans de conseil FullStack & mobile et systèmes critiques 24h/24.',
       cvCta: 'Voir & Imprimer le CV (PDF)',
-      keyClientsHeading: 'Missions clients principales',
+      keyClientsHeading: 'Références clients principales',
     },
     contact: {
       eyebrow: 'Prendre contact',

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import TwoColCvPageView from '@/components/TwoColCvPageView';
 
 export const metadata: Metadata = {
-  title: '1-Page 2-Column CV — AI Studio Ecosystem Architect & Full-Stack AI Engineer',
+  title: '1-Page 2-Column CV — Google AI Studio Architect · Full-Stack AI Agents Engineer',
   description:
-    'Human-first 2-column, 1-page printable English Curriculum Vitae of LE Long (ENSIMAG, 25+ years experience, Google AI Studio, RAG/Vision & Next.js) for layout benchmarking.',
+    'Human-first 2-column, 1-page printable English Curriculum Vitae of LE Long (ENSIMAG 1998, 25+ years experience, Google AI Studio, F.R.A.I.S.E, RAG & NextJS).',
   alternates: {
     canonical: '/cv-1p2c',
     languages: {
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: '1-Page 2-Column CV — LE Long | Full-Stack AI Software Engineer',
+    title: '1-Page 2-Column CV — LE Long | Google AI Studio Architect · Full-Stack AI Agents Engineer',
     description:
-      'Human-first 2-column 1-page English CV of LE Long (ENSIMAG, 25+ years in production systems, Google AI Studio, RAG, Vision & Next.js).',
+      'Human-first 2-column 1-page English CV of LE Long (ENSIMAG 1998, 25+ years including 24x7 critical systems, Google AI Studio & RAG).',
     type: 'profile',
     locale: 'en_US',
     alternateLocale: ['fr_FR'],
