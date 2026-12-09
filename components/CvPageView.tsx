@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import CvPrintActions from '@/components/CvPrintActions';
+import CvPrintEmail from '@/components/CvPrintEmail';
 import { getCvDocument } from '@/lib/cv';
 import { getCvHref, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
 import { buildCanonicalUrl } from '@/lib/site';
@@ -129,6 +130,7 @@ export default function CvPageView({ locale }: CvPageViewProps) {
                   </dt>
                   <dd>{cv.contactBar.availabilityValue}</dd>
                 </div>
+                <CvPrintEmail label={locale === 'fr' ? 'E-mail' : 'Email'} />
                 <div className="flex flex-col gap-y-1 pt-1 sm:flex-row sm:flex-wrap sm:gap-x-5">
                   <span>
                     <span className="font-semibold text-zinc-900 dark:text-zinc-100 print:text-zinc-950">

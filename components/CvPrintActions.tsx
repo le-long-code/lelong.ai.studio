@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ChevronDown, Printer } from 'lucide-react';
 import type { AtsBestPracticeItem } from '@/lib/cv';
+import { CV_PREPARE_PRINT_EVENT } from '@/lib/cv-print-contact';
 
 interface CvPrintActionsProps {
   printFilenameTitle: string;
@@ -29,6 +30,8 @@ export default function CvPrintActions({
   const [tipsOpen, setTipsOpen] = useState(false);
 
   const handlePrint = () => {
+    window.dispatchEvent(new CustomEvent(CV_PREPARE_PRINT_EVENT));
+
     const previousTitle = document.title;
     document.title = printFilenameTitle;
 
