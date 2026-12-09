@@ -32,7 +32,9 @@ export function serializeCompactCvToMarkdown(cv: CompactCvDocument): string {
     `# ${cv.name}`,
     '',
     `**${labels.headline}${colon}** ${cv.headline}`,
-    `**${labels.location}${colon}** ${cv.locationLine}`,
+    ...(cv.locationLine
+      ? [`**${labels.location}${colon}** ${cv.locationLine}`]
+      : []),
     `**${labels.focus}${colon}** ${cv.focusLine}`,
     `**${labels.web}${colon}** ${cv.websiteUrl}`,
     `**${labels.linkedin}${colon}** ${cv.linkedinUrl}`,
@@ -42,8 +44,10 @@ export function serializeCompactCvToMarkdown(cv: CompactCvDocument): string {
     cv.summary,
     '',
     `## ${cv.headings.skills}`,
-    ...cv.skillLines.map(
-      (skill) => `- **${skill.category}${colon}** ${skill.keywords}`
+    ...cv.skillLines.map((skill) =>
+      skill.keywords
+        ? `- **${skill.category}${colon}** ${skill.keywords}`
+        : `- **${skill.category}**`
     ),
     '',
     `## ${cv.headings.experience}`,
@@ -83,9 +87,19 @@ function parseLabeledLine(line: string): { label: string; value: string } | null
   const cleaned = line.replace(/^[-*]\s+/, '').trim();
   const boldMatch = cleaned.match(/^\*\*(.+?)\*\*\s*(.*)$/);
   if (boldMatch) {
-    const rawLabel = boldMatch[1].replace(/\s*:\s*$/, '').trim();
-    const rest = boldMatch[2].replace(/^:\s*/, '').trim();
-    return { label: rawLabel, value: rest };
+    const rawBold = boldMatch[1].trim();
+    const rest = boldMatch[2].trim();
+    const hasTrailingColon = rawBold.endsWith(':');
+    const hasLeadingColonInRest = rest.startsWith(':');
+    const cleanLabel = rawBold.replace(/\s*:\s*$/, '').trim();
+    const cleanValue = rest.replace(/^:\s*/, '').trim();
+
+    if (!hasTrailingColon && !hasLeadingColonInRest && !cleanValue) {
+      // Bold-only line without colon separator (e.g. "- **Design Patterns POO...**")
+      return { label: cleanLabel, value: '' };
+    }
+
+    return { label: cleanLabel, value: cleanValue };
   }
 
   const colonIdx = cleaned.indexOf(':');
@@ -170,6 +184,8 @@ export function parseCompactCvFromMarkdown(
   let name = fallback.name;
   let headline = fallback.headline;
   let locationLine = fallback.locationLine;
+  let sawLocationField = false;
+  let sawHeaderField = false;
   let focusLine = fallback.focusLine;
   let websiteUrl = fallback.websiteUrl;
   let linkedinUrl = fallback.linkedinUrl;
@@ -205,26 +221,37 @@ export function parseCompactCvFromMarkdown(
         const key = normalizeKey(kv.label);
         if (key === 'headline' || key === 'titre') {
           headline = kv.value;
+          sawHeaderField = true;
         } else if (
           key === 'location' ||
           key === 'localisation' ||
           key === 'mobilite'
         ) {
           locationLine = kv.value;
+          sawLocationField = true;
+          sawHeaderField = true;
         } else if (key === 'focus' || key === 'axes') {
           focusLine = kv.value;
+          sawHeaderField = true;
         } else if (key === 'web' || key === 'site' || key === 'website') {
           websiteUrl = kv.value;
+          sawHeaderField = true;
         } else if (key === 'linkedin') {
           linkedinUrl = kv.value;
+          sawHeaderField = true;
         } else if (key === 'github') {
           githubUrl = kv.value;
+          sawHeaderField = true;
         }
       }
       continue;
     }
 
     currentSection.lines.push(rawLine);
+  }
+
+  if (sawHeaderField && !sawLocationField) {
+    locationLine = '';
   }
 
   const headings = { ...fallback.headings };

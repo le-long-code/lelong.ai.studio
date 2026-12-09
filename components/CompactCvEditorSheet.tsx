@@ -223,9 +223,11 @@ export default function CompactCvEditorSheet({
             <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50 print:text-[18pt] print:leading-tight print:text-zinc-950">
               {liveCv.name}
             </h1>
-            <span className="font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400 print:text-[9pt] print:text-zinc-700">
-              {liveCv.locationLine}
-            </span>
+            {liveCv.locationLine && (
+              <span className="font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400 print:text-[9pt] print:text-zinc-700">
+                {liveCv.locationLine}
+              </span>
+            )}
           </div>
 
           <p className="mt-1 text-sm font-semibold text-blue-700 sm:text-base dark:text-cyan-400 print:mt-0.5 print:text-[10.5pt] print:leading-snug print:text-zinc-900">
@@ -305,7 +307,7 @@ export default function CompactCvEditorSheet({
                 {skill.category && (
                   <span className="font-semibold text-zinc-950 dark:text-zinc-100 print:text-zinc-950">
                     {skill.category}
-                    {isFr ? ' :' : ':'}{' '}
+                    {skill.keywords ? (isFr ? ' :' : ':') : ''}{' '}
                   </span>
                 )}
                 {skill.keywords}

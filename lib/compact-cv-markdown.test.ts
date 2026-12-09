@@ -73,3 +73,18 @@ Updated 1-page summary focused on production AI agent reliability.
   assert.equal(parsed.infoItems.length, 1);
   assert.equal(parsed.infoItems[0].label, 'Degree');
 });
+
+test('parseCompactCvFromMarkdown preserves bold-only skill lines, omitted locationLine, and bulletless roles', () => {
+  const fr = getCompactCvDocument('fr');
+  const md = serializeCompactCvToMarkdown(fr);
+  assert.equal(md.includes('**Localisation'), false);
+  assert.ok(md.includes('- **Design Patterns POO, Microservices, Product Ownership Agile**'));
+
+  const parsed = parseCompactCvFromMarkdown(md, fr);
+  assert.equal(parsed.locationLine, '');
+  assert.equal(parsed.skillLines[1].category, 'Design Patterns POO, Microservices, Product Ownership Agile');
+  assert.equal(parsed.skillLines[1].keywords, '');
+  assert.equal(parsed.experience[0].period, '2026');
+  assert.equal(parsed.experience[0].duration, '');
+  assert.deepEqual(parsed.experience[0].bullets, []);
+});
