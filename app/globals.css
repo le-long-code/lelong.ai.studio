@@ -86,11 +86,13 @@
   }
 
   .cv-compact-sheet {
-    max-width: 162mm !important;
+    max-width: 176mm !important;
     margin-left: auto !important;
     margin-right: auto !important;
-    font-size: 9.4pt;
-    line-height: 1.36;
+    font-size: 10pt;
+    line-height: 1.44;
+    padding-top: 3mm !important;
+    border-top: 3px solid #1d4ed8 !important;
   }
 
   .cv-2col-sheet {

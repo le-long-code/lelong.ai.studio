@@ -75,12 +75,20 @@ Updated 1-page summary focused on production AI agent reliability.
 });
 
 test('parseCompactCvFromMarkdown preserves bold-only skill lines, omitted locationLine, and bulletless roles', () => {
-  const fr = getCompactCvDocument('fr');
-  const md = serializeCompactCvToMarkdown(fr);
+  const baseFr = getCompactCvDocument('fr');
+  const fixture = {
+    ...baseFr,
+    locationLine: '',
+    experience: [
+      { ...baseFr.experience[0], bullets: [] },
+      ...baseFr.experience.slice(1),
+    ],
+  };
+  const md = serializeCompactCvToMarkdown(fixture);
   assert.equal(md.includes('**Localisation'), false);
   assert.ok(md.includes('- **Design Patterns, POO, Microservices, Product Ownership Agile**'));
 
-  const parsed = parseCompactCvFromMarkdown(md, fr);
+  const parsed = parseCompactCvFromMarkdown(md, baseFr);
   assert.equal(parsed.locationLine, '');
   assert.equal(parsed.skillLines[1].category, 'Design Patterns, POO, Microservices, Product Ownership Agile');
   assert.equal(parsed.skillLines[1].keywords, '');

@@ -362,7 +362,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
       name: profile.name,
       headline:
         'Architecte Google AI Studio · Ingénieur Agents IA FullStack · Formateur Bootcamps',
-      locationLine: '',
+      locationLine: 'France · Remote / International',
       focusLine:
         'Architecture AI Studio · Agents IA & RAG · Freelance FullStack & Formations Bootcamps',
       websiteUrl: 'https://lelong.ai.studio',
@@ -372,7 +372,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
         summary: 'Profil',
         skills: 'Compétences clés',
         experience: 'Expérience professionnelle (25+ ans)',
-        educationAndInfo: 'Langues & Informations',
+        educationAndInfo: 'Formation, Langues & Informations',
       },
       summary:
         'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio), RAG...',
@@ -407,12 +407,16 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
           title: 'Fondateur, Architecte Google AI Studio & Coach Agents IA',
           organization:
             'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
-          bullets: [],
+          bullets: [
+            'Fondateur du réseau F.R.A.I.S.E (fraise.ai.studio) réunissant des ingénieurs Google AI Studio freelances autour de standards de production vérifiés.',
+            'Conception et coaching de bootcamps Agents IA (formations.ai.studio) : tranches verticales Agiles, Google AI Studio, Antigravity et tests automatisés.',
+            'Architecture de pipelines multimodaux Vision, RAG & Agents LLM (API Gemini, OpenCV, FastAPI, Next.js, isolation API serveur et suites E2E Playwright).',
+          ],
         },
         {
           period: '2007 — 2025',
           duration: '18+ ans',
-          title: 'Ingénieur Full-Stack, Mobile & Formateur Bootcamps',
+          title: 'Ingénieur FullStack, Mobile & Formateur Bootcamps',
           organization:
             'Freelance · Epitech · WebForce3 · 3WAcademy · Simplon · IESA',
           bullets: [
@@ -426,8 +430,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
         {
           period: '1998 — 2006',
           duration: '7+ ans',
-          title:
-            'Ingénieur Logiciel Senior & Product Owner (Production Critique 24h/24)',
+          title: 'Ingénieur Logiciel Senior & Product Owner',
           organization: 'ESN / Grands Comptes',
           bullets: [
             'Développement FullStack / WebApps / Java / C++ / Oracle SQL',
@@ -437,6 +440,10 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
         },
       ],
       infoItems: [
+        {
+          label: 'Formation',
+          text: 'Diplôme d’Ingénieur en Informatique (Bac +5) — ENSIMAG, Grenoble INP',
+        },
         {
           label: 'Langues',
           text: 'Français (Courant), Anglais (Professionnel)',

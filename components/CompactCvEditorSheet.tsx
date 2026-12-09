@@ -215,26 +215,26 @@ export default function CompactCvEditorSheet({
       <article
         id="cv-compact-printable"
         aria-label={`1-Page Curriculum Vitae — ${liveCv.name}`}
-        className="cv-ats-sheet cv-compact-sheet rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 lg:p-10 dark:border-zinc-800 dark:bg-[#111114]"
+        className="cv-ats-sheet cv-compact-sheet overflow-hidden rounded-xl border border-zinc-200 border-t-4 border-t-blue-600 bg-white p-6 sm:p-8 lg:p-10 dark:border-zinc-800 dark:border-t-cyan-400 dark:bg-[#111114] print:rounded-none"
       >
         {/* Compact ATS-safe single-column header */}
-        <header className="border-b border-zinc-200 pb-4 dark:border-zinc-800 print:border-zinc-300 print:pb-2.5">
+        <header className="border-b border-zinc-200 pb-4 dark:border-zinc-800 print:border-zinc-300 print:pb-3.5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50 print:text-[18pt] print:leading-tight print:text-zinc-950">
+            <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50 print:text-[20pt] print:leading-tight print:text-zinc-950">
               {liveCv.name}
             </h1>
             {liveCv.locationLine && (
-              <span className="font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400 print:text-[9pt] print:text-zinc-700">
+              <span className="font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400 print:text-[9.5pt] print:text-zinc-700">
                 {liveCv.locationLine}
               </span>
             )}
           </div>
 
-          <p className="mt-1 text-sm font-semibold text-blue-700 sm:text-base dark:text-cyan-400 print:mt-0.5 print:text-[10.5pt] print:leading-snug print:text-zinc-900">
+          <p className="mt-1 text-sm font-semibold text-blue-700 sm:text-base dark:text-cyan-400 print:mt-1 print:text-[10.8pt] print:leading-snug print:text-blue-800">
             {liveCv.headline}
           </p>
 
-          <dl className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-700 dark:text-zinc-300 print:mt-2 print:gap-x-3 print:gap-y-0.5 print:text-[9pt] print:text-zinc-800">
+          <dl className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-700 dark:text-zinc-300 print:mt-2.5 print:gap-x-4 print:gap-y-1 print:text-[9.4pt] print:leading-[1.4] print:text-zinc-800">
             <div className="flex flex-wrap gap-x-1">
               <dt className="font-semibold text-zinc-900 dark:text-zinc-100 print:text-zinc-950">
                 {isFr ? 'Axes :' : 'Focus:'}
@@ -242,7 +242,7 @@ export default function CompactCvEditorSheet({
               <dd>{liveCv.focusLine}</dd>
             </div>
             <CvPrintEmail label={isFr ? 'E-mail' : 'Email'} />
-            <div className="flex flex-wrap gap-x-3">
+            <div className="flex flex-wrap gap-x-3.5">
               <span>
                 <span className="font-semibold text-zinc-900 dark:text-zinc-100 print:text-zinc-950">
                   {isFr ? 'Site :' : 'Web:'}{' '}
@@ -287,21 +287,21 @@ export default function CompactCvEditorSheet({
         </header>
 
         {/* Compact Summary */}
-        <section className="mt-4 border-b border-zinc-200 pb-3.5 dark:border-zinc-800 print:mt-2.5 print:border-zinc-300 print:pb-2.5">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wide text-zinc-950 dark:text-zinc-50 print:text-[10pt] print:text-zinc-950">
+        <section className="mt-5 border-b border-zinc-200 pb-4 dark:border-zinc-800 print:mt-3.5 print:border-zinc-300 print:pb-3.5">
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-50 print:text-[10.5pt] print:text-zinc-950">
             {liveCv.headings.summary}
           </h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 print:mt-1 print:text-[9.3pt] print:leading-[1.35] print:text-zinc-800">
+          <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 print:mt-1.5 print:text-[10pt] print:leading-[1.46] print:text-zinc-800">
             {liveCv.summary}
           </p>
         </section>
 
         {/* Compact Inline Skills */}
-        <section className="mt-4 border-b border-zinc-200 pb-3.5 dark:border-zinc-800 print:mt-2.5 print:border-zinc-300 print:pb-2.5">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wide text-zinc-950 dark:text-zinc-50 print:text-[10pt] print:text-zinc-950">
+        <section className="mt-5 border-b border-zinc-200 pb-4 dark:border-zinc-800 print:mt-3.5 print:border-zinc-300 print:pb-3.5">
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-50 print:text-[10.5pt] print:text-zinc-950">
             {liveCv.headings.skills}
           </h2>
-          <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 print:mt-1 print:space-y-1 print:text-[9.1pt] print:leading-[1.33] print:text-zinc-800">
+          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 print:mt-2 print:space-y-1.5 print:text-[9.7pt] print:leading-[1.42] print:text-zinc-800">
             {liveCv.skillLines.map((skill, idx) => (
               <li key={`${idx}-${skill.category}`}>
                 {skill.category && (
@@ -317,32 +317,35 @@ export default function CompactCvEditorSheet({
         </section>
 
         {/* Compact Chronological Experience */}
-        <section className="mt-4 border-b border-zinc-200 pb-3.5 dark:border-zinc-800 print:mt-2.5 print:border-zinc-300 print:pb-2.5">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wide text-zinc-950 dark:text-zinc-50 print:text-[10pt] print:text-zinc-950">
+        <section className="mt-5 border-b border-zinc-200 pb-4 dark:border-zinc-800 print:mt-3.5 print:border-zinc-300 print:pb-3.5">
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-50 print:text-[10.5pt] print:text-zinc-950">
             {liveCv.headings.experience}
           </h2>
 
-          <div className="mt-2.5 space-y-3.5 print:mt-1.5 print:space-y-2.5">
+          <div className="mt-3 space-y-4 print:mt-2.5 print:space-y-3.5">
             {liveCv.experience.map((role, idx) => (
-              <div key={`${idx}-${role.period}`} className="space-y-1 print:space-y-0.5">
+              <div
+                key={`${idx}-${role.period}`}
+                className="cv-print-avoid-break space-y-1 print:space-y-1"
+              >
                 <div className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-baseline">
-                  <h3 className="font-display text-sm font-semibold text-zinc-950 dark:text-zinc-50 print:text-[9.7pt] print:font-bold print:leading-tight print:text-zinc-950">
+                  <h3 className="font-display text-sm font-semibold text-zinc-950 dark:text-zinc-50 print:text-[10.2pt] print:font-bold print:leading-tight print:text-zinc-950">
                     {role.title}
                   </h3>
                   {(role.period || role.duration) && (
-                    <p className="font-mono text-xs font-semibold text-zinc-700 tabular-nums dark:text-zinc-300 print:text-[8.8pt] print:text-zinc-900">
+                    <p className="font-mono text-xs font-semibold text-zinc-700 tabular-nums dark:text-zinc-300 print:text-[9.3pt] print:text-zinc-900">
                       {role.period}
                       {role.duration ? ` (${role.duration})` : ''}
                     </p>
                   )}
                 </div>
                 {role.organization && (
-                  <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 print:text-[8.9pt] print:leading-tight print:text-zinc-700">
+                  <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 print:text-[9.4pt] print:leading-tight print:text-zinc-700">
                     {role.organization}
                   </p>
                 )}
                 {role.bullets.length > 0 && (
-                  <ul className="list-disc space-y-0.5 pl-4 text-xs leading-relaxed text-zinc-700 marker:text-zinc-400 dark:text-zinc-300 print:space-y-0.5 print:pl-3.5 print:text-[9.1pt] print:leading-[1.33] print:text-zinc-800 print:marker:text-zinc-700">
+                  <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-zinc-700 marker:text-zinc-400 dark:text-zinc-300 print:mt-1 print:space-y-1 print:pl-4 print:text-[9.7pt] print:leading-[1.42] print:text-zinc-800 print:marker:text-zinc-700">
                     {role.bullets.map((bullet, bIdx) => (
                       <li key={`${bIdx}-${bullet}`}>{bullet}</li>
                     ))}
@@ -354,11 +357,11 @@ export default function CompactCvEditorSheet({
         </section>
 
         {/* Compact Education & Details */}
-        <section className="mt-4 print:mt-2.5">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wide text-zinc-950 dark:text-zinc-50 print:text-[10pt] print:text-zinc-950">
+        <section className="mt-5 print:mt-3.5">
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-50 print:text-[10.5pt] print:text-zinc-950">
             {liveCv.headings.educationAndInfo}
           </h2>
-          <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 print:mt-1 print:space-y-0.5 print:text-[9pt] print:leading-[1.32] print:text-zinc-800">
+          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 print:mt-1.5 print:space-y-1.5 print:text-[9.7pt] print:leading-[1.42] print:text-zinc-800">
             {liveCv.infoItems.map((item, idx) => (
               <li key={`${idx}-${item.label}`}>
                 {item.label && (
