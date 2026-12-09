@@ -363,8 +363,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
       headline:
         'Architecte Google AI Studio · Ingénieur Agents IA FullStack · Formateur Bootcamps',
       locationLine: 'France · Remote / International',
-      focusLine:
-        'Architecture AI Studio · Agents IA & RAG · Freelance FullStack & Formations Bootcamps',
+      focusLine: '',
       websiteUrl: 'https://lelong.ai.studio',
       linkedinUrl: 'https://www.linkedin.com/in/le-long-ai-engineer',
       githubUrl: 'https://github.com/le-long-code',
@@ -408,9 +407,9 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
           organization:
             'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
           bullets: [
-            'Fondateur du réseau F.R.A.I.S.E (fraise.ai.studio) réunissant des ingénieurs Google AI Studio freelances autour de standards de production vérifiés.',
-            'Conception et coaching de bootcamps Agents IA (formations.ai.studio) : tranches verticales Agiles, Google AI Studio, Antigravity et tests automatisés.',
-            'Architecture de pipelines multimodaux Vision, RAG & Agents LLM (API Gemini, OpenCV, FastAPI, Next.js, isolation API serveur et suites E2E Playwright).',
+            'Fondateur du réseau pro F.R.A.I.S.E (FReelance AI Studio Engineers)',
+            'Conception et coaching de bootcamps : projets agiles en équipe avec agents IA.',
+            'Architecture de pipelines multimodaux : Vision, RAG & Agents LLM (API Gemini, FastAPI, Next.js, containers et suites E2E Playwright).',
           ],
         },
         {
@@ -422,7 +421,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
           bullets: [
             'Formateur sur bootcamps intensifs 1 000 h (Web Fullstack, POO, Design Patterns, Agile)',
             "Ouverture et développement business d’agences en France : prospection, budgets, réalisation de projets et management d'équipes.",
-            "Responsable organisation d'événements tech (Meetups, WordCamps & Hackathons - 200+ participants).",
+            "Responsable organisation d'événements tech (Meetups, WordCamps & Hackathons - 200+ participants, budgets +20K€).",
             'Administration serveurs Linux/VPS.',
             'Conception et développement applications mobile (Play Store & App Store)',
           ],
@@ -442,7 +441,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
       infoItems: [
         {
           label: 'Formation',
-          text: 'Diplôme d’Ingénieur en Informatique (Bac +5) — ENSIMAG, Grenoble INP',
+          text: 'Diplôme d’Ingénieur Logiciel (Bac +5) — ENSIMAG 1998',
         },
         {
           label: 'Langues',

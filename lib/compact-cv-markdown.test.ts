@@ -86,10 +86,12 @@ test('parseCompactCvFromMarkdown preserves bold-only skill lines, omitted locati
   };
   const md = serializeCompactCvToMarkdown(fixture);
   assert.equal(md.includes('**Localisation'), false);
+  assert.equal(md.includes('**Axes'), false);
   assert.ok(md.includes('- **Design Patterns, POO, Microservices, Product Ownership Agile**'));
 
   const parsed = parseCompactCvFromMarkdown(md, baseFr);
   assert.equal(parsed.locationLine, '');
+  assert.equal(parsed.focusLine, '');
   assert.equal(parsed.skillLines[1].category, 'Design Patterns, POO, Microservices, Product Ownership Agile');
   assert.equal(parsed.skillLines[1].keywords, '');
   assert.equal(parsed.experience[0].period, '2026');

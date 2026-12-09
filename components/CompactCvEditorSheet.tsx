@@ -235,12 +235,14 @@ export default function CompactCvEditorSheet({
           </p>
 
           <dl className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-700 dark:text-zinc-300 print:mt-2.5 print:gap-x-4 print:gap-y-1 print:text-[9.4pt] print:leading-[1.4] print:text-zinc-800">
-            <div className="flex flex-wrap gap-x-1">
-              <dt className="font-semibold text-zinc-900 dark:text-zinc-100 print:text-zinc-950">
-                {isFr ? 'Axes :' : 'Focus:'}
-              </dt>
-              <dd>{liveCv.focusLine}</dd>
-            </div>
+            {liveCv.focusLine && (
+              <div className="flex flex-wrap gap-x-1">
+                <dt className="font-semibold text-zinc-900 dark:text-zinc-100 print:text-zinc-950">
+                  {isFr ? 'Axes :' : 'Focus:'}
+                </dt>
+                <dd>{liveCv.focusLine}</dd>
+              </div>
+            )}
             <CvPrintEmail label={isFr ? 'E-mail' : 'Email'} />
             <div className="flex flex-wrap gap-x-3.5">
               <span>

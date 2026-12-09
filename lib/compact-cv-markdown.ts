@@ -35,7 +35,7 @@ export function serializeCompactCvToMarkdown(cv: CompactCvDocument): string {
     ...(cv.locationLine
       ? [`**${labels.location}${colon}** ${cv.locationLine}`]
       : []),
-    `**${labels.focus}${colon}** ${cv.focusLine}`,
+    ...(cv.focusLine ? [`**${labels.focus}${colon}** ${cv.focusLine}`] : []),
     `**${labels.web}${colon}** ${cv.websiteUrl}`,
     `**${labels.linkedin}${colon}** ${cv.linkedinUrl}`,
     `**${labels.github}${colon}** ${cv.githubUrl}`,
@@ -185,6 +185,7 @@ export function parseCompactCvFromMarkdown(
   let headline = fallback.headline;
   let locationLine = fallback.locationLine;
   let sawLocationField = false;
+  let sawFocusField = false;
   let sawHeaderField = false;
   let focusLine = fallback.focusLine;
   let websiteUrl = fallback.websiteUrl;
@@ -232,6 +233,7 @@ export function parseCompactCvFromMarkdown(
           sawHeaderField = true;
         } else if (key === 'focus' || key === 'axes') {
           focusLine = kv.value;
+          sawFocusField = true;
           sawHeaderField = true;
         } else if (key === 'web' || key === 'site' || key === 'website') {
           websiteUrl = kv.value;
@@ -252,6 +254,9 @@ export function parseCompactCvFromMarkdown(
 
   if (sawHeaderField && !sawLocationField) {
     locationLine = '';
+  }
+  if (sawHeaderField && !sawFocusField) {
+    focusLine = '';
   }
 
   const headings = { ...fallback.headings };
