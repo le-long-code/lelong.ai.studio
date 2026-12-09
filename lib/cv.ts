@@ -361,7 +361,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
       atsTips: getAtsBestPractices('fr'),
       name: profile.name,
       headline:
-        'Architecte Google AI Studio · Ingénieur Agents IA Full-Stack · Formateur Bootcamps',
+        'Architecte Google AI Studio · Ingénieur Agents IA FullStack · Formateur Bootcamps',
       locationLine: '',
       focusLine:
         'Architecture AI Studio · Agents IA & RAG · Freelance FullStack & Formations Bootcamps',
@@ -382,7 +382,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
           keywords: 'Google AI Studio, Antigravity, API Gemini, RAG',
         },
         {
-          category: 'Design Patterns POO, Microservices, Product Ownership Agile',
+          category: 'Design Patterns, POO, Microservices, Product Ownership Agile',
           keywords: '',
         },
         {
@@ -416,10 +416,11 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
           organization:
             'Freelance · Epitech · WebForce3 · 3WAcademy · Simplon · IESA',
           bullets: [
-            'Formateur sur bootcamps intensifs 1 000 h (Web Fullstack, POO, Design Patterns, Agile) ; responsable organisation de Meetups, WordCamps & Hackathons (200+ participants).',
-            "Ouverture et responsable opérationnel d’agences : prospection, budgets, projets et management d'équipes.",
-            'Conception et développement applications mobile (Play Store & App Store)',
+            'Formateur sur bootcamps intensifs 1 000 h (Web Fullstack, POO, Design Patterns, Agile)',
+            "Ouverture et développement business d’agences en France : prospection, budgets, réalisation de projets et management d'équipes.",
+            "Responsable organisation d'événements tech (Meetups, WordCamps & Hackathons - 200+ participants).",
             'Administration serveurs Linux/VPS.',
+            'Conception et développement applications mobile (Play Store & App Store)',
           ],
         },
         {
@@ -429,7 +430,8 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
             'Ingénieur Logiciel Senior & Product Owner (Production Critique 24h/24)',
           organization: 'ESN / Grands Comptes',
           bullets: [
-            'Développement Java / C++ / Oracle SQL, spécifications Product Owner et validation QA en production 24h/24 et R&D internationale.',
+            'Développement FullStack / WebApps / Java / C++ / Oracle SQL',
+            'Product Owner : spécifications et validation QA, apps critiques en production 24h/24, cloud international.',
             'Références : Amadeus + Qantas + British Airways, Air France, Eurocontrol, Thomson CSF (Confidentiel Défense).',
           ],
         },
