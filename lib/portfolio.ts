@@ -94,7 +94,7 @@ export const PROFILE: ProfileData = {
     'Agile Vertical Slicing & AI Product Delivery',
     'AI Engineering Coaching & Curriculum Design',
     'Teamwork, Leadership & Ecosystem Building',
-    'Management: Projects, Teams, Schedules, Budgets & Resources',
+    'Project, Team, Schedule, Budget & Resource Management',
     'Adaptability & Systems Problem Solving',
   ],
   interests: ['Hiking', 'Swimming', 'Photography', 'Cinema'],
@@ -117,7 +117,7 @@ export const PROFILE_FR: ProfileData = {
     'Livraison Agile par tranches verticales & Produits IA',
     'Coaching technique IA & Conception pédagogique',
     'Travail d’équipe, leadership & animation d’écosystème',
-    'Management : projets, équipes, plannings, budgets et ressources',
+    'Management de projets, équipes, plannings, budgets et ressources',
     'Adaptabilité et résolution de problèmes complexes',
   ],
   interests: ['Randonnée', 'Natation', 'Photographie', 'Cinéma'],
@@ -805,7 +805,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       'Automated QA: Playwright End-to-End Verification & node:test Invariant Suites',
       'DevOps & CI/CD: Docker, Git, Jenkins & Linux Cloud Administration',
-      'Infrastructure: Dedicated Servers, VPS & Zero-Secret Client Boundaries',
+      'Infrastructure: Dedicated Servers, VPS, Shared Hosting & Zero-Secret Client Boundaries',
       'CyberSecurity: OWASP Application Security, GDPR/LCEN Compliance & CTF / TryHackMe',
     ],
   },
@@ -852,7 +852,7 @@ export const SKILL_GROUPS_FR: SkillGroup[] = [
     items: [
       'QA automatisée : Vérification End-to-End Playwright & suites d’invariants node:test',
       'DevOps & CI/CD : Docker, Git, Jenkins & administration Cloud Linux',
-      'Infrastructure : Serveurs dédiés, VPS & isolation stricte des secrets côté serveur',
+      'Infrastructure : Serveurs dédiés, VPS, mutualisés & isolation stricte des secrets côté serveur',
       'Cybersécurité : Sécurité applicative OWASP, conformité RGPD/LCEN & CTF / TryHackMe',
     ],
   },
@@ -873,6 +873,7 @@ export const EXPERIENCE_TIMELINE: ExperienceRole[] = [
       'Opened regional training agencies and served as operational director for prospecting, project management, and team leadership: WebForce3 Marseille & Aix-en-Provence (2017) and 3WAcademy Marseille (2014).',
       'Co-organized tech Meetups, WordPress WordCamps, and Hackathons gathering 200+ participants.',
       'Developed remote web & mobile applications (Next.js, React, Vue, TypeScript/JS, Python, Go, PHP, Laravel, PostgreSQL, Docker, Flutter) published to Google Play and Apple App Store.',
+      'Managed Linux server administration, deployment, and production operations across dedicated servers, VPS, and shared hosting environments.',
     ],
   },
   {
@@ -932,6 +933,7 @@ export const EXPERIENCE_TIMELINE_FR: ExperienceRole[] = [
       'Ouverture et direction opérationnelle d’agences de formation (prospection, gestion de projets et management d’équipes) : WebForce3 Marseille & Aix-en-Provence (2017) et 3WAcademy Marseille (2014).',
       'Co-organisation de Meetups techniques, WordCamps WordPress et Hackathons réunissant plus de 200 participants.',
       'Développement d’applications web et mobiles à distance (Next.js, React, Vue, TypeScript/JS, Python, Go, PHP, Laravel, PostgreSQL, Docker, Flutter) publiées sur Google Play et Apple App Store.',
+      'Administration de serveurs (dédiés, VPS, mutualisés), déploiement et exploitation d’environnements web et applicatifs en production.',
     ],
   },
   {
