@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DEFAULT_LOCALE,
   getAlternateLocalePath,
+  getCompactCvHref,
   getCvHref,
   getDictionary,
   getHomeHref,
@@ -77,6 +78,8 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
   assert.equal(getAlternateLocalePath('/confidentialite', 'en'), '/privacy');
   assert.equal(getAlternateLocalePath('/cv', 'fr'), '/fr/cv');
   assert.equal(getAlternateLocalePath('/fr/cv', 'en'), '/cv');
+  assert.equal(getAlternateLocalePath('/cv-1page', 'fr'), '/fr/cv-1page');
+  assert.equal(getAlternateLocalePath('/fr/cv-1page', 'en'), '/cv-1page');
 });
 
 test('route href helpers generate expected localized paths', () => {
@@ -84,6 +87,8 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(getHomeHref('fr'), '/fr');
   assert.equal(getCvHref('en'), '/cv');
   assert.equal(getCvHref('fr'), '/fr/cv');
+  assert.equal(getCompactCvHref('en'), '/cv-1page');
+  assert.equal(getCompactCvHref('fr'), '/fr/cv-1page');
   assert.equal(getProjectHref('demo', 'en'), '/projects/demo');
   assert.equal(getProjectHref('demo', 'fr'), '/fr/projets/demo');
   assert.equal(getTutorialHref('gmail-smtp', 'en'), '/tutorials/gmail-smtp');

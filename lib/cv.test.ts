@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   getAtsBestPractices,
+  getCompactCvDocument,
+  getCompactCvPrintFilenameTitle,
   getCvDocument,
   getCvPrintFilenameTitle,
 } from './cv';
@@ -23,6 +25,24 @@ test('getCvDocument returns complete, aligned EN and FR CV documents', () => {
   assert.ok(frCv.summary.length > 50);
 });
 
+test('getCompactCvDocument returns aligned, compact EN and FR 1-page CV documents', () => {
+  const enCompact = getCompactCvDocument('en');
+  const frCompact = getCompactCvDocument('fr');
+
+  assert.equal(enCompact.locale, 'en');
+  assert.equal(frCompact.locale, 'fr');
+  assert.equal(enCompact.name, frCompact.name);
+  assert.equal(enCompact.skillLines.length, frCompact.skillLines.length);
+  assert.equal(enCompact.experience.length, frCompact.experience.length);
+  assert.equal(enCompact.experience.length, 3);
+  assert.ok(enCompact.skillLines.every((s) => s.keywords.length > 20));
+  assert.ok(frCompact.skillLines.every((s) => s.keywords.length > 20));
+  assert.ok(enCompact.infoItems.some((item) => item.text.includes('ENSIMAG')));
+  assert.ok(frCompact.infoItems.some((item) => item.text.includes('ENSIMAG')));
+  assert.ok(enCompact.summary.length > 50);
+  assert.ok(frCompact.summary.length > 50);
+});
+
 test('ATS best practices exist in both English and French with non-empty guidance', () => {
   const enTips = getAtsBestPractices('en');
   const frTips = getAtsBestPractices('fr');
@@ -38,12 +58,18 @@ test('ATS best practices exist in both English and French with non-empty guidanc
 test('CV print filename titles are clean, ASCII-safe, and locale-specific', () => {
   const enTitle = getCvPrintFilenameTitle('en');
   const frTitle = getCvPrintFilenameTitle('fr');
+  const enCompactTitle = getCompactCvPrintFilenameTitle('en');
+  const frCompactTitle = getCompactCvPrintFilenameTitle('fr');
 
-  assert.match(enTitle, /^[A-Za-z0-9-]+$/);
-  assert.match(frTitle, /^[A-Za-z0-9-]+$/);
+  for (const title of [enTitle, frTitle, enCompactTitle, frCompactTitle]) {
+    assert.match(title, /^[A-Za-z0-9-]+$/);
+  }
   assert.notEqual(enTitle, frTitle);
+  assert.notEqual(enCompactTitle, frCompactTitle);
   assert.ok(enTitle.includes('EN'));
   assert.ok(frTitle.includes('FR'));
+  assert.ok(enCompactTitle.includes('1Page'));
+  assert.ok(frCompactTitle.includes('1Page'));
 });
 
 test('CV document exposes explicit contact URLs without leaking raw email', () => {
@@ -53,5 +79,12 @@ test('CV document exposes explicit contact URLs without leaking raw email', () =
     assert.ok(cv.contactBar.linkedinUrl.startsWith('https://'));
     assert.ok(cv.contactBar.githubUrl.startsWith('https://'));
     assert.equal('email' in cv.contactBar, false);
+
+    const compact = getCompactCvDocument(locale);
+    assert.ok(compact.websiteUrl.startsWith('https://'));
+    assert.ok(compact.linkedinUrl.startsWith('https://'));
+    assert.ok(compact.githubUrl.startsWith('https://'));
+    assert.equal('email' in compact, false);
   }
 });
+

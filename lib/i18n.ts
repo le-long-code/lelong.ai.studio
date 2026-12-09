@@ -510,6 +510,10 @@ export function getCvHref(locale: Locale): string {
   return locale === 'fr' ? '/fr/cv' : '/cv';
 }
 
+export function getCompactCvHref(locale: Locale): string {
+  return locale === 'fr' ? '/fr/cv-1page' : '/cv-1page';
+}
+
 export function getLegalNoticeHref(locale: Locale): string {
   return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
 }
@@ -525,6 +529,9 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
     if (cleanPath === '/' || cleanPath === '/en') return '/fr';
     if (cleanPath === '/cv' || cleanPath === '/fr/cv' || cleanPath === '/en/cv') {
       return '/fr/cv';
+    }
+    if (cleanPath === '/cv-1page' || cleanPath === '/fr/cv-1page' || cleanPath === '/en/cv-1page') {
+      return '/fr/cv-1page';
     }
     if (cleanPath.startsWith('/fr')) return cleanPath;
     if (cleanPath.startsWith('/projects/')) {
@@ -554,6 +561,9 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
   if (cleanPath === '/fr' || cleanPath === '/en' || cleanPath === '/') return '/';
   if (cleanPath === '/fr/cv' || cleanPath === '/cv' || cleanPath === '/en/cv') {
     return '/cv';
+  }
+  if (cleanPath === '/fr/cv-1page' || cleanPath === '/cv-1page' || cleanPath === '/en/cv-1page') {
+    return '/cv-1page';
   }
   if (cleanPath.startsWith('/fr/projets/')) {
     return cleanPath.replace('/fr/projets/', '/projects/');

@@ -288,3 +288,260 @@ export function getCvDocument(locale: Locale = 'en'): CvDocument {
     interests: profile.interests,
   };
 }
+
+export interface CompactCvSkillLine {
+  category: string;
+  keywords: string;
+}
+
+export interface CompactCvExperienceItem {
+  period: string;
+  duration: string;
+  title: string;
+  organization: string;
+  bullets: string[];
+}
+
+export interface CompactCvInfoItem {
+  label: string;
+  text: string;
+}
+
+export interface CompactCvDocument {
+  locale: Locale;
+  printFilenameTitle: string;
+  eyebrow: string;
+  backToPortfolioLabel: string;
+  switchToStandardLabel: string;
+  printPdfButtonLabel: string;
+  atsTipsToggleLabel: string;
+  atsTipsHeading: string;
+  atsTipsIntro: string;
+  atsTips: AtsBestPracticeItem[];
+  name: string;
+  headline: string;
+  locationLine: string;
+  focusLine: string;
+  websiteUrl: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  headings: {
+    summary: string;
+    skills: string;
+    experience: string;
+    educationAndInfo: string;
+  };
+  summary: string;
+  skillLines: CompactCvSkillLine[];
+  experience: CompactCvExperienceItem[];
+  infoItems: CompactCvInfoItem[];
+}
+
+export function getCompactCvPrintFilenameTitle(locale: Locale): string {
+  return locale === 'fr'
+    ? 'CV-LE-Long-FR-1Page-Ingenieur-IA-Fullstack'
+    : 'CV-LE-Long-EN-1Page-AI-Software-Engineer';
+}
+
+export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
+  const profile = getProfile(locale);
+
+  if (locale === 'fr') {
+    return {
+      locale: 'fr',
+      printFilenameTitle: getCompactCvPrintFilenameTitle('fr'),
+      eyebrow: 'Curriculum Vitae · Édition Compacte 1 Page (Benchmark ATS)',
+      backToPortfolioLabel: 'Retour au portfolio',
+      switchToStandardLabel: 'Comparer avec la version standard (2 pages)',
+      printPdfButtonLabel: 'Imprimer / PDF 1 Page',
+      atsTipsToggleLabel: 'Conseils export PDF 1 page',
+      atsTipsHeading: 'Bonnes pratiques appliquées à cette édition 1 page',
+      atsTipsIntro:
+        'Cette variante condense plus de 25 ans d’expérience sur une seule page A4 compatible ATS en éliminant les doublons :',
+      atsTips: getAtsBestPractices('fr'),
+      name: profile.name,
+      headline: 'Architecte Google AI Studio · Ingénieur Agents IA Full-Stack · Coach Bootcamps',
+      locationLine: 'France (Marseille, Paris, Lyon, Toulouse, Nice) · Remote / International',
+      focusLine: 'Architecture AI Studio · Agents IA & RAG · Conseil Full-Stack & Bootcamps',
+      websiteUrl: 'https://lelong.ai.studio',
+      linkedinUrl: profile.linkedinUrl,
+      githubUrl: profile.githubUrl,
+      headings: {
+        summary: 'Profil',
+        skills: 'Compétences clés',
+        experience: 'Expérience professionnelle (25+ ans)',
+        educationAndInfo: 'Formation, Langues & Informations',
+      },
+      summary:
+        'Ingénieur ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio) et livraison produit RAG, Vision par ordinateur et Next.js / TypeScript.',
+      skillLines: [
+        {
+          category: 'AI Studio & Agents IA',
+          keywords:
+            'Google AI Studio, F.R.A.I.S.E, Antigravity, API Gemini, RAG, Tool Calling, Sorties structurées, World Models, OpenCV, Jupyter',
+        },
+        {
+          category: 'Web & Mobile',
+          keywords:
+            'TypeScript, JavaScript, Python, Go, PHP, NextJS (App Router), React, Vue, Tailwind CSS, Flutter & Android (Play / App Store)',
+        },
+        {
+          category: 'Backend, API & Data',
+          keywords:
+            'FastAPI, ExpressJS, Route Handlers NextJS, Symfony, Laravel, PostgreSQL, Oracle SQL, Design Patterns POO, Microservices, Product Ownership',
+        },
+        {
+          category: 'QA, DevOps & Sécurité',
+          keywords:
+            'Playwright E2E, node:test, Docker, Jenkins, Git, Linux / VPS / Serveurs dédiés, Sécurité OWASP, RGPD / LCEN, Agile vertical',
+        },
+      ],
+      experience: [
+        {
+          period: '2024 — 2026',
+          duration: 'Actuel',
+          title: 'Fondateur, Architecte Google AI Studio & Coach Agents IA',
+          organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
+          bullets: [
+            'Fondateur du réseau F.R.A.I.S.E (ingénieurs IA freelances) et de formations.ai.studio (bootcamps gratuits & payants sur les agents IA et l’Agile vertical).',
+            'Architecture de pipelines multimodaux Vision, RAG & Agents LLM (OpenCV, FastAPI, Gemini API, Next.js, validation de schémas et tests E2E Playwright).',
+          ],
+        },
+        {
+          period: '2007 — 2025',
+          duration: '18+ ans',
+          title: 'Ingénieur Full-Stack, Mobile & Directeur Pédagogique Bootcamps',
+          organization: 'Conseil Indépendant · WebForce3 · 3WAcademy · Epitech · Simplon · IESA',
+          bullets: [
+            'Animation de bootcamps intensifs 1 000 h (Web Full-Stack, Symfony, WordPress, POO, Design Patterns, Agile) dans 5 villes depuis 2009 ; co-organisation de Meetups, WordCamps & Hackathons (200+ participants).',
+            'Ouverture et direction opérationnelle d’agences (WebForce3 Marseille/Aix 2017, 3WAcademy Marseille 2014) : prospection, budgets, projets et management.',
+            'Conception et exploitation à distance d’apps web & mobiles (Next.js, React, Vue, Python, Go, Laravel, Flutter sur Play Store & App Store) et administration serveurs Linux/VPS.',
+          ],
+        },
+        {
+          period: '1998 — 2006',
+          duration: '7+ ans',
+          title: 'Ingénieur Logiciel Senior & Product Owner (Production Critique 24h/24)',
+          organization: 'ESN / Grands Comptes · Sydney, Londres, Maastricht, Bruxelles',
+          bullets: [
+            'Développement Java / C++ / Oracle SQL, spécifications Product Owner et validation QA en production 24h/24 et R&D internationale.',
+            'Références : Amadeus + Qantas + British Airways (2+ ans, 12+ ing.), Air France (2+ ans), Eurocontrol (2+ ans), Thomson CSF (Confidentiel Défense).',
+          ],
+        },
+      ],
+      infoItems: [
+        {
+          label: 'Formation',
+          text: 'Diplôme d’Ingénieur en Informatique (Bac +5) — ENSIMAG, Grenoble INP (Génie logiciel & systèmes distribués).',
+        },
+        {
+          label: 'Langues & Leadership',
+          text: 'Français (Courant), Anglais (Professionnel) · Management d’équipes, budgets & plannings · Coaching technique.',
+        },
+        {
+          label: 'Informations',
+          text: 'Permis B · Nationalité française · Études de cas détaillées & architecture sur lelong.ai.studio.',
+        },
+      ],
+    };
+  }
+
+  return {
+    locale: 'en',
+    printFilenameTitle: getCompactCvPrintFilenameTitle('en'),
+    eyebrow: 'Curriculum Vitae · 1-Page Compact Edition (Benchmark)',
+    backToPortfolioLabel: 'Back to Portfolio',
+    switchToStandardLabel: 'Compare with Standard Edition (2 pages)',
+    printPdfButtonLabel: 'Print / 1-Page PDF',
+    atsTipsToggleLabel: '1-Page PDF Export Tips',
+    atsTipsHeading: 'How This 1-Page Edition Fits 25+ Years Cleanly',
+    atsTipsIntro:
+      'Designed to benchmark a strict single-page A4 ATS resume by removing cross-section duplication while keeping core credibility:',
+    atsTips: getAtsBestPractices('en'),
+    name: profile.name,
+    headline: 'Google AI Studio Architect · Full-Stack AI Agent Engineer · Bootcamp Coach',
+    locationLine: 'France (Marseille, Paris, Lyon, Toulouse, Nice) · Remote / International',
+    focusLine: 'AI Studio Architecture · AI Agents & RAG · Full-Stack & Bootcamp Coaching',
+    websiteUrl: 'https://lelong.ai.studio',
+    linkedinUrl: profile.linkedinUrl,
+    githubUrl: profile.githubUrl,
+    headings: {
+      summary: 'Summary',
+      skills: 'Technical Skills',
+      experience: 'Experience (25+ Years)',
+      educationAndInfo: 'Education, Languages & Details',
+    },
+    summary:
+      'ENSIMAG Software Engineer (25+ years, including 24x7 mission-critical aviation systems) uniting Google AI Studio ecosystem architecture (F.R.A.I.S.E founder), AI agent bootcamp coaching (formations.ai.studio), and production RAG, Computer Vision, and Next.js / TypeScript delivery.',
+    skillLines: [
+      {
+        category: 'AI Studio & Agents',
+        keywords:
+          'Google AI Studio, F.R.A.I.S.E, Antigravity, Gemini API, RAG, Tool Calling, Structured Outputs, World Models, OpenCV, Jupyter',
+      },
+      {
+        category: 'Web & Mobile',
+        keywords:
+          'TypeScript, JavaScript, Python, Go, PHP, NextJS (App Router), React, Vue, Tailwind CSS, Flutter & Android (Play / App Store)',
+      },
+      {
+        category: 'Backend & Data',
+        keywords:
+          'FastAPI, ExpressJS, NextJS Route Handlers, Symfony, Laravel, PostgreSQL, Oracle SQL, OOP Design Patterns, Microservices, Product Ownership',
+      },
+      {
+        category: 'QA, DevOps & Security',
+        keywords:
+          'Playwright E2E, node:test, Docker, Jenkins, Git, Linux / VPS / Dedicated Servers, OWASP Security, GDPR / LCEN, Agile Vertical Slicing',
+      },
+    ],
+    experience: [
+      {
+        period: '2024 — 2026',
+        duration: 'Current',
+        title: 'Founder, Google AI Studio Architect & AI Agent Coach',
+        organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
+        bullets: [
+          'Founded F.R.A.I.S.E for freelance AI Studio engineers and launched formations.ai.studio (free & paid bootcamps on AI agents and vertical slicing).',
+          'Architected multimodal Vision, RAG & LLM agent pipelines (OpenCV, FastAPI, Gemini API, Next.js, typed schemas & Playwright E2E regression suites).',
+        ],
+      },
+      {
+        period: '2007 — 2025',
+        duration: '18+ yrs',
+        title: 'Full-Stack & Mobile Engineer · Operational Bootcamp Director',
+        organization: 'Independent Consulting · WebForce3 · 3WAcademy · Epitech · Simplon · IESA',
+        bullets: [
+          'Delivered 1,000-hour Full-Stack bootcamps (Symfony, WordPress, Live Coding, OOP, Design Patterns, Agile) across 5 French cities since 2009; co-organized Meetups, WordCamps & Hackathons (200+ builders).',
+          'Opened & directed regional training agencies (WebForce3 Marseille/Aix 2017, 3WAcademy Marseille 2014) covering prospecting, budgets, delivery & leadership.',
+          'Built & operated remote web/mobile products (Next.js, React, Vue, Python, Go, Laravel, Flutter on Google Play & App Store) plus Linux/VPS server administration.',
+        ],
+      },
+      {
+        period: '1998 — 2006',
+        duration: '7+ yrs',
+        title: 'Senior Software Engineer & Product Owner (24x7 Critical Systems)',
+        organization: 'ESN / Enterprise Missions · Sydney, London, Maastricht, Brussels',
+        bullets: [
+          'Engineered 24x7 critical software & international R&D using Java, C++, Oracle SQL, Product Ownership specs, and formal QA validation.',
+          'Key clients: Amadeus + Qantas + British Airways (2+ yrs, 12+ eng.), Air France (2+ yrs), Eurocontrol (2+ yrs), Thomson CSF (Defense Clearance).',
+        ],
+      },
+    ],
+    infoItems: [
+      {
+        label: 'Education',
+        text: 'Master of Engineering in Computer Science (Diplôme d’Ingénieur) — ENSIMAG, Grenoble INP (Distributed Systems & Software Engineering).',
+      },
+      {
+        label: 'Languages & Leadership',
+        text: 'French (Fluent), English (Professional) · Project, Team, Schedule & Budget Management · Technical Coaching.',
+      },
+      {
+        label: 'Details',
+        text: 'Driver’s License B · French Nationality · Full architectural case studies at lelong.ai.studio.',
+      },
+    ],
+  };
+}
+
