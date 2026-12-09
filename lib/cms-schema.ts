@@ -598,3 +598,93 @@ export function serializeCmsDocument(
   const normalizedBody = body.trim() ? `${body.trim()}\n` : '';
   return matter.stringify(normalizedBody, frontmatter);
 }
+
+export interface MarkdownHeading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
+export function slugifyHeading(input: string): string {
+  const normalized = input
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return normalized || 'section';
+}
+
+function stripInlineMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[`*_~]/g, '')
+    .trim();
+}
+
+export function extractMarkdownHeadings(body: string): MarkdownHeading[] {
+  const headings: MarkdownHeading[] = [];
+  const usedIds = new Map<string, number>();
+  let inFence = false;
+  let fenceChar = '';
+
+  for (const rawLine of body.split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    const fenceMatch = trimmed.match(/^(```+|~~~+)/);
+    if (fenceMatch) {
+      const markerChar = fenceMatch[1][0];
+      if (!inFence) {
+        inFence = true;
+        fenceChar = markerChar;
+      } else if (markerChar === fenceChar) {
+        inFence = false;
+        fenceChar = '';
+      }
+      continue;
+    }
+
+    if (inFence) continue;
+
+    const match = trimmed.match(/^(#{2,3})\s+(.+?)\s*#*$/);
+    if (!match) continue;
+
+    const level = match[1].length as 2 | 3;
+    const text = stripInlineMarkdown(match[2]);
+    if (!text) continue;
+
+    const baseId = slugifyHeading(text);
+    const seenCount = usedIds.get(baseId) ?? 0;
+    usedIds.set(baseId, seenCount + 1);
+    const id = seenCount === 0 ? baseId : `${baseId}-${seenCount + 1}`;
+
+    headings.push({ id, text, level });
+  }
+
+  return headings;
+}
+
+export function sanitizeMarkdownHref(href: string): string {
+  if (typeof href !== 'string') return '';
+  const trimmed = href.trim();
+  if (!trimmed || /[\r\n\0]/.test(trimmed)) {
+    return '';
+  }
+
+  if (trimmed.startsWith('#')) {
+    return trimmed;
+  }
+
+  if (trimmed.startsWith('/')) {
+    return trimmed.startsWith('//') ? '' : trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
+      return trimmed;
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}

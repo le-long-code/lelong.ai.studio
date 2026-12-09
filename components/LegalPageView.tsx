@@ -3,6 +3,12 @@ import { ArrowLeft, ArrowRight, Mail, Scale, ShieldCheck } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
+import MarkdownRenderer from '@/components/MarkdownRenderer';
+import {
+  extractMarkdownHeadings,
+  type CmsLegalFrontmatter,
+  type ParsedCmsDocument,
+} from '@/lib/cms-schema';
 import {
   getDictionary,
   getHomeHref,
@@ -16,9 +22,14 @@ import { buildCanonicalUrl } from '@/lib/site';
 interface LegalPageViewProps {
   document: LegalDocument;
   locale: Locale;
+  markdownDocument?: ParsedCmsDocument<CmsLegalFrontmatter>;
 }
 
-export default function LegalPageView({ document, locale }: LegalPageViewProps) {
+export default function LegalPageView({
+  document,
+  locale,
+  markdownDocument,
+}: LegalPageViewProps) {
   const dict = getDictionary(locale);
   const homeHref = getHomeHref(locale);
   const pagePath =
@@ -27,13 +38,27 @@ export default function LegalPageView({ document, locale }: LegalPageViewProps) 
       : getPrivacyHref(locale);
   const canonicalUrl = buildCanonicalUrl(pagePath);
 
+  const displayTitle = markdownDocument?.frontmatter.title ?? document.title;
+  const displayLead =
+    markdownDocument?.frontmatter.description ?? document.lead;
+  const displayEyebrow =
+    markdownDocument?.frontmatter.eyebrow ?? document.eyebrow;
+  const displayUpdated =
+    markdownDocument?.frontmatter.updatedAt ?? document.lastUpdatedValue;
+
+  const tocItems = markdownDocument
+    ? extractMarkdownHeadings(markdownDocument.body)
+        .filter((h) => h.level === 2)
+        .map((h) => ({ id: h.id, heading: h.text }))
+    : document.sections.map((s) => ({ id: s.id, heading: s.heading }));
+
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebPage',
-        name: document.title,
-        description: document.lead,
+        name: displayTitle,
+        description: displayLead,
         url: canonicalUrl,
         inLanguage: locale,
       },
@@ -49,7 +74,7 @@ export default function LegalPageView({ document, locale }: LegalPageViewProps) 
           {
             '@type': 'ListItem',
             position: 2,
-            name: document.title,
+            name: displayTitle,
             item: canonicalUrl,
           },
         ],
@@ -82,25 +107,25 @@ export default function LegalPageView({ document, locale }: LegalPageViewProps) 
           <header className="mt-8 border-b border-zinc-200 pb-8 dark:border-zinc-800">
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
               <span className="font-medium text-blue-600 dark:text-blue-400">
-                {document.eyebrow}
+                {displayEyebrow}
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                {document.lastUpdatedLabel}: {document.lastUpdatedValue}
+                {document.lastUpdatedLabel}: {displayUpdated}
               </span>
             </div>
 
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50 [text-wrap:balance]">
-              {document.title}
+              {displayTitle}
             </h1>
 
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {document.lead}
+              {displayLead}
             </p>
           </header>
 
           <section
-            aria-label={document.title}
+            aria-label={displayTitle}
             className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3"
           >
             {document.summaryCards.map((card, index) => {
@@ -123,39 +148,48 @@ export default function LegalPageView({ document, locale }: LegalPageViewProps) 
           </section>
 
           <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="space-y-10 lg:col-span-8">
-              {document.sections.map((section, idx) => (
-                <section
-                  key={section.id}
-                  id={section.id}
-                  className={`scroll-mt-24 ${idx > 0 ? 'border-t border-zinc-200 pt-10 dark:border-zinc-800' : ''}`}
-                >
-                  <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                    {section.heading}
-                  </h2>
+            <div className="lg:col-span-8">
+              {markdownDocument ? (
+                <MarkdownRenderer
+                  content={markdownDocument.body}
+                  locale={locale}
+                />
+              ) : (
+                <div className="space-y-10">
+                  {document.sections.map((section, idx) => (
+                    <section
+                      key={section.id}
+                      id={section.id}
+                      className={`scroll-mt-24 ${idx > 0 ? 'border-t border-zinc-200 pt-10 dark:border-zinc-800' : ''}`}
+                    >
+                      <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                        {section.heading}
+                      </h2>
 
-                  <div className="mt-4 space-y-3 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-                    {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
+                      <div className="mt-4 space-y-3 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+                        {section.paragraphs.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
 
-                  {section.bullets && section.bullets.length > 0 && (
-                    <dl className="mt-5 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#111114]">
-                      {section.bullets.map((item) => (
-                        <div key={item.label} className="px-5 py-4">
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                            {item.label}
-                          </dt>
-                          <dd className="mt-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
-                            {item.value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                </section>
-              ))}
+                      {section.bullets && section.bullets.length > 0 && (
+                        <dl className="mt-5 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#111114]">
+                          {section.bullets.map((item) => (
+                            <div key={item.label} className="px-5 py-4">
+                              <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                                {item.label}
+                              </dt>
+                              <dd className="mt-1 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
+                                {item.value}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                    </section>
+                  ))}
+                </div>
+              )}
             </div>
 
             <aside className="lg:col-span-4">
@@ -165,13 +199,13 @@ export default function LegalPageView({ document, locale }: LegalPageViewProps) 
                     {document.tocTitle}
                   </h3>
                   <ul className="mt-2.5 space-y-1.5">
-                    {document.sections.map((section) => (
-                      <li key={section.id}>
+                    {tocItems.map((item) => (
+                      <li key={item.id}>
                         <a
-                          href={`#${section.id}`}
+                          href={`#${item.id}`}
                           className="block py-1 text-xs font-medium text-zinc-600 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
                         >
-                          {section.heading}
+                          {item.heading}
                         </a>
                       </li>
                     ))}

@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  extractMarkdownHeadings,
   inferTemplateTypeFromPath,
   isSafeAssetOrExternalUrl,
   isValidCmsPath,
   isValidSlug,
   parseAndValidateCmsDocument,
+  sanitizeMarkdownHref,
   serializeCmsDocument,
+  slugifyHeading,
 } from './cms-schema';
 
 test('isValidSlug accepts lowercase kebab-case and rejects invalid slugs', () => {
@@ -175,4 +178,33 @@ test('parseAndValidateCmsDocument rejects unsafe project URLs and locale mismatc
     assert.ok(result.errors.some((e) => e.includes('thumbnail')));
     assert.ok(result.errors.some((e) => e.includes('expected locale')));
   }
+});
+
+test('extractMarkdownHeadings ignores fenced code blocks and deduplicates accent-safe anchors', () => {
+  const md = `## Éditeur & Données
+Text
+\`\`\`bash
+## Not a heading
+\`\`\`
+### Détails techniques
+## Éditeur & Données`;
+
+  const headings = extractMarkdownHeadings(md);
+  assert.deepEqual(headings, [
+    { id: 'editeur-donnees', text: 'Éditeur & Données', level: 2 },
+    { id: 'details-techniques', text: 'Détails techniques', level: 3 },
+    { id: 'editeur-donnees-2', text: 'Éditeur & Données', level: 2 },
+  ]);
+  assert.equal(slugifyHeading('01. Éditeur du site'), '01-editeur-du-site');
+});
+
+test('sanitizeMarkdownHref allows anchors, relative paths, https, mailto and blocks dangerous URIs', () => {
+  assert.equal(sanitizeMarkdownHref('#publisher'), '#publisher');
+  assert.equal(sanitizeMarkdownHref('/#contact'), '/#contact');
+  assert.equal(sanitizeMarkdownHref('https://www.cnil.fr'), 'https://www.cnil.fr');
+  assert.equal(sanitizeMarkdownHref('mailto:test@example.com'), 'mailto:test@example.com');
+
+  assert.equal(sanitizeMarkdownHref('javascript:alert(1)'), '');
+  assert.equal(sanitizeMarkdownHref('data:text/html,<script>'), '');
+  assert.equal(sanitizeMarkdownHref('//evil.example.com'), '');
 });

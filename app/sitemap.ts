@@ -1,11 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { PROJECTS } from '@/lib/portfolio';
+import { getMarkdownTutorials } from '@/lib/content-loader';
 import { getTutorials } from '@/lib/tutorials';
 import { buildCanonicalUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date('2026-12-07T00:00:00.000Z');
   const tutorials = getTutorials('en');
+  const bespokeSlugs = new Set(tutorials.map((t) => t.slug));
+  const markdownTutorials = getMarkdownTutorials('en').filter(
+    (doc) => !bespokeSlugs.has(doc.frontmatter.slug)
+  );
 
   const staticPairs: {
     en: string;
@@ -93,6 +98,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const tutorial of tutorials) {
     const enUrl = buildCanonicalUrl(`/tutorials/${tutorial.slug}`);
     const frUrl = buildCanonicalUrl(`/tutoriels/${tutorial.slug}`);
+
+    entries.push({
+      url: enUrl,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+
+    entries.push({
+      url: frUrl,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: {
+        languages: {
+          en: enUrl,
+          fr: frUrl,
+          'x-default': enUrl,
+        },
+      },
+    });
+  }
+
+  for (const doc of markdownTutorials) {
+    const enUrl = buildCanonicalUrl(`/tutorials/${doc.frontmatter.slug}`);
+    const frUrl = buildCanonicalUrl(`/tutoriels/${doc.frontmatter.alternateSlug}`);
 
     entries.push({
       url: enUrl,

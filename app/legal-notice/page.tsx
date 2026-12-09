@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPageView from '@/components/LegalPageView';
+import { getMarkdownLegalDocument } from '@/lib/content-loader';
 import { getLegalNotice } from '@/lib/legal';
 
 export const metadata: Metadata = {
@@ -17,5 +18,11 @@ export const metadata: Metadata = {
 };
 
 export default function LegalNoticePage() {
-  return <LegalPageView document={getLegalNotice('en')} locale="en" />;
+  return (
+    <LegalPageView
+      document={getLegalNotice('en')}
+      locale="en"
+      markdownDocument={getMarkdownLegalDocument('legal-notice', 'en')}
+    />
+  );
 }

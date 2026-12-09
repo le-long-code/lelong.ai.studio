@@ -6,9 +6,10 @@ import { getDictionary, type Locale } from '@/lib/i18n';
 
 interface NavbarProps {
   locale?: Locale;
+  alternateHref?: string;
 }
 
-export default function Navbar({ locale = 'en' }: NavbarProps) {
+export default function Navbar({ locale = 'en', alternateHref }: NavbarProps) {
   const dict = getDictionary(locale);
 
   return (
@@ -43,7 +44,7 @@ export default function Navbar({ locale = 'en' }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <LanguageSwitcher locale={locale} />
+          <LanguageSwitcher locale={locale} alternateHref={alternateHref} />
           <ThemeToggle
             lightLabel={dict.nav.lightModeAria}
             darkLabel={dict.nav.darkModeAria}

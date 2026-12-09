@@ -4,7 +4,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { serializeCmsDocument } from './cms-schema';
-import { createCmsSnapshot, loadCmsDocumentsFromDir } from './content-loader';
+import {
+  createCmsSnapshot,
+  getMarkdownLegalDocument,
+  getMarkdownTutorialBySlug,
+  getMarkdownTutorials,
+  loadCmsDocumentsFromDir,
+} from './content-loader';
 
 function withTempContentDir(fn: (dir: string) => void) {
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cms-loader-test-'));
@@ -142,4 +148,28 @@ test('loadCmsDocumentsFromDir flags mismatched alternateSlug and missing transla
       )
     );
   });
+});
+
+test('repository content/ directory passes schema validation and EN/FR bilingual parity', () => {
+  const snapshot = createCmsSnapshot();
+  assert.deepEqual(snapshot.errors, []);
+  assert.deepEqual(snapshot.parityIssues, []);
+  assert.ok(snapshot.documents.length >= 6);
+
+  const enTutorials = getMarkdownTutorials('en');
+  const frTutorials = getMarkdownTutorials('fr');
+  assert.equal(enTutorials.length, frTutorials.length);
+  assert.ok(enTutorials.some((doc) => doc.frontmatter.slug === 'nextjs-markdown-cms'));
+
+  const enTutorial = getMarkdownTutorialBySlug('nextjs-markdown-cms', 'en');
+  const frTutorial = getMarkdownTutorialBySlug('cms-markdown-nextjs', 'fr');
+  assert.ok(enTutorial);
+  assert.ok(frTutorial);
+  assert.equal(enTutorial?.frontmatter.alternateSlug, 'cms-markdown-nextjs');
+  assert.equal(frTutorial?.frontmatter.alternateSlug, 'nextjs-markdown-cms');
+
+  assert.ok(getMarkdownLegalDocument('legal-notice', 'en'));
+  assert.ok(getMarkdownLegalDocument('legal-notice', 'fr'));
+  assert.ok(getMarkdownLegalDocument('privacy', 'en'));
+  assert.ok(getMarkdownLegalDocument('privacy', 'fr'));
 });

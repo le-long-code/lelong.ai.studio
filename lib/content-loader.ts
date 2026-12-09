@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import type { Locale } from './i18n';
 import {
   checkBilingualParity,
   inferLocaleFromPath,
@@ -9,6 +10,8 @@ import {
   inferTemplateTypeFromPath,
   isValidCmsPath,
   parseAndValidateCmsDocument,
+  type CmsLegalFrontmatter,
+  type CmsTutorialFrontmatter,
   type ParsedCmsDocument,
 } from './cms-schema';
 
@@ -122,4 +125,44 @@ export function createCmsSnapshot(
     ...loaded,
     baseSnapshotHash: computeSnapshotHash(loaded.files),
   };
+}
+
+export function getMarkdownTutorials(
+  locale: Locale,
+  contentRoot: string = getDefaultContentRoot()
+): ParsedCmsDocument<CmsTutorialFrontmatter>[] {
+  const { documents } = loadCmsDocumentsFromDir(contentRoot);
+  return documents
+    .filter(
+      (doc): doc is ParsedCmsDocument<CmsTutorialFrontmatter> =>
+        doc.templateType === 'tutorial' &&
+        doc.frontmatter.locale === locale &&
+        (doc.frontmatter as CmsTutorialFrontmatter).published
+    )
+    .sort((a, b) => a.frontmatter.slug.localeCompare(b.frontmatter.slug));
+}
+
+export function getMarkdownTutorialBySlug(
+  slug: string,
+  locale: Locale,
+  contentRoot: string = getDefaultContentRoot()
+): ParsedCmsDocument<CmsTutorialFrontmatter> | undefined {
+  return getMarkdownTutorials(locale, contentRoot).find(
+    (doc) => doc.frontmatter.slug === slug
+  );
+}
+
+export function getMarkdownLegalDocument(
+  id: 'legal-notice' | 'privacy',
+  locale: Locale,
+  contentRoot: string = getDefaultContentRoot()
+): ParsedCmsDocument<CmsLegalFrontmatter> | undefined {
+  const { documents } = loadCmsDocumentsFromDir(contentRoot);
+  return documents.find(
+    (doc): doc is ParsedCmsDocument<CmsLegalFrontmatter> =>
+      doc.templateType === 'legal' &&
+      doc.frontmatter.id === id &&
+      doc.frontmatter.locale === locale &&
+      (doc.frontmatter as CmsLegalFrontmatter).published
+  );
 }

@@ -4,7 +4,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import { getDictionary, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
-import { getTutorials } from '@/lib/tutorials';
+import { getMarkdownTutorials } from '@/lib/content-loader';
+import { getTutorials, type TutorialSummary } from '@/lib/tutorials';
 import { buildCanonicalUrl } from '@/lib/site';
 
 interface TutorialsIndexViewProps {
@@ -14,7 +15,19 @@ interface TutorialsIndexViewProps {
 export default function TutorialsIndexView({ locale }: TutorialsIndexViewProps) {
   const dict = getDictionary(locale);
   const homeHref = getHomeHref(locale);
-  const tutorials = getTutorials(locale);
+  const bespokeTutorials = getTutorials(locale);
+  const existingSlugs = new Set(bespokeTutorials.map((item) => item.slug));
+  const markdownTutorials: TutorialSummary[] = getMarkdownTutorials(locale)
+    .filter((doc) => !existingSlugs.has(doc.frontmatter.slug))
+    .map((doc) => ({
+      slug: doc.frontmatter.slug,
+      category: doc.frontmatter.category,
+      readTime: doc.frontmatter.readTime,
+      title: doc.frontmatter.title,
+      description: doc.frontmatter.description,
+      updatedAt: doc.frontmatter.updatedAt ?? '',
+    }));
+  const tutorials = [...bespokeTutorials, ...markdownTutorials];
   const canonicalUrl = buildCanonicalUrl(dict.tutorials.indexPath);
 
   const structuredData = {

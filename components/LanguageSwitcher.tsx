@@ -6,12 +6,22 @@ import { getAlternateLocalePath, type Locale } from '@/lib/i18n';
 
 interface LanguageSwitcherProps {
   locale: Locale;
+  alternateHref?: string;
 }
 
-export default function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
+export default function LanguageSwitcher({
+  locale,
+  alternateHref,
+}: LanguageSwitcherProps) {
   const pathname = usePathname() || (locale === 'fr' ? '/fr' : '/');
-  const enHref = getAlternateLocalePath(pathname, 'en');
-  const frHref = getAlternateLocalePath(pathname, 'fr');
+  const enHref =
+    locale === 'fr' && alternateHref
+      ? alternateHref
+      : getAlternateLocalePath(pathname, 'en');
+  const frHref =
+    locale === 'en' && alternateHref
+      ? alternateHref
+      : getAlternateLocalePath(pathname, 'fr');
 
   return (
     <div

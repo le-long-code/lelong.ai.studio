@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPageView from '@/components/LegalPageView';
+import { getMarkdownLegalDocument } from '@/lib/content-loader';
 import { getPrivacyPolicy } from '@/lib/legal';
 
 export const metadata: Metadata = {
@@ -17,5 +18,11 @@ export const metadata: Metadata = {
 };
 
 export default function ConfidentialitePage() {
-  return <LegalPageView document={getPrivacyPolicy('fr')} locale="fr" />;
+  return (
+    <LegalPageView
+      document={getPrivacyPolicy('fr')}
+      locale="fr"
+      markdownDocument={getMarkdownLegalDocument('privacy', 'fr')}
+    />
+  );
 }
