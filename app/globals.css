@@ -57,12 +57,7 @@
 
 @page {
   size: A4;
-  margin: 13mm 15mm;
-}
-
-@page compact {
-  size: A4;
-  margin: 9mm 11mm;
+  margin: 12mm 15mm;
 }
 
 @media print {
@@ -70,6 +65,10 @@
   body {
     background: #ffffff !important;
     color: #111827 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     font-size: 10.5pt;
     line-height: 1.45;
   }
@@ -87,9 +86,11 @@
   }
 
   .cv-compact-sheet {
-    page: compact;
-    font-size: 9.2pt;
-    line-height: 1.34;
+    max-width: 162mm !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-size: 9.4pt;
+    line-height: 1.36;
   }
 
   .cv-ats-sheet * {

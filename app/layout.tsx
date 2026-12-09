@@ -150,7 +150,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#FAFAFA] text-[#18181B] antialiased selection:bg-blue-600 selection:text-white dark:bg-[#09090B] dark:text-[#F4F4F5] dark:selection:bg-blue-500"
+        className="min-h-screen bg-[#FAFAFA] text-[#18181B] antialiased selection:bg-blue-600 selection:text-white dark:bg-[#09090B] dark:text-[#F4F4F5] dark:selection:bg-blue-500 print:min-h-0 print:bg-white"
       >
         {children}
         <CookielessAnalytics />

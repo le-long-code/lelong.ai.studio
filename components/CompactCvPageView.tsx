@@ -78,7 +78,7 @@ export default function CompactCvPageView({ locale }: CompactCvPageViewProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
 
-        <div className="mx-auto max-w-4xl px-6 print:max-w-none print:px-0">
+        <div className="mx-auto max-w-3xl px-6 print:max-w-none print:px-0">
           <div className="mb-8 space-y-5 print:hidden">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-4">
