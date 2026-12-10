@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildAiStudioCommitPrompt,
   buildCmsBundle,
   CMS_BUNDLE_SCHEMA_VERSION,
   parseAndValidateCmsBundle,
+  summarizeCmsBundle,
 } from './cms-bundle';
 import { serializeCmsDocument } from './cms-schema';
 
@@ -152,3 +154,38 @@ test('parseAndValidateCmsBundle rejects path traversal, duplicate paths, and uns
     assert.ok(result.errors.some((e) => e.includes('Duplicate path')));
   }
 });
+
+test('buildCmsBundle includeUnchanged emits untouched baseline files and builds AI Studio commit prompt', () => {
+  const baselineEn = makeTutorial('en', 'sample-guide', 'guide-exemple', 'Sample Guide');
+  const baselineFr = makeTutorial('fr', 'guide-exemple', 'sample-guide', 'Guide Exemple');
+
+  const baselineFiles = {
+    'content/tutorials/sample-guide/en.md': baselineEn,
+    'content/tutorials/sample-guide/fr.md': baselineFr,
+  };
+
+  const editedEn = makeTutorial('en', 'sample-guide', 'guide-exemple', 'Edited Sample Guide');
+
+  const bundle = buildCmsBundle({
+    baseSnapshotHash: 'snap-1234',
+    baselineFiles,
+    draftFiles: {
+      'content/tutorials/sample-guide/en.md': { content: editedEn },
+    },
+    includeUnchanged: true,
+    exportedAt: '2026-12-10T02:00:00.000Z',
+  });
+
+  assert.equal(bundle.changes.length, 2);
+  const paths = bundle.changes.map((c) => c.path).sort();
+  assert.deepEqual(paths, [
+    'content/tutorials/sample-guide/en.md',
+    'content/tutorials/sample-guide/fr.md',
+  ]);
+
+  const summary = summarizeCmsBundle(bundle, baselineFiles);
+  const prompt = buildAiStudioCommitPrompt(bundle, summary);
+  assert.match(prompt, /snap-1234/);
+  assert.match(prompt, /npm run verify/);
+});
+

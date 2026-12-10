@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { CmsDraftOnlySlugPage } from '@/components/cms/CmsLiveOverlays';
 import ProjectCaseStudyView from '@/components/ProjectCaseStudyView';
+import { isCmsEnabled } from '@/lib/cms-schema';
 import {
   getAdjacentMergedProjects,
   getMergedProjectBySlug,
@@ -24,8 +26,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   if (!project) {
     return {
-      title: 'Project Not Found',
+      title: 'Project Preview',
       description: 'The requested engineering case study could not be found.',
+      robots: { index: false, follow: false },
     };
   }
 
@@ -63,6 +66,9 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
   const project = getMergedProjectBySlug(slug, 'en');
 
   if (!project) {
+    if (isCmsEnabled()) {
+      return <CmsDraftOnlySlugPage kind="project" locale="en" slug={slug} />;
+    }
     notFound();
   }
 

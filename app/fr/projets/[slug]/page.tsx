@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { CmsDraftOnlySlugPage } from '@/components/cms/CmsLiveOverlays';
 import ProjectCaseStudyView from '@/components/ProjectCaseStudyView';
+import { isCmsEnabled } from '@/lib/cms-schema';
 import {
   getAdjacentMergedProjects,
   getMergedProjectBySlug,
@@ -24,8 +26,9 @@ export async function generateMetadata({ params }: FrenchProjectPageProps): Prom
 
   if (!project) {
     return {
-      title: 'Projet introuvable',
+      title: 'Aperçu projet',
       description: "L'étude de cas demandée est introuvable.",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -63,6 +66,9 @@ export default async function FrenchProjectCaseStudyPage({ params }: FrenchProje
   const project = getMergedProjectBySlug(slug, 'fr');
 
   if (!project) {
+    if (isCmsEnabled()) {
+      return <CmsDraftOnlySlugPage kind="project" locale="fr" slug={slug} />;
+    }
     notFound();
   }
 

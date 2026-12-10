@@ -161,15 +161,30 @@ export function buildCmsBundle(params: {
   }
 
   const changes: CmsBundleChange[] = [];
-  const sortedPaths = Object.keys(draftFiles).sort();
+  const allPaths = includeUnchanged
+    ? Array.from(
+        new Set([...Object.keys(baselineFiles), ...Object.keys(draftFiles)])
+      ).sort()
+    : Object.keys(draftFiles).sort();
 
-  for (const filePath of sortedPaths) {
+  for (const filePath of allPaths) {
     if (!isValidCmsPath(filePath)) {
       throw new Error(`Refusing to export invalid CMS path: "${filePath}".`);
     }
 
     const draft = draftFiles[filePath];
     const baselineContent = baselineFiles[filePath];
+
+    if (!draft) {
+      if (includeUnchanged && baselineContent !== undefined) {
+        changes.push({
+          action: 'upsert',
+          path: filePath,
+          content: baselineContent,
+        });
+      }
+      continue;
+    }
 
     if (draft.deleted) {
       if (baselineContent !== undefined) {
@@ -193,6 +208,41 @@ export function buildCmsBundle(params: {
     baseSnapshotHash,
     changes,
   };
+}
+
+export function buildAiStudioCommitPrompt(
+  bundle: CmsBundleV1,
+  summary: CmsBundleDiffSummary
+): string {
+  const totalChanges =
+    summary.created.length + summary.modified.length + summary.deleted.length;
+
+  const lines: string[] = [
+    'Apply the attached cms-bundle.json updates to the repository under content/:',
+    `- Base snapshot hash: ${bundle.baseSnapshotHash}`,
+    `- Exported at: ${bundle.exportedAt}`,
+    `- Diff summary: ${summary.created.length} created, ${summary.modified.length} modified, ${summary.deleted.length} deleted (${totalChanges} net changes, ${bundle.changes.length} bundle entries).`,
+  ];
+
+  const changedPaths = [
+    ...summary.created.map((p) => `  + [create] ${p}`),
+    ...summary.modified.map((p) => `  ~ [modify] ${p}`),
+    ...summary.deleted.map((p) => `  - [delete] ${p}`),
+  ];
+
+  if (changedPaths.length > 0) {
+    lines.push('- Target files:');
+    lines.push(...changedPaths.slice(0, 25));
+    if (changedPaths.length > 25) {
+      lines.push(`  ...and ${changedPaths.length - 25} more files.`);
+    }
+  }
+
+  lines.push(
+    'Please apply every upsert/delete under content/ exactly as specified in cms-bundle.json, preserve EN/FR parity, and run `npm run verify` before finishing.'
+  );
+
+  return lines.join('\n');
 }
 
 export function applyBundleToFiles(

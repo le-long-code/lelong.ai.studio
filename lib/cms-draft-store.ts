@@ -1,4 +1,4 @@
-import type { CmsDraftEntry } from './cms-bundle';
+import type { CmsBundleV1, CmsDraftEntry } from './cms-bundle';
 import {
   inferTemplateTypeFromPath,
   isValidCmsPath,
@@ -187,6 +187,41 @@ export function revertDraftPath(
     ...state,
     drafts: nextDrafts,
   };
+}
+
+export function importBundleIntoDraftState(
+  currentState: CmsDraftState,
+  bundle: CmsBundleV1,
+  baselineFiles: Record<string, string>,
+  updatedAt: string = new Date().toISOString()
+): CmsDraftState {
+  let nextState: CmsDraftState = {
+    baseSnapshotHash:
+      currentState.baseSnapshotHash ?? bundle.baseSnapshotHash ?? null,
+    previewEnabled: true,
+    drafts: {},
+  };
+
+  for (const change of bundle.changes) {
+    if (change.action === 'delete') {
+      nextState = markDraftDeleted(
+        nextState,
+        change.path,
+        baselineFiles,
+        updatedAt
+      );
+    } else {
+      nextState = applyDraftChange(
+        nextState,
+        change.path,
+        change.content,
+        baselineFiles,
+        updatedAt
+      );
+    }
+  }
+
+  return nextState;
 }
 
 export function createNewBilingualPairFiles(params: {
@@ -468,6 +503,15 @@ export function readPreviewFlagFromLocalStorage(): boolean {
   }
 }
 
+function notifyCmsPreviewListeners(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.dispatchEvent(new Event('lelong-cms-preview-change'));
+  } catch {
+    // Ignore dispatch errors
+  }
+}
+
 export async function loadCmsDraftState(): Promise<CmsDraftState> {
   if (typeof indexedDB === 'undefined') {
     return fallbackMemoryState ?? createEmptyDraftState();
@@ -497,6 +541,7 @@ export async function saveCmsDraftState(state: CmsDraftState): Promise<void> {
   syncPreviewFlagToLocalStorage(cleanState.previewEnabled);
 
   if (typeof indexedDB === 'undefined') {
+    notifyCmsPreviewListeners();
     return;
   }
 
@@ -515,5 +560,6 @@ export async function saveCmsDraftState(state: CmsDraftState): Promise<void> {
     // fallbackMemoryState retains state for the current session if IndexedDB is blocked
   } finally {
     db?.close();
+    notifyCmsPreviewListeners();
   }
 }

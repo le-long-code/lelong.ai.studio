@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { CmsDraftOnlySlugPage } from '@/components/cms/CmsLiveOverlays';
 import MarkdownTutorialView from '@/components/MarkdownTutorialView';
+import { isCmsEnabled } from '@/lib/cms-schema';
 import {
   getMarkdownTutorialBySlug,
   getMarkdownTutorials,
@@ -23,7 +25,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const doc = getMarkdownTutorialBySlug(slug, 'fr');
   if (!doc) {
-    return { title: 'Tutoriel introuvable' };
+    return {
+      title: 'Aperçu tutoriel',
+      robots: { index: false, follow: false },
+    };
   }
 
   const enPath = getTutorialHref(doc.frontmatter.alternateSlug, 'en');
@@ -47,6 +52,9 @@ export default async function MarkdownTutorialFrPage({ params }: PageProps) {
   const { slug } = await params;
   const doc = getMarkdownTutorialBySlug(slug, 'fr');
   if (!doc) {
+    if (isCmsEnabled()) {
+      return <CmsDraftOnlySlugPage kind="tutorial" locale="fr" slug={slug} />;
+    }
     notFound();
   }
 

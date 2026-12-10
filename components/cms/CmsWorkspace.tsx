@@ -4,8 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
+  Archive,
   CheckCircle2,
   Columns2,
+  Download,
   ExternalLink,
   Eye,
   FileText,
@@ -17,12 +19,22 @@ import {
   Search,
   Trash2,
   Undo2,
+  Upload,
   X,
 } from 'lucide-react';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import ThemeToggle from '@/components/ThemeToggle';
+import {
+  ExportBundleModal,
+  ImportBundleModal,
+  triggerBlobDownload,
+} from '@/components/cms/CmsBundleModals';
 import CmsFrontmatterForm from '@/components/cms/CmsFrontmatterForm';
-import { inferLocaleFromPath } from '@/lib/cms-bundle';
+import {
+  inferLocaleFromPath,
+  type CmsBundleDiffSummary,
+  type CmsBundleV1,
+} from '@/lib/cms-bundle';
 import {
   applyDraftChange,
   computeDraftStatuses,
@@ -30,6 +42,7 @@ import {
   createEmptyDraftState,
   createNewBilingualPairFiles,
   getLiveHrefForCmsPath,
+  importBundleIntoDraftState,
   loadCmsDraftState,
   markDraftDeleted,
   mergeBaselineWithDrafts,
@@ -38,6 +51,7 @@ import {
   type CmsDraftState,
   type CmsFileDiffStatus,
 } from '@/lib/cms-draft-store';
+import { buildCmsZipArchive, formatCmsDownloadFilename } from '@/lib/cms-zip';
 import {
   inferTemplateTypeFromPath,
   isValidSlug,
@@ -136,6 +150,8 @@ export default function CmsWorkspace() {
   );
   const [newPairId, setNewPairId] = useState('');
   const [newPairError, setNewPairError] = useState<string | null>(null);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [importModalOpen, setImportModalOpen] = useState(false);
 
   const persistDraftState = useCallback((nextState: CmsDraftState) => {
     setDraftState(nextState);
@@ -478,6 +494,34 @@ export default function CmsWorkspace() {
     setMobileTreeOpen(false);
   };
 
+  const handleImportBundle = (
+    bundle: CmsBundleV1,
+    summary: CmsBundleDiffSummary
+  ) => {
+    const nextState = importBundleIntoDraftState(
+      {
+        ...draftState,
+        baseSnapshotHash: baselineHash ?? draftState.baseSnapshotHash,
+      },
+      bundle,
+      baselineFiles
+    );
+    persistDraftState(nextState);
+
+    const firstChangedPath =
+      summary.created[0] ?? summary.modified[0] ?? summary.deleted[0] ?? null;
+    if (firstChangedPath) {
+      setSelectedPath(firstChangedPath);
+    }
+  };
+
+  const handleQuickZipBackup = () => {
+    if (Object.keys(mergedFiles).length === 0) return;
+    const bytes = buildCmsZipArchive(mergedFiles);
+    const filename = formatCmsDownloadFilename('lelong-content-backup', 'zip');
+    triggerBlobDownload(filename, bytes, 'application/zip');
+  };
+
   const renderSidebarContent = () => (
     <div className="flex h-full flex-col">
       {/* Search + New Pair Trigger */}
@@ -696,9 +740,21 @@ export default function CmsWorkspace() {
         )}
       </div>
 
-      {/* Footer stats */}
-      <div className="border-t border-zinc-200 px-3 py-2 font-mono text-[11px] tabular-nums text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-        {filteredEntries.length} / {allDocumentEntries.length} files
+      {/* Footer stats + ZIP backup */}
+      <div className="flex items-center justify-between gap-2 border-t border-zinc-200 px-3 py-2 font-mono text-[11px] tabular-nums text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        <span>
+          {filteredEntries.length} / {allDocumentEntries.length} files
+        </span>
+        <button
+          type="button"
+          onClick={handleQuickZipBackup}
+          disabled={Object.keys(mergedFiles).length === 0}
+          title="Download full content/*.md .zip backup"
+          className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-sans text-[11px] font-medium text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 disabled:opacity-45 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        >
+          <Archive className="h-3 w-3" aria-hidden="true" />
+          <span>.zip</span>
+        </button>
       </div>
     </div>
   );
@@ -833,7 +889,7 @@ export default function CmsWorkspace() {
             </h1>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <div className="hidden items-center gap-1.5 text-xs tabular-nums md:flex">
               <span
                 className={
@@ -850,6 +906,28 @@ export default function CmsWorkspace() {
 
             <button
               type="button"
+              onClick={() => setImportModalOpen(true)}
+              aria-label="Import and preview bundle"
+              title="Import & Preview cms-bundle.json"
+              className="inline-flex h-8 w-8 whitespace-nowrap shrink-0 items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 sm:h-9 sm:w-auto sm:px-2.5"
+            >
+              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden md:inline">Import</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setExportModalOpen(true)}
+              aria-label="Export bundle or ZIP backup"
+              title="Export cms-bundle.json or .zip backup"
+              className="inline-flex h-8 w-8 whitespace-nowrap shrink-0 items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 sm:h-9 sm:w-auto sm:px-2.5"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Export</span>
+            </button>
+
+            <button
+              type="button"
               aria-pressed={draftState.previewEnabled}
               onClick={() =>
                 persistDraftState({
@@ -858,7 +936,7 @@ export default function CmsWorkspace() {
                 })
               }
               title="Toggle draft preview mode for public site sessions"
-              className={`inline-flex h-9 whitespace-nowrap shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+              className={`inline-flex h-8 w-8 whitespace-nowrap shrink-0 items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-colors sm:h-9 sm:w-auto sm:px-2.5 ${
                 draftState.previewEnabled
                   ? 'border-blue-600 bg-blue-600/10 text-blue-700 dark:border-blue-400 dark:text-blue-300'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
@@ -875,7 +953,7 @@ export default function CmsWorkspace() {
               onClick={() => void loadSnapshotAndDrafts()}
               aria-label="Reload baseline snapshot"
               title="Reload baseline snapshot"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 sm:h-9 sm:w-9"
             >
               <RefreshCw
                 className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}
@@ -1350,6 +1428,23 @@ export default function CmsWorkspace() {
           </main>
         </div>
       )}
+
+      <ExportBundleModal
+        open={exportModalOpen}
+        onClose={() => setExportModalOpen(false)}
+        baselineHash={baselineHash}
+        baselineFiles={baselineFiles}
+        draftFiles={draftState.drafts}
+        mergedFiles={mergedFiles}
+      />
+
+      <ImportBundleModal
+        open={importModalOpen}
+        onClose={() => setImportModalOpen(false)}
+        baselineHash={baselineHash}
+        baselineFiles={baselineFiles}
+        onImportBundle={handleImportBundle}
+      />
     </div>
   );
 }

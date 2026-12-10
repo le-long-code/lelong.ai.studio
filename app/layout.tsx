@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import CmsPreviewBanner from '@/components/cms/CmsPreviewBanner';
+import CmsPreviewProvider from '@/components/cms/CmsPreviewProvider';
 import CookielessAnalytics from '@/components/CookielessAnalytics';
 import { buildCanonicalUrl, getSiteOrigin } from '@/lib/site';
 import './globals.css';
@@ -153,7 +155,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
         className="min-h-screen bg-[#FAFAFA] text-[#18181B] antialiased selection:bg-blue-600 selection:text-white dark:bg-[#09090B] dark:text-[#F4F4F5] dark:selection:bg-blue-500 print:min-h-0 print:bg-white"
       >
-        {children}
+        <CmsPreviewProvider>
+          {children}
+          <CmsPreviewBanner />
+        </CmsPreviewProvider>
         <CookielessAnalytics />
       </body>
     </html>

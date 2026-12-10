@@ -6,6 +6,7 @@ import {
   isCmsEnabled,
   parseAndValidateCmsDocument,
 } from './cms-schema';
+import { buildCmsBundle } from './cms-bundle';
 import {
   applyDraftChange,
   computeDraftStatuses,
@@ -13,6 +14,7 @@ import {
   createEmptyDraftState,
   createNewBilingualPairFiles,
   getLiveHrefForCmsPath,
+  importBundleIntoDraftState,
   markDraftDeleted,
   mergeBaselineWithDrafts,
   revertDraftPath,
@@ -160,4 +162,41 @@ test('isCmsEnabled honors ENABLE_CMS environment overrides', () => {
   assert.equal(isCmsEnabled({ ENABLE_CMS: 'false' }), false);
   assert.equal(isCmsEnabled({ ENABLE_CMS: '0' }), false);
   assert.equal(isCmsEnabled({ ENABLE_CMS: 'off' }), false);
+});
+
+test('importBundleIntoDraftState loads upserts and deletes, skips clean baseline entries, and enables preview', () => {
+  const baseline = {
+    'content/tutorials/a/en.md': 'baseline-a-en',
+    'content/tutorials/a/fr.md': 'baseline-a-fr',
+    'content/tutorials/old/en.md': 'baseline-old-en',
+  };
+
+  const bundle = buildCmsBundle({
+    baseSnapshotHash: 'hash-baseline',
+    baselineFiles: baseline,
+    exportedAt: '2026-12-10T01:00:00.000Z',
+    includeUnchanged: true,
+    draftFiles: {
+      'content/tutorials/a/en.md': { content: 'updated-a-en' },
+      'content/tutorials/old/en.md': { content: '', deleted: true },
+      'content/tutorials/new/en.md': { content: 'new-en' },
+    },
+  });
+
+  const current = createEmptyDraftState('hash-baseline');
+  const imported = importBundleIntoDraftState(
+    current,
+    bundle,
+    baseline,
+    '2026-12-10T02:00:00.000Z'
+  );
+
+  assert.equal(imported.previewEnabled, true);
+  assert.equal(imported.drafts['content/tutorials/a/fr.md'], undefined);
+  assert.deepEqual(countDirtyDrafts(baseline, imported.drafts), {
+    total: 3,
+    created: 1,
+    modified: 1,
+    deleted: 1,
+  });
 });
