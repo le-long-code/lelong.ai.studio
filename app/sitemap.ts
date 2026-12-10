@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { en: '/cv', fr: '/fr/cv', changeFrequency: 'monthly', priority: 0.9 },
     { en: '/cv-1page', fr: '/fr/cv-1page', changeFrequency: 'monthly', priority: 0.7 },
     { en: '/cv-1p2c', fr: '/fr/cv-1p2c', changeFrequency: 'monthly', priority: 0.7 },
+    { en: '/cover-letter', fr: '/fr/lettre-de-motivation', changeFrequency: 'monthly', priority: 0.8 },
     { en: '/tutorials', fr: '/tutoriels', changeFrequency: 'monthly', priority: 0.8 },
     { en: '/legal-notice', fr: '/mentions-legales', changeFrequency: 'yearly', priority: 0.3 },
     { en: '/privacy', fr: '/confidentialite', changeFrequency: 'yearly', priority: 0.3 },

@@ -119,6 +119,16 @@
     print-color-adjust: exact;
   }
 
+  .cover-letter-sheet {
+    max-width: 174mm !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-size: 10.5pt;
+    line-height: 1.52;
+    padding-top: 3mm !important;
+    border-top: 3px solid #1d4ed8 !important;
+  }
+
   .cv-ats-sheet * {
     font-family: Arial, Helvetica, ui-sans-serif, system-ui, sans-serif !important;
     font-variant-ligatures: none;

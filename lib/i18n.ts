@@ -127,6 +127,8 @@ export interface SiteDictionary {
     portfolioLabel: string;
     cvLabel: string;
     cvHref: string;
+    coverLetterLabel: string;
+    coverLetterHref: string;
     contactLabel: string;
     tutorialsLabel: string;
     tutorialsHref: string;
@@ -296,6 +298,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       portfolioLabel: 'Portfolio',
       cvLabel: 'CV',
       cvHref: '/cv',
+      coverLetterLabel: 'Cover Letter',
+      coverLetterHref: '/cover-letter',
       contactLabel: 'Contact',
       tutorialsLabel: 'Tutorials',
       tutorialsHref: '/tutorials',
@@ -466,6 +470,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       portfolioLabel: 'Portfolio',
       cvLabel: 'CV',
       cvHref: '/fr/cv',
+      coverLetterLabel: 'Lettre de motivation',
+      coverLetterHref: '/fr/lettre-de-motivation',
       contactLabel: 'Contact',
       tutorialsLabel: 'Tutoriels',
       tutorialsHref: '/tutoriels',
@@ -518,6 +524,10 @@ export function getTwoColCvHref(locale: Locale): string {
   return locale === 'fr' ? '/fr/cv-1p2c' : '/cv-1p2c';
 }
 
+export function getCoverLetterHref(locale: Locale): string {
+  return locale === 'fr' ? '/fr/lettre-de-motivation' : '/cover-letter';
+}
+
 export function getLegalNoticeHref(locale: Locale): string {
   return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
 }
@@ -539,6 +549,16 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
     }
     if (cleanPath === '/cv-1p2c' || cleanPath === '/fr/cv-1p2c' || cleanPath === '/en/cv-1p2c') {
       return '/fr/cv-1p2c';
+    }
+    if (
+      cleanPath === '/cover-letter' ||
+      cleanPath === '/en/cover-letter' ||
+      cleanPath === '/motivation-letter' ||
+      cleanPath === '/fr/cover-letter' ||
+      cleanPath === '/lettre-de-motivation' ||
+      cleanPath === '/fr/lettre-de-motivation'
+    ) {
+      return '/fr/lettre-de-motivation';
     }
     if (cleanPath.startsWith('/fr')) return cleanPath;
     if (cleanPath.startsWith('/projects/')) {
@@ -574,6 +594,16 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
   }
   if (cleanPath === '/fr/cv-1p2c' || cleanPath === '/cv-1p2c' || cleanPath === '/en/cv-1p2c') {
     return '/cv-1p2c';
+  }
+  if (
+    cleanPath === '/fr/lettre-de-motivation' ||
+    cleanPath === '/lettre-de-motivation' ||
+    cleanPath === '/fr/cover-letter' ||
+    cleanPath === '/cover-letter' ||
+    cleanPath === '/en/cover-letter' ||
+    cleanPath === '/motivation-letter'
+  ) {
+    return '/cover-letter';
   }
   if (cleanPath.startsWith('/fr/projets/')) {
     return cleanPath.replace('/fr/projets/', '/projects/');

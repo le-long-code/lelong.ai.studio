@@ -1,13 +1,14 @@
 import Link from 'next/link';
-import { Columns2, FileText, LayoutPanelLeft } from 'lucide-react';
+import { Columns2, FileText, LayoutPanelLeft, Mail } from 'lucide-react';
 import {
   getCompactCvHref,
+  getCoverLetterHref,
   getCvHref,
   getTwoColCvHref,
   type Locale,
 } from '@/lib/i18n';
 
-export type CvEdition = 'standard' | 'compact-1col' | 'compact-2col';
+export type CvEdition = 'standard' | 'compact-1col' | 'compact-2col' | 'cover-letter';
 
 interface CvBenchmarkNavProps {
   locale: Locale;
@@ -42,11 +43,17 @@ export default function CvBenchmarkNav({
       label: locale === 'fr' ? '1 Page · 2 Col. (Humain)' : '1-Page · 2-Col (Human)',
       icon: LayoutPanelLeft,
     },
+    {
+      id: 'cover-letter',
+      href: getCoverLetterHref(locale),
+      label: locale === 'fr' ? 'Lettre de motivation' : 'Cover Letter',
+      icon: Mail,
+    },
   ];
 
   return (
     <nav
-      aria-label={locale === 'fr' ? 'Comparer les formats de CV' : 'Benchmark CV formats'}
+      aria-label={locale === 'fr' ? 'Documents de candidature' : 'Application documents'}
       className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900/90"
     >
       {items.map((item) => {

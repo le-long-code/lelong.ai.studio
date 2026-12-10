@@ -4,6 +4,7 @@ import {
   DEFAULT_LOCALE,
   getAlternateLocalePath,
   getCompactCvHref,
+  getCoverLetterHref,
   getCvHref,
   getDictionary,
   getHomeHref,
@@ -83,6 +84,8 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
   assert.equal(getAlternateLocalePath('/fr/cv-1page', 'en'), '/cv-1page');
   assert.equal(getAlternateLocalePath('/cv-1p2c', 'fr'), '/fr/cv-1p2c');
   assert.equal(getAlternateLocalePath('/fr/cv-1p2c', 'en'), '/cv-1p2c');
+  assert.equal(getAlternateLocalePath('/cover-letter', 'fr'), '/fr/lettre-de-motivation');
+  assert.equal(getAlternateLocalePath('/fr/lettre-de-motivation', 'en'), '/cover-letter');
 });
 
 test('route href helpers generate expected localized paths', () => {
@@ -94,6 +97,8 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(getCompactCvHref('fr'), '/fr/cv-1page');
   assert.equal(getTwoColCvHref('en'), '/cv-1p2c');
   assert.equal(getTwoColCvHref('fr'), '/fr/cv-1p2c');
+  assert.equal(getCoverLetterHref('en'), '/cover-letter');
+  assert.equal(getCoverLetterHref('fr'), '/fr/lettre-de-motivation');
   assert.equal(getProjectHref('demo', 'en'), '/projects/demo');
   assert.equal(getProjectHref('demo', 'fr'), '/fr/projets/demo');
   assert.equal(getTutorialHref('gmail-smtp', 'en'), '/tutorials/gmail-smtp');
