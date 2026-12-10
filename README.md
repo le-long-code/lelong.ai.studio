@@ -55,9 +55,12 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 │   ├── AnimatedProjectDiagram.tsx    # Theme-aware animated SVG topology & case-study diagrams
 │   └── ...
 ├── docs/                             # Repository markdown documentation
+│   ├── CMS_ENVIRONMENT_AND_DEPLOYMENT_SETUP.md
 │   ├── DESIGN_SYSTEM_AND_ASSETS.md   # Visual tokens, image prompts & Google AI Studio rebuild blueprint
 │   ├── GMAIL_SMTP_SETUP.md
-│   └── GOOGLE_AI_STUDIO_BEST_PRACTICES.md
+│   ├── GOOGLE_AI_STUDIO_BEST_PRACTICES.md
+│   ├── MARKDOWN_CMS_ARCHITECTURE_AND_PLAN.md
+│   └── STACK_CHOICE_AND_MDX_EVALUATION.md
 ├── hooks/                            # Reusable React hooks
 ├── lib/                              # Pure data, i18n, validation, SMTP & test suites
 │   ├── ai-studio-guide.ts
@@ -141,5 +144,8 @@ npm run verify
 Engineering standards, bilingual routing rules, and the lean 4-role agile sprint checklist (`Architect`, `Frontend & A11y`, `Security & Backend`, `QA & Verification`) are documented in:
 
 - [AGENTS.md](AGENTS.md)
+- [docs/STACK_CHOICE_AND_MDX_EVALUATION.md](docs/STACK_CHOICE_AND_MDX_EVALUATION.md)
+- [docs/MARKDOWN_CMS_ARCHITECTURE_AND_PLAN.md](docs/MARKDOWN_CMS_ARCHITECTURE_AND_PLAN.md)
+- [docs/CMS_ENVIRONMENT_AND_DEPLOYMENT_SETUP.md](docs/CMS_ENVIRONMENT_AND_DEPLOYMENT_SETUP.md)
 - [docs/DESIGN_SYSTEM_AND_ASSETS.md](docs/DESIGN_SYSTEM_AND_ASSETS.md)
 - [docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md](docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md)
