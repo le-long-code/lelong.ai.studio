@@ -88,10 +88,23 @@ interface AnimatedProjectDiagramProps {
   locale: Locale;
 }
 
+const SUPPORTED_DIAGRAM_SLUGS = new Set([
+  'fraise-ai-studio',
+  'formations-ai-studio',
+  'ai-vision-agent-pipeline',
+  'hackathon-community-platform',
+  'fullstack-lms-mobile-suite',
+  'aviation-core-distribution',
+]);
+
 export default function AnimatedProjectDiagram({ slug, locale }: AnimatedProjectDiagramProps) {
   const prefersReduced = useReducedMotion();
   const isFr = locale === 'fr';
   const flowClass = prefersReduced ? '' : 'animate-svg-flow';
+
+  if (!SUPPORTED_DIAGRAM_SLUGS.has(slug)) {
+    return null;
+  }
 
   if (slug === 'fraise-ai-studio') {
     return (

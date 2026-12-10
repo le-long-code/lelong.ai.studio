@@ -11,6 +11,10 @@ import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import TopicIntentLinks from '@/components/TopicIntentLinks';
+import {
+  getHomeSectionOverrides,
+  getMergedProjects,
+} from '@/lib/content-loader';
 import { getProfile, HERO_WORKSPACE_IMAGE } from '@/lib/portfolio';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
@@ -28,6 +32,48 @@ const METRIC_GRADIENTS = [
 export default function HomePageView({ locale }: HomePageViewProps) {
   const profile = getProfile(locale);
   const dict = getDictionary(locale);
+  const projects = getMergedProjects(locale);
+  const sectionOverrides = getHomeSectionOverrides(locale);
+
+  const hero = sectionOverrides.hero;
+  const projectsIntro = sectionOverrides.projectsIntro
+    ? {
+        eyebrow: sectionOverrides.projectsIntro.eyebrow,
+        title: sectionOverrides.projectsIntro.title,
+        description:
+          sectionOverrides.projectsIntro.body ??
+          sectionOverrides.projectsIntro.subtitle,
+      }
+    : undefined;
+  const skillsIntro = sectionOverrides.skillsIntro
+    ? {
+        eyebrow: sectionOverrides.skillsIntro.eyebrow,
+        title: sectionOverrides.skillsIntro.title,
+        description:
+          sectionOverrides.skillsIntro.body ??
+          sectionOverrides.skillsIntro.subtitle,
+      }
+    : undefined;
+  const experienceIntro = sectionOverrides.experienceIntro
+    ? {
+        eyebrow: sectionOverrides.experienceIntro.eyebrow,
+        title: sectionOverrides.experienceIntro.title,
+        description:
+          sectionOverrides.experienceIntro.body ??
+          sectionOverrides.experienceIntro.subtitle,
+        ctaLabel: sectionOverrides.experienceIntro.ctaLabel,
+        ctaHref: sectionOverrides.experienceIntro.ctaHref,
+      }
+    : undefined;
+  const contactIntro = sectionOverrides.contactIntro
+    ? {
+        eyebrow: sectionOverrides.contactIntro.eyebrow,
+        title: sectionOverrides.contactIntro.title,
+        description:
+          sectionOverrides.contactIntro.body ??
+          sectionOverrides.contactIntro.subtitle,
+      }
+    : undefined;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -43,35 +89,35 @@ export default function HomePageView({ locale }: HomePageViewProps) {
               <div className="flex flex-col justify-between lg:col-span-7">
                 <MotionReveal>
                   <p className="text-sm font-medium text-indigo-600 dark:text-cyan-400">
-                    {dict.hero.locationTag}
+                    {hero?.eyebrow ?? dict.hero.locationTag}
                   </p>
 
                   <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08] dark:text-zinc-50 [text-wrap:balance]">
-                    <span className="uppercase tracking-[0.02em]">{profile.name}</span> — {profile.headline}
+                    <span className="uppercase tracking-[0.02em]">{profile.name}</span> — {hero?.title ?? profile.headline}
                   </h1>
 
                   <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-                    {profile.bio}
+                    {hero?.body ?? profile.bio}
                   </p>
 
                   <p className="mt-4 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    {dict.hero.availabilityLine}
+                    {hero?.subtitle ?? dict.hero.availabilityLine}
                   </p>
 
                   <div className="mt-7 flex flex-wrap items-center gap-4">
                     <Link
-                      href="#projects"
+                      href={hero?.ctaHref ?? '#projects'}
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
                     >
-                      {dict.hero.viewWorkCta}
+                      {hero?.ctaLabel ?? dict.hero.viewWorkCta}
                       <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
 
                     <Link
-                      href="#contact"
+                      href={hero?.secondaryCtaHref ?? '#contact'}
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-zinc-300 bg-white/90 px-5 py-2.5 text-sm font-semibold text-zinc-900 whitespace-nowrap shrink-0 backdrop-blur-sm transition-colors duration-150 hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
                     >
-                      {dict.hero.contactCta}
+                      {hero?.secondaryCtaLabel ?? dict.hero.contactCta}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
@@ -143,10 +189,14 @@ export default function HomePageView({ locale }: HomePageViewProps) {
           </div>
         </section>
 
-        <ProjectsGrid locale={locale} />
-        <SkillsSection locale={locale} />
-        <ExperienceSection locale={locale} />
-        <ContactForm locale={locale} />
+        <ProjectsGrid
+          locale={locale}
+          projects={projects}
+          introOverride={projectsIntro}
+        />
+        <SkillsSection locale={locale} introOverride={skillsIntro} />
+        <ExperienceSection locale={locale} introOverride={experienceIntro} />
+        <ContactForm locale={locale} introOverride={contactIntro} />
       </main>
 
       <Footer locale={locale} />

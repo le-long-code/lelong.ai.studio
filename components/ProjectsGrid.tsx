@@ -16,13 +16,23 @@ import { getProjectAccent } from '@/lib/theme-accents';
 
 interface ProjectsGridProps {
   locale?: Locale;
+  projects?: ReturnType<typeof getProjects>;
+  introOverride?: {
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+  };
 }
 
-export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
+export default function ProjectsGrid({
+  locale = 'en',
+  projects: projectsProp,
+  introOverride,
+}: ProjectsGridProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const dict = getDictionary(locale);
   const categories = getProjectCategories(locale);
-  const projects = getProjects(locale);
+  const projects = projectsProp ?? getProjects(locale);
   const visibleProjects = filterProjectsByCategory(projects, activeCategory);
 
   return (
@@ -31,13 +41,13 @@ export default function ProjectsGrid({ locale = 'en' }: ProjectsGridProps) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p className="text-sm font-medium text-blue-600 dark:text-cyan-400">
-              {dict.projects.eyebrow}
+              {introOverride?.eyebrow ?? dict.projects.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 [text-wrap:balance]">
-              {dict.projects.heading}
+              {introOverride?.title ?? dict.projects.heading}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {dict.projects.description}
+              {introOverride?.description ?? dict.projects.description}
             </p>
           </div>
 

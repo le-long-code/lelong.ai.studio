@@ -5,9 +5,17 @@ import { getSkillGroupAccent } from '@/lib/theme-accents';
 
 interface SkillsSectionProps {
   locale?: Locale;
+  introOverride?: {
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+  };
 }
 
-export default function SkillsSection({ locale = 'en' }: SkillsSectionProps) {
+export default function SkillsSection({
+  locale = 'en',
+  introOverride,
+}: SkillsSectionProps) {
   const profile = getProfile(locale);
   const skillGroups = getSkillGroups(locale);
   const dict = getDictionary(locale);
@@ -20,13 +28,13 @@ export default function SkillsSection({ locale = 'en' }: SkillsSectionProps) {
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
-            {dict.skills.eyebrow}
+            {introOverride?.eyebrow ?? dict.skills.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 [text-wrap:balance]">
-            {dict.skills.heading}
+            {introOverride?.title ?? dict.skills.heading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {dict.skills.description}
+            {introOverride?.description ?? dict.skills.description}
           </p>
         </div>
 

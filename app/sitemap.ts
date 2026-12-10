@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { PROJECTS } from '@/lib/portfolio';
-import { getMarkdownTutorials } from '@/lib/content-loader';
+import {
+  getMarkdownTutorials,
+  getMergedProjectSitemapPairs,
+} from '@/lib/content-loader';
 import { getTutorials } from '@/lib/tutorials';
 import { buildCanonicalUrl } from '@/lib/site';
 
@@ -11,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const markdownTutorials = getMarkdownTutorials('en').filter(
     (doc) => !bespokeSlugs.has(doc.frontmatter.slug)
   );
+  const projectPairs = getMergedProjectSitemapPairs();
 
   const staticPairs: {
     en: string;
@@ -62,9 +65,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  for (const project of PROJECTS) {
-    const enUrl = buildCanonicalUrl(`/projects/${project.slug}`);
-    const frUrl = buildCanonicalUrl(`/fr/projets/${project.slug}`);
+  for (const pair of projectPairs) {
+    const enUrl = buildCanonicalUrl(`/projects/${pair.enSlug}`);
+    const frUrl = buildCanonicalUrl(`/fr/projets/${pair.frSlug}`);
 
     entries.push({
       url: enUrl,

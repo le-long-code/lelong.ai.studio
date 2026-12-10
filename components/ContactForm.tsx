@@ -8,9 +8,17 @@ import { getDictionary, getPrivacyHref, type Locale } from '@/lib/i18n';
 
 interface ContactFormProps {
   locale?: Locale;
+  introOverride?: {
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+  };
 }
 
-export default function ContactForm({ locale = 'en' }: ContactFormProps) {
+export default function ContactForm({
+  locale = 'en',
+  introOverride,
+}: ContactFormProps) {
   const profile = getProfile(locale);
   const dict = getDictionary(locale);
   const formCopy = dict.contact.form;
@@ -125,13 +133,13 @@ export default function ContactForm({ locale = 'en' }: ContactFormProps) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-              {dict.contact.eyebrow}
+              {introOverride?.eyebrow ?? dict.contact.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 [text-wrap:balance]">
-              {dict.contact.heading}
+              {introOverride?.title ?? dict.contact.heading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {dict.contact.description}
+              {introOverride?.description ?? dict.contact.description}
             </p>
 
             <div className="mt-8 space-y-5 border-t border-zinc-200 pt-6 text-sm dark:border-zinc-800">

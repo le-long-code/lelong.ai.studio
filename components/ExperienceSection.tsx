@@ -7,9 +7,19 @@ import { getExperienceEraAccent } from '@/lib/theme-accents';
 
 interface ExperienceSectionProps {
   locale?: Locale;
+  introOverride?: {
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+    ctaLabel?: string;
+    ctaHref?: string;
+  };
 }
 
-export default function ExperienceSection({ locale = 'en' }: ExperienceSectionProps) {
+export default function ExperienceSection({
+  locale = 'en',
+  introOverride,
+}: ExperienceSectionProps) {
   const profile = getProfile(locale);
   const timeline = getExperienceTimeline(locale);
   const dict = getDictionary(locale);
@@ -20,22 +30,23 @@ export default function ExperienceSection({ locale = 'en' }: ExperienceSectionPr
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-amber-700 dark:text-amber-400">
-              {dict.experience.eyebrow}
+              {introOverride?.eyebrow ?? dict.experience.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 [text-wrap:balance]">
-              {dict.experience.heading}
+              {introOverride?.title ?? dict.experience.heading}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {profile.education} — {dict.experience.descriptionPrefix}
+              {introOverride?.description ??
+                `${profile.education} — ${dict.experience.descriptionPrefix}`}
             </p>
           </div>
 
           <Link
-            href={getCvHref(locale)}
+            href={introOverride?.ctaHref ?? getCvHref(locale)}
             className="inline-flex min-h-10 items-center gap-2 self-start rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-800 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-zinc-300 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white md:self-auto"
           >
             <FileText className="h-4 w-4 text-blue-600 dark:text-cyan-400" aria-hidden="true" />
-            {dict.experience.cvCta}
+            {introOverride?.ctaLabel ?? dict.experience.cvCta}
           </Link>
         </div>
 

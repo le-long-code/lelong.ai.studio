@@ -44,6 +44,7 @@ export interface CmsProjectDecision {
 export interface CmsProjectFrontmatter extends CmsBaseFrontmatter {
   subtitle: string;
   category: CmsProjectCategory;
+  categoryLabel?: string;
   year: string;
   role: string;
   clientOrContext: string;
@@ -54,6 +55,7 @@ export interface CmsProjectFrontmatter extends CmsBaseFrontmatter {
   mediaCaption?: string;
   summary: string;
   stack: string[];
+  architecture?: string[];
   metrics: CmsProjectMetric[];
   decisions: CmsProjectDecision[];
   liveUrl?: string;
@@ -358,11 +360,14 @@ export function validateFrontmatter(
     const secondaryCtaLabel = readOptionalString(data, 'secondaryCtaLabel', errors);
     const secondaryCtaHref = readOptionalString(data, 'secondaryCtaHref', errors);
 
-    if (ctaHref && !isSafeAssetOrExternalUrl(ctaHref)) {
-      errors.push(`Field "ctaHref" must be a safe relative path or https URL.`);
+    const isSafeCtaHref = (href: string): boolean =>
+      isSafeAssetOrExternalUrl(href) || /^#[a-zA-Z0-9_-]+$/.test(href);
+
+    if (ctaHref && !isSafeCtaHref(ctaHref)) {
+      errors.push(`Field "ctaHref" must be a safe relative path, hash anchor, or https URL.`);
     }
-    if (secondaryCtaHref && !isSafeAssetOrExternalUrl(secondaryCtaHref)) {
-      errors.push(`Field "secondaryCtaHref" must be a safe relative path or https URL.`);
+    if (secondaryCtaHref && !isSafeCtaHref(secondaryCtaHref)) {
+      errors.push(`Field "secondaryCtaHref" must be a safe relative path, hash anchor, or https URL.`);
     }
 
     if (errors.length > 0) {
@@ -439,6 +444,7 @@ export function validateFrontmatter(
     );
   }
 
+  const categoryLabel = readOptionalString(data, 'categoryLabel', errors);
   const year = readRequiredNonEmptyString(data, 'year', errors);
   const role = readRequiredNonEmptyString(data, 'role', errors);
   const clientOrContext = readRequiredNonEmptyString(data, 'clientOrContext', errors);
@@ -460,6 +466,10 @@ export function validateFrontmatter(
   const mediaCaption = readOptionalString(data, 'mediaCaption', errors);
   const summary = readRequiredNonEmptyString(data, 'summary', errors);
   const stack = readStringArray(data, 'stack', true, errors);
+  const architecture =
+    data.architecture !== undefined
+      ? readStringArray(data, 'architecture', false, errors)
+      : undefined;
 
   const metrics: CmsProjectMetric[] = [];
   if (data.metrics !== undefined) {
@@ -531,6 +541,7 @@ export function validateFrontmatter(
       ...base,
       subtitle,
       category: categoryRaw as CmsProjectCategory,
+      ...(categoryLabel ? { categoryLabel } : {}),
       year,
       role,
       clientOrContext,
@@ -541,6 +552,7 @@ export function validateFrontmatter(
       ...(mediaCaption ? { mediaCaption } : {}),
       summary,
       stack,
+      ...(architecture && architecture.length > 0 ? { architecture } : {}),
       metrics,
       decisions,
       ...(liveUrl ? { liveUrl } : {}),

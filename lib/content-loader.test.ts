@@ -6,11 +6,18 @@ import path from 'node:path';
 import { serializeCmsDocument } from './cms-schema';
 import {
   createCmsSnapshot,
+  getAdjacentMergedProjects,
+  getHomeSectionOverrides,
   getMarkdownLegalDocument,
+  getMarkdownProjects,
   getMarkdownTutorialBySlug,
   getMarkdownTutorials,
+  getMergedProjectBySlug,
+  getMergedProjectSitemapPairs,
+  getMergedProjects,
   loadCmsDocumentsFromDir,
 } from './content-loader';
+import { PROJECTS } from './portfolio';
 
 function withTempContentDir(fn: (dir: string) => void) {
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cms-loader-test-'));
@@ -150,11 +157,90 @@ test('loadCmsDocumentsFromDir flags mismatched alternateSlug and missing transla
   });
 });
 
+test('getMergedProjects appends new Markdown projects and overlays baseline projects', () => {
+  withTempContentDir((contentDir) => {
+    const projDir = path.join(contentDir, 'projects', 'vision-edge');
+    fs.mkdirSync(projDir, { recursive: true });
+
+    fs.writeFileSync(
+      path.join(projDir, 'en.md'),
+      serializeCmsDocument(
+        {
+          id: 'vision-edge',
+          locale: 'en',
+          slug: 'vision-edge-en',
+          alternateSlug: 'vision-edge-fr',
+          title: 'Vision Edge Telemetry',
+          subtitle: 'Edge inference showcase',
+          category: 'ai-vision',
+          year: '2027',
+          role: 'Lead Architect',
+          clientOrContext: 'Industrial Edge',
+          thumbnail: '/images/projects/ai-vision-team.jpg',
+          thumbnailAlt: 'Vision Edge team',
+          sceneSetting: 'indoor',
+          diagramId: 'ai-vision-agent-pipeline',
+          summary: 'Real-time defect detection.',
+          stack: ['Next.js', 'ONNX'],
+          metrics: [{ label: 'Latency', value: '< 25 ms' }],
+          decisions: [{ title: 'ONNX Edge', rationale: 'Zero cloud RTT.' }],
+        },
+        '## 01. Overview\n\nCustom edge pipeline.'
+      ),
+      'utf8'
+    );
+
+    fs.writeFileSync(
+      path.join(projDir, 'fr.md'),
+      serializeCmsDocument(
+        {
+          id: 'vision-edge',
+          locale: 'fr',
+          slug: 'vision-edge-fr',
+          alternateSlug: 'vision-edge-en',
+          title: 'Télémétrie Vision Edge',
+          subtitle: 'Démonstration inférence Edge',
+          category: 'ai-vision',
+          year: '2027',
+          role: 'Architecte Principal',
+          clientOrContext: 'Industrie Edge',
+          thumbnail: '/images/projects/ai-vision-team.jpg',
+          thumbnailAlt: 'Équipe Vision Edge',
+          sceneSetting: 'indoor',
+          diagramId: 'ai-vision-agent-pipeline',
+          summary: 'Détection de défauts temps réel.',
+          stack: ['Next.js', 'ONNX'],
+          metrics: [{ label: 'Latence', value: '< 25 ms' }],
+          decisions: [{ title: 'ONNX Edge', rationale: 'Zéro latence cloud.' }],
+        },
+        '## 01. Vue d’ensemble\n\nPipeline edge dédié.'
+      ),
+      'utf8'
+    );
+
+    const enProjects = getMergedProjects('en', contentDir);
+    assert.equal(enProjects.length, PROJECTS.length + 1);
+    const added = getMergedProjectBySlug('vision-edge-en', 'en', contentDir);
+    assert.ok(added);
+    assert.equal(added?.diagramId, 'ai-vision-agent-pipeline');
+    assert.equal(added?.alternateSlug, 'vision-edge-fr');
+    assert.match(added?.markdownBody ?? '', /Custom edge pipeline/);
+
+    const pairs = getMergedProjectSitemapPairs(contentDir);
+    assert.ok(
+      pairs.some(
+        (pair) =>
+          pair.enSlug === 'vision-edge-en' && pair.frSlug === 'vision-edge-fr'
+      )
+    );
+  });
+});
+
 test('repository content/ directory passes schema validation and EN/FR bilingual parity', () => {
   const snapshot = createCmsSnapshot();
   assert.deepEqual(snapshot.errors, []);
   assert.deepEqual(snapshot.parityIssues, []);
-  assert.ok(snapshot.documents.length >= 6);
+  assert.ok(snapshot.documents.length >= 20);
 
   const enTutorials = getMarkdownTutorials('en');
   const frTutorials = getMarkdownTutorials('fr');
@@ -172,4 +258,37 @@ test('repository content/ directory passes schema validation and EN/FR bilingual
   assert.ok(getMarkdownLegalDocument('legal-notice', 'fr'));
   assert.ok(getMarkdownLegalDocument('privacy', 'en'));
   assert.ok(getMarkdownLegalDocument('privacy', 'fr'));
+
+  const enMarkdownProjects = getMarkdownProjects('en');
+  const frMarkdownProjects = getMarkdownProjects('fr');
+  assert.equal(enMarkdownProjects.length, frMarkdownProjects.length);
+  assert.ok(enMarkdownProjects.length >= 2);
+
+  const enMerged = getMergedProjects('en');
+  const frMerged = getMergedProjects('fr');
+  assert.equal(enMerged.length, PROJECTS.length);
+  assert.equal(frMerged.length, PROJECTS.length);
+
+  const fraiseEn = getMergedProjectBySlug('fraise-ai-studio', 'en');
+  const fraiseFr = getMergedProjectBySlug('fraise-ai-studio', 'fr');
+  assert.ok(fraiseEn?.markdownBody);
+  assert.ok(fraiseFr?.markdownBody);
+  assert.equal(fraiseEn?.diagramId, 'fraise-ai-studio');
+
+  const adjacent = getAdjacentMergedProjects('formations-ai-studio', 'en');
+  assert.equal(adjacent.prev?.slug, 'fraise-ai-studio');
+  assert.equal(adjacent.next?.slug, 'ai-vision-agent-pipeline');
+
+  const homeEn = getHomeSectionOverrides('en');
+  const homeFr = getHomeSectionOverrides('fr');
+  assert.ok(homeEn.hero?.title);
+  assert.ok(homeEn.projectsIntro?.title);
+  assert.ok(homeEn.skillsIntro?.title);
+  assert.ok(homeEn.experienceIntro?.title);
+  assert.ok(homeEn.contactIntro?.title);
+  assert.ok(homeFr.hero?.title);
+  assert.ok(homeFr.projectsIntro?.title);
+  assert.ok(homeFr.skillsIntro?.title);
+  assert.ok(homeFr.experienceIntro?.title);
+  assert.ok(homeFr.contactIntro?.title);
 });

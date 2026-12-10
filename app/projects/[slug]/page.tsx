@@ -1,21 +1,26 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProjectCaseStudyView from '@/components/ProjectCaseStudyView';
-import { PROJECTS, getProjectBySlug } from '@/lib/portfolio';
+import {
+  getAdjacentMergedProjects,
+  getMergedProjectBySlug,
+  getMergedProjects,
+} from '@/lib/content-loader';
+import { getProjectHref } from '@/lib/i18n';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return PROJECTS.map((project) => ({
+  return getMergedProjects('en').map((project) => ({
     slug: project.slug,
   }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug, 'en');
+  const project = getMergedProjectBySlug(slug, 'en');
 
   if (!project) {
     return {
@@ -24,6 +29,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     };
   }
 
+  const frSlug = project.alternateSlug ?? project.slug;
+
   return {
     title: project.title,
     description: project.summary,
@@ -31,7 +38,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       canonical: `/projects/${project.slug}`,
       languages: {
         en: `/projects/${project.slug}`,
-        fr: `/fr/projets/${project.slug}`,
+        fr: `/fr/projets/${frSlug}`,
         'x-default': `/projects/${project.slug}`,
       },
     },
@@ -53,11 +60,22 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 export default async function ProjectCaseStudyPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug, 'en');
+  const project = getMergedProjectBySlug(slug, 'en');
 
   if (!project) {
     notFound();
   }
 
-  return <ProjectCaseStudyView project={project} locale="en" />;
+  const { prev, next } = getAdjacentMergedProjects(project.slug, 'en');
+  const alternateHref = getProjectHref(project.alternateSlug ?? project.slug, 'fr');
+
+  return (
+    <ProjectCaseStudyView
+      project={project}
+      locale="en"
+      prev={prev}
+      next={next}
+      alternateHref={alternateHref}
+    />
+  );
 }

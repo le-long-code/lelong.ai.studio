@@ -105,6 +105,7 @@ test('parseAndValidateCmsDocument validates tutorial, legal, project, and page-s
       title: 'Inspecteur Vision',
       subtitle: 'Pipeline temps réel',
       category: 'ai-vision',
+      categoryLabel: 'IA & Vision',
       year: '2026',
       role: 'Lead AI',
       clientOrContext: 'Industrie',
@@ -114,6 +115,7 @@ test('parseAndValidateCmsDocument validates tutorial, legal, project, and page-s
       diagramId: 'vision-qa',
       summary: 'Contrôle qualité automatisé.',
       stack: ['Next.js', 'ONNX'],
+      architecture: ['Service FastAPI Edge', 'Validation de schéma JSON strict'],
       metrics: [{ label: 'Latence', value: '< 45 ms' }],
       decisions: [{ title: 'ONNX local', rationale: 'Zéro latence cloud.' }],
       liveUrl: 'https://example.com/demo',
@@ -126,6 +128,13 @@ test('parseAndValidateCmsDocument validates tutorial, legal, project, and page-s
     expectedLocale: 'fr',
   });
   assert.equal(projectResult.ok, true);
+  if (projectResult.ok && 'categoryLabel' in projectResult.document.frontmatter) {
+    assert.equal(projectResult.document.frontmatter.categoryLabel, 'IA & Vision');
+    assert.deepEqual(projectResult.document.frontmatter.architecture, [
+      'Service FastAPI Edge',
+      'Validation de schéma JSON strict',
+    ]);
+  }
 
   const sectionRaw = serializeCmsDocument(
     {
@@ -136,7 +145,9 @@ test('parseAndValidateCmsDocument validates tutorial, legal, project, and page-s
       order: 1,
       title: 'AI & Full-Stack Engineer',
       ctaLabel: 'Explore Projects',
-      ctaHref: '/projects',
+      ctaHref: '#projects',
+      secondaryCtaLabel: 'Contact',
+      secondaryCtaHref: '/#contact',
     },
     'Building deterministic web and AI systems.'
   );

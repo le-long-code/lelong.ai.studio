@@ -5,23 +5,37 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import AnimatedProjectDiagram from '@/components/AnimatedProjectDiagram';
-import { getAdjacentProjects, type ProjectItem } from '@/lib/portfolio';
+import MarkdownRenderer from '@/components/MarkdownRenderer';
+import { extractMarkdownHeadings } from '@/lib/cms-schema';
+import type { MergedProjectItem } from '@/lib/content-loader';
+import { getAdjacentProjects } from '@/lib/portfolio';
 import { getDictionary, getHomeHref, getProjectHref, type Locale } from '@/lib/i18n';
 import { buildCanonicalUrl } from '@/lib/site';
 import { getProjectAccent } from '@/lib/theme-accents';
 
 interface ProjectCaseStudyViewProps {
-  project: ProjectItem;
+  project: MergedProjectItem;
   locale: Locale;
+  prev?: MergedProjectItem | null;
+  next?: MergedProjectItem | null;
+  alternateHref?: string;
 }
 
 export default function ProjectCaseStudyView({
   project,
   locale,
+  prev: prevProp,
+  next: nextProp,
+  alternateHref,
 }: ProjectCaseStudyViewProps) {
   const dict = getDictionary(locale);
   const homeHref = getHomeHref(locale);
-  const { prev, next } = getAdjacentProjects(project.slug, locale);
+  const fallbackAdjacent =
+    prevProp === undefined && nextProp === undefined
+      ? getAdjacentProjects(project.slug, locale)
+      : { prev: prevProp ?? null, next: nextProp ?? null };
+  const prev = fallbackAdjacent.prev;
+  const next = fallbackAdjacent.next;
   const canonicalUrl = buildCanonicalUrl(getProjectHref(project.slug, locale));
   const homeCanonicalUrl = buildCanonicalUrl(homeHref);
   const accent = getProjectAccent(project.slug, project.category);
@@ -68,18 +82,35 @@ export default function ProjectCaseStudyView({
     ],
   };
 
+  const narrativeHeadings = project.markdownBody
+    ? extractMarkdownHeadings(project.markdownBody)
+        .filter((heading) => heading.level === 2)
+        .map((heading) => ({ id: heading.id, label: heading.text }))
+    : [
+        { id: 'overview', label: dict.projects.sections.overview },
+        { id: 'problem', label: dict.projects.sections.problem },
+      ];
+
   const sectionLinks = [
-    { id: 'overview', label: dict.projects.sections.overview },
-    { id: 'problem', label: dict.projects.sections.problem },
-    { id: 'architecture-overview', label: dict.projects.sections.architecture },
-    { id: 'decisions', label: dict.projects.sections.decisions },
-    { id: 'metrics', label: dict.projects.sections.metrics },
+    ...narrativeHeadings,
+    ...(project.architecture.length > 0 || project.diagramId
+      ? [{ id: 'architecture-overview', label: dict.projects.sections.architecture }]
+      : []),
+    ...(project.decisions.length > 0
+      ? [{ id: 'decisions', label: dict.projects.sections.decisions }]
+      : []),
+    ...(project.metrics.length > 0
+      ? [{ id: 'metrics', label: dict.projects.sections.metrics }]
+      : []),
   ];
+
+  const hasArchitectureSection =
+    project.architecture.length > 0 || Boolean(project.diagramId);
 
   return (
     <div className="flex min-h-screen flex-col">
       <LocaleHtmlLang locale={locale} />
-      <Navbar locale={locale} />
+      <Navbar locale={locale} alternateHref={alternateHref} />
 
       <main id="main-content" tabIndex={-1} className="flex-1 py-12 sm:py-16 focus:outline-none">
         <script
@@ -173,109 +204,130 @@ export default function ProjectCaseStudyView({
             closeLabel={dict.projects.closeLightboxLabel}
           />
 
-          <section
-            aria-label={dict.projects.resultsAria}
-            className="mt-10 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111114]"
-          >
-            <div className={`h-[2px] w-full bg-gradient-to-r ${accent.topAccentGradientClass}`} />
-            <div className={`grid grid-cols-2 gap-4 bg-gradient-to-br p-6 sm:grid-cols-4 ${accent.softWashClass}`}>
-              {project.metrics.map((metric) => (
-                <div key={metric.label}>
-                  <p className="font-mono text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
-                    {metric.value}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                    {metric.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+          {project.metrics.length > 0 && (
+            <section
+              aria-label={dict.projects.resultsAria}
+              className="mt-10 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111114]"
+            >
+              <div className={`h-[2px] w-full bg-gradient-to-r ${accent.topAccentGradientClass}`} />
+              <div className={`grid grid-cols-2 gap-4 bg-gradient-to-br p-6 sm:grid-cols-4 ${accent.softWashClass}`}>
+                {project.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <p className="font-mono text-2xl font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                      {metric.value}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      {metric.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="space-y-12 lg:col-span-8">
-              <section id="overview" className="scroll-mt-24">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {dict.projects.sections.overview}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-                  {project.overview}
-                </p>
-              </section>
-
-              <section id="problem" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {dict.projects.sections.problem}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-                  {project.problem}
-                </p>
-              </section>
-
-              <section
-                id="architecture-overview"
-                className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800"
-              >
-                <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {dict.projects.sections.architecture}
-                </h2>
-
-                <AnimatedProjectDiagram slug={project.slug} locale={locale} />
-
-                <ul className="mt-5 space-y-3 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-                  {project.architecture.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span
-                        className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${accent.bulletClass}`}
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section id="decisions" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {dict.projects.sections.decisions}
-                </h2>
-                <div className="mt-5 space-y-6">
-                  {project.decisions.map((decision) => (
-                    <div
-                      key={decision.title}
-                      className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#111114]"
-                    >
-                      <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-                        {decision.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                        {decision.rationale}
-                      </p>
-                    </div>
-                  ))}
+              {project.markdownBody ? (
+                <div id="overview" className="scroll-mt-24">
+                  <MarkdownRenderer content={project.markdownBody} locale={locale} />
                 </div>
-              </section>
+              ) : (
+                <>
+                  <section id="overview" className="scroll-mt-24">
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                      {dict.projects.sections.overview}
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+                      {project.overview}
+                    </p>
+                  </section>
 
-              <section id="metrics" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {dict.projects.sections.metrics}
-                </h2>
-                <div className="mt-5 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#111114]">
-                  {project.metrics.map((metric) => (
-                    <div
-                      key={metric.label}
-                      className="flex items-center justify-between gap-4 px-5 py-3.5"
-                    >
-                      <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                        {metric.label}
-                      </span>
-                      <span className="font-mono text-sm font-semibold text-zinc-950 tabular-nums dark:text-zinc-50">
-                        {metric.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </section>
+                  <section id="problem" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                      {dict.projects.sections.problem}
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+                      {project.problem}
+                    </p>
+                  </section>
+                </>
+              )}
+
+              {hasArchitectureSection && (
+                <section
+                  id="architecture-overview"
+                  className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800"
+                >
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                    {dict.projects.sections.architecture}
+                  </h2>
+
+                  <AnimatedProjectDiagram
+                    slug={project.diagramId ?? project.slug}
+                    locale={locale}
+                  />
+
+                  {project.architecture.length > 0 && (
+                    <ul className="mt-5 space-y-3 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+                      {project.architecture.map((point) => (
+                        <li key={point} className="flex gap-3">
+                          <span
+                            className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${accent.bulletClass}`}
+                            aria-hidden="true"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              )}
+
+              {project.decisions.length > 0 && (
+                <section id="decisions" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                    {dict.projects.sections.decisions}
+                  </h2>
+                  <div className="mt-5 space-y-6">
+                    {project.decisions.map((decision) => (
+                      <div
+                        key={decision.title}
+                        className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#111114]"
+                      >
+                        <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                          {decision.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                          {decision.rationale}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {project.metrics.length > 0 && (
+                <section id="metrics" className="scroll-mt-24 border-t border-zinc-200 pt-10 dark:border-zinc-800">
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                    {dict.projects.sections.metrics}
+                  </h2>
+                  <div className="mt-5 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#111114]">
+                    {project.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="flex items-center justify-between gap-4 px-5 py-3.5"
+                      >
+                        <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                          {metric.label}
+                        </span>
+                        <span className="font-mono text-sm font-semibold text-zinc-950 tabular-nums dark:text-zinc-50">
+                          {metric.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             <aside className="lg:col-span-4">
@@ -289,7 +341,7 @@ export default function ProjectCaseStudyView({
                       <li key={section.id}>
                         <a
                           href={`#${section.id}`}
-                          className={`block py-1 text-xs font-medium text-zinc-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50`}
+                          className="block py-1 text-xs font-medium text-zinc-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50"
                         >
                           {section.label}
                         </a>
