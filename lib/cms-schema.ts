@@ -1,4 +1,4 @@
-import matter from 'gray-matter';
+import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import type { Locale } from './i18n';
 
 export type CmsTemplateType = 'tutorial' | 'legal' | 'project' | 'page-section';
@@ -187,33 +187,64 @@ export function isSafeAssetOrExternalUrl(url: string): boolean {
   }
 }
 
+export function isCmsEnabled(
+  env: Record<string, string | undefined> = process.env
+): boolean {
+  const flag = env.ENABLE_CMS?.trim().toLowerCase();
+  if (flag === 'false' || flag === '0' || flag === 'off' || flag === 'no') {
+    return false;
+  }
+  return true;
+}
+
 export function parseMarkdownSafe(raw: string): {
   data: Record<string, unknown>;
   content: string;
 } {
-  const disabledEngine = () => {
-    throw new Error('Executable frontmatter engines are disabled for security.');
-  };
-
-  const parsed = matter(raw, {
-    engines: {
-      js: disabledEngine,
-      javascript: disabledEngine,
-      coffee: disabledEngine,
-    },
-  });
-
-  if (parsed.language && parsed.language !== 'yaml' && parsed.language !== 'json') {
-    throw new Error(`Unsupported frontmatter language "${parsed.language}". Use YAML.`);
+  const normalized = raw.replace(/\r\n/g, '\n');
+  if (!normalized.startsWith('---')) {
+    return { data: {}, content: raw };
   }
 
-  if (!parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) {
+  const emptyMatch = normalized.match(/^---([^\n]*)\n---(?:\n([\s\S]*))?$/);
+  const blockMatch = normalized.match(
+    /^---([^\n]*)\n([\s\S]*?)\n---(?:\n([\s\S]*))?$/
+  );
+  const match = emptyMatch ?? blockMatch;
+
+  if (!match) {
+    throw new Error('Unclosed YAML frontmatter delimiter (---).');
+  }
+
+  const langTag = match[1].trim().toLowerCase();
+  if (langTag === 'js' || langTag === 'javascript' || langTag === 'coffee') {
+    throw new Error('Executable frontmatter engines are disabled for security.');
+  }
+  if (langTag && langTag !== 'yaml' && langTag !== 'json') {
+    throw new Error(`Unsupported frontmatter language "${langTag}". Use YAML.`);
+  }
+
+  const matterText = emptyMatch ? '' : (match[2] ?? '');
+  const body = (emptyMatch ? match[2] : match[3]) ?? '';
+
+  if (!matterText.trim()) {
+    return { data: {}, content: body };
+  }
+
+  const parsedData =
+    langTag === 'json' ? JSON.parse(matterText) : parseYaml(matterText);
+
+  if (
+    !parsedData ||
+    typeof parsedData !== 'object' ||
+    Array.isArray(parsedData)
+  ) {
     throw new Error('Frontmatter must be a YAML key-value object.');
   }
 
   return {
-    data: parsed.data as Record<string, unknown>,
-    content: parsed.content,
+    data: parsedData as Record<string, unknown>,
+    content: body,
   };
 }
 
@@ -607,8 +638,15 @@ export function serializeCmsDocument(
   frontmatter: Record<string, unknown>,
   body: string
 ): string {
+  const cleanedEntries = Object.entries(frontmatter).filter(
+    ([, value]) => value !== undefined
+  );
+  const cleanedObject = Object.fromEntries(cleanedEntries);
+  const yamlBlock = stringifyYaml(cleanedObject, { lineWidth: 80 }).trimEnd();
   const normalizedBody = body.trim() ? `${body.trim()}\n` : '';
-  return matter.stringify(normalizedBody, frontmatter);
+  return normalizedBody
+    ? `---\n${yamlBlock}\n---\n\n${normalizedBody}`
+    : `---\n${yamlBlock}\n---\n`;
 }
 
 export interface MarkdownHeading {
