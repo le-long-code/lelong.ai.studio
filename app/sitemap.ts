@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { en: '/', fr: '/fr', changeFrequency: 'weekly', priority: 1.0 },
     { en: '/ai-studio', fr: '/fr/ai-studio', changeFrequency: 'weekly', priority: 0.9 },
     { en: '/ai-studio/agenda', fr: '/fr/ai-studio/agenda', changeFrequency: 'monthly', priority: 0.85 },
+    { en: '/ai-studio/linkedin-slides', fr: '/fr/ai-studio/linkedin-slides', changeFrequency: 'monthly', priority: 0.85 },
     { en: '/cv', fr: '/fr/cv', changeFrequency: 'monthly', priority: 0.9 },
     { en: '/cv-1page', fr: '/fr/cv-1page', changeFrequency: 'monthly', priority: 0.7 },
     { en: '/cv-1p2c', fr: '/fr/cv-1p2c', changeFrequency: 'monthly', priority: 0.7 },

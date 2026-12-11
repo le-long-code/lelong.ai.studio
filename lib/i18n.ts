@@ -548,6 +548,12 @@ export function getAgendaHref(locale: Locale): string {
   return locale === 'fr' ? '/fr/ai-studio/agenda' : '/ai-studio/agenda';
 }
 
+export function getLinkedInSlidesHref(locale: Locale): string {
+  return locale === 'fr'
+    ? '/fr/ai-studio/linkedin-slides'
+    : '/ai-studio/linkedin-slides';
+}
+
 export function getLegalNoticeHref(locale: Locale): string {
   return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
 }
@@ -570,6 +576,13 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
       cleanPath === '/fr/ai-studio/agenda'
     ) {
       return '/fr/ai-studio/agenda';
+    }
+    if (
+      cleanPath === '/ai-studio/linkedin-slides' ||
+      cleanPath === '/en/ai-studio/linkedin-slides' ||
+      cleanPath === '/fr/ai-studio/linkedin-slides'
+    ) {
+      return '/fr/ai-studio/linkedin-slides';
     }
     if (cleanPath === '/cv' || cleanPath === '/fr/cv' || cleanPath === '/en/cv') {
       return '/fr/cv';
@@ -625,6 +638,13 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
     cleanPath === '/en/ai-studio/agenda'
   ) {
     return '/ai-studio/agenda';
+  }
+  if (
+    cleanPath === '/fr/ai-studio/linkedin-slides' ||
+    cleanPath === '/ai-studio/linkedin-slides' ||
+    cleanPath === '/en/ai-studio/linkedin-slides'
+  ) {
+    return '/ai-studio/linkedin-slides';
   }
   if (cleanPath === '/fr/cv' || cleanPath === '/cv' || cleanPath === '/en/cv') {
     return '/cv';

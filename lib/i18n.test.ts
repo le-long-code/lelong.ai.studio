@@ -10,6 +10,7 @@ import {
   getCvHref,
   getDictionary,
   getHomeHref,
+  getLinkedInSlidesHref,
   getProjectHref,
   getTutorialHref,
   getTwoColCvHref,
@@ -103,6 +104,16 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(getAgendaHref('fr'), '/fr/ai-studio/agenda');
   assert.equal(getAlternateLocalePath('/ai-studio/agenda', 'fr'), '/fr/ai-studio/agenda');
   assert.equal(getAlternateLocalePath('/fr/ai-studio/agenda', 'en'), '/ai-studio/agenda');
+  assert.equal(getLinkedInSlidesHref('en'), '/ai-studio/linkedin-slides');
+  assert.equal(getLinkedInSlidesHref('fr'), '/fr/ai-studio/linkedin-slides');
+  assert.equal(
+    getAlternateLocalePath('/ai-studio/linkedin-slides', 'fr'),
+    '/fr/ai-studio/linkedin-slides'
+  );
+  assert.equal(
+    getAlternateLocalePath('/fr/ai-studio/linkedin-slides', 'en'),
+    '/ai-studio/linkedin-slides'
+  );
   assert.equal(getCvHref('en'), '/cv');
   assert.equal(getCvHref('fr'), '/fr/cv');
   assert.equal(getCompactCvHref('en'), '/cv-1page');

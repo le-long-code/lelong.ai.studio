@@ -9,6 +9,7 @@ import {
   Calendar,
   FileText,
   Layers,
+  Presentation,
   Search,
   X,
 } from 'lucide-react';
@@ -35,6 +36,8 @@ function getAppIcon(id: string) {
       return Calendar;
     case 'cv-studio':
       return FileText;
+    case 'linkedin-slides':
+      return Presentation;
     default:
       return Layers;
   }
@@ -261,7 +264,7 @@ export default function AiStudioWorkspace({ locale }: AiStudioWorkspaceProps) {
 
               <div
                 data-testid="live-studio-apps-grid"
-                className="grid grid-cols-1 gap-6 md:grid-cols-2"
+                className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
               >
                 {liveApps.map((app) => {
                   const accent = getStudioAccent(app.accentKey);

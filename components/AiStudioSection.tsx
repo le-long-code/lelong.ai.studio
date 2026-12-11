@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Calendar, FileText } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Calendar, FileText, Presentation } from 'lucide-react';
 import MotionReveal from '@/components/MotionReveal';
 import { getAiStudioCopy, getStudioApps } from '@/lib/ai-studio-apps';
 import { getAiStudioHref, type Locale } from '@/lib/i18n';
@@ -44,10 +44,15 @@ export default function AiStudioSection({ locale = 'en' }: AiStudioSectionProps)
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {liveApps.map((app, idx) => {
             const accent = getStudioAccent(app.accentKey);
-            const Icon = app.id === 'agenda' ? Calendar : FileText;
+            const Icon =
+              app.id === 'agenda'
+                ? Calendar
+                : app.id === 'linkedin-slides'
+                  ? Presentation
+                  : FileText;
 
             return (
               <MotionReveal key={app.id} inView delay={idx * 0.05}>

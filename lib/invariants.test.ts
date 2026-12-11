@@ -57,6 +57,11 @@ test('repository engineering contract and best-practices docs exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'docs', 'GOOGLE_AI_STUDIO_BEST_PRACTICES.md')));
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'docs', 'AI_STUDIO_AGENDA_APP_GUIDE.md')));
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'docs', 'HTML_CV_PDF_EXPORT.md')));
+  assert.ok(
+    fs.existsSync(
+      path.join(ROOT_DIR, 'docs', 'LINKEDIN_SLIDES_PDF_BUILDER_AND_BEST_PRACTICES.md')
+    )
+  );
 });
 
 test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', () => {
@@ -67,6 +72,8 @@ test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', (
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'ai-studio', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'agenda', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'ai-studio', 'linkedin-slides', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'linkedin-slides', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv-1page', 'page.tsx'),
@@ -144,6 +151,17 @@ test('Markdown tutorials parse cleanly and include paired EN/FR Docker deploymen
   assert.ok(frDocker, 'Expected French Docker deployment tutorial');
   assert.equal(enDocker.frontmatter.alternateSlug, frDocker.frontmatter.slug);
   assert.equal(frDocker.frontmatter.alternateSlug, enDocker.frontmatter.slug);
+
+  const enLinkedIn = enMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'linkedin-carousel-best-practices'
+  );
+  const frLinkedIn = frMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'bonnes-pratiques-carrousel-linkedin'
+  );
+  assert.ok(enLinkedIn, 'Expected English LinkedIn best-practices tutorial');
+  assert.ok(frLinkedIn, 'Expected French LinkedIn best-practices tutorial');
+  assert.equal(enLinkedIn.frontmatter.alternateSlug, frLinkedIn.frontmatter.slug);
+  assert.equal(frLinkedIn.frontmatter.alternateSlug, enLinkedIn.frontmatter.slug);
 });
 
 test('every bespoke and Markdown tutorial includes bilingual Useful Links with official websites, docs, and GitHub repos', () => {

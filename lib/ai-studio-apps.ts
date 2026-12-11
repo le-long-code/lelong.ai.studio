@@ -175,12 +175,43 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       },
     },
     {
+      id: 'linkedin-slides',
+      status: 'live',
+      statusLabel: 'Live WebApp',
+      category: 'documents',
+      categoryLabel: 'Documents & Dev',
+      index: '03',
+      title: 'LinkedIn Slides PDF Builder',
+      subtitle: 'Carousel deck studio with 4:5 PDF export & 210-char post hook preview',
+      description:
+        'Create crisp 4:5, 1:1, or 16:9 LinkedIn PDF carousels with proven weekly templates, live mobile readability checks, 210-char hook fold preview, and instant browser PDF export.',
+      href: '/ai-studio/linkedin-slides',
+      tutorialHref: '/tutorials/linkedin-carousel-best-practices',
+      tutorialLabel: 'LinkedIn Playbook',
+      storageBadge: 'IndexedDB · Multi-Page PDF',
+      accentKey: 'ai-studio-coaching',
+      blueprint: {
+        problem:
+          'Publishing consistently on LinkedIn requires turning technical notes into crisp mobile-readable PDF carousels without spending hours in heavy design software.',
+        capabilities: [
+          'Native 4:5 (1080×1350), 1:1, and 16:9 slide layouts across 7 carousel archetypes',
+          'Pure TypeScript multi-page PDF 1.4 export with invisible searchable text layer',
+          'Real-time 210-char "...see more" post hook preview & outbound-link warning',
+          'Multi-deck local library persisted in IndexedDB with JSON backup & templates',
+        ],
+        architecture:
+          'Pure deck rules & readability linter in lib/linkedin-slides.ts + PDF 1.4 binary builder in lib/linkedin-pdf.ts + IndexedDB store.',
+        storageOrModel: '100% Browser Storage (IndexedDB) + Client PDF 1.4',
+        contactTopic: 'LinkedIn Slides PDF Builder',
+      },
+    },
+    {
       id: 'meeting-notes-to-ics',
       status: 'proposed',
       statusLabel: 'Proposed WebApp',
       category: 'productivity',
       categoryLabel: 'Productivity',
-      index: '03',
+      index: '04',
       title: 'Meeting Notes to Action Items & .ics',
       subtitle: 'Extract decisions, owners, and calendar events directly into Agenda',
       description:
@@ -208,7 +239,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'Proposed WebApp',
       category: 'ai-engineering',
       categoryLabel: 'AI & Prompts',
-      index: '04',
+      index: '05',
       title: 'Prompt & JSON Schema Workbench',
       subtitle: 'Side-by-side system prompt testing, schema checks & prompt library',
       description:
@@ -236,7 +267,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'Proposed WebApp',
       category: 'ai-engineering',
       categoryLabel: 'AI & Prompts',
-      index: '05',
+      index: '06',
       title: 'RAG Chunking & Boundary Inspector',
       subtitle: 'Visual text splitter for tuning chunk size, overlap & retrieval',
       description:
@@ -264,7 +295,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'Proposed WebApp',
       category: 'freelance',
       categoryLabel: 'Freelance & Ops',
-      index: '06',
+      index: '07',
       title: 'Freelance TJM & Quote Studio',
       subtitle: 'Day-rate simulator, project scope builder & print-ready PDF quotes',
       description:
@@ -292,7 +323,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'Proposed WebApp',
       category: 'documents',
       categoryLabel: 'Documents & Dev',
-      index: '07',
+      index: '08',
       title: 'Architecture Decision (ADR) & Markdown Pad',
       subtitle: 'Live Markdown editor with ADR templates & clean ZIP export',
       description:
@@ -320,7 +351,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'Proposed WebApp',
       category: 'freelance',
       categoryLabel: 'Freelance & Ops',
-      index: '08',
+      index: '09',
       title: 'Bootcamp Lab Timer & Readiness Check',
       subtitle: 'Cohort workshop timer, sprint checkpoints & pre-flight audit',
       description:
@@ -407,12 +438,43 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       },
     },
     {
+      id: 'linkedin-slides',
+      status: 'live',
+      statusLabel: 'WebApp active',
+      category: 'documents',
+      categoryLabel: 'Documents & Dev',
+      index: '03',
+      title: 'Créateur de Slides PDF LinkedIn',
+      subtitle: 'Carrousels 4:5 prêts à publier, audit mobile & aperçu avant « voir plus »',
+      description:
+        'Concevez des carrousels PDF LinkedIn 4:5, 1:1 ou 16:9 avec modèles hebdomadaires, contrôle de lisibilité mobile, aperçu d’accroche 210 car. et export PDF dans le navigateur.',
+      href: '/fr/ai-studio/linkedin-slides',
+      tutorialHref: '/tutoriels/bonnes-pratiques-carrousel-linkedin',
+      tutorialLabel: 'Guide LinkedIn',
+      storageBadge: 'IndexedDB · PDF Multi-Pages',
+      accentKey: 'ai-studio-coaching',
+      blueprint: {
+        problem:
+          'Publier régulièrement sur LinkedIn demande de transformer vos notes techniques en carrousels PDF lisibles sur mobile sans passer des heures sur un outil de PAO.',
+        capabilities: [
+          'Formats natifs 4:5 (1080×1350), 1:1 et 16:9 sur 7 gabarits de slides',
+          'Export PDF 1.4 multi-pages pur TypeScript avec couche texte indexable',
+          'Aperçu temps réel avant « ...voir plus » (210 car.) et alerte lien sortant',
+          'Bibliothèque multi-carrousels en IndexedDB avec sauvegarde JSON',
+        ],
+        architecture:
+          'Moteur pur et audit de lisibilité dans lib/linkedin-slides.ts + assembleur PDF 1.4 dans lib/linkedin-pdf.ts + store IndexedDB.',
+        storageOrModel: 'Stockage 100 % navigateur (IndexedDB) + PDF 1.4 client',
+        contactTopic: 'Créateur de Slides PDF LinkedIn',
+      },
+    },
+    {
       id: 'meeting-notes-to-ics',
       status: 'proposed',
       statusLabel: 'WebApp proposée',
       category: 'productivity',
       categoryLabel: 'Productivité',
-      index: '03',
+      index: '04',
       title: 'Notes de réunion vers Actions & .ics',
       subtitle: 'Extraire décisions, responsables et créneaux directement vers l’Agenda',
       description:
@@ -440,7 +502,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'WebApp proposée',
       category: 'ai-engineering',
       categoryLabel: 'IA & Prompts',
-      index: '04',
+      index: '05',
       title: 'Atelier Prompts & Schémas JSON',
       subtitle: 'Test comparatif d’instructions système, schémas & bibliothèque locale',
       description:
@@ -468,7 +530,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'WebApp proposée',
       category: 'ai-engineering',
       categoryLabel: 'IA & Prompts',
-      index: '05',
+      index: '06',
       title: 'Inspecteur de découpage RAG',
       subtitle: 'Visualiseur de taille de chunks, recouvrement & frontières Markdown',
       description:
@@ -496,7 +558,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'WebApp proposée',
       category: 'freelance',
       categoryLabel: 'Freelance & Ops',
-      index: '06',
+      index: '07',
       title: 'Simulateur TJM & Studio Devis',
       subtitle: 'Calcul de TJM, chiffrage par sprints & devis PDF imprimables',
       description:
@@ -524,7 +586,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'WebApp proposée',
       category: 'documents',
       categoryLabel: 'Documents & Dev',
-      index: '07',
+      index: '08',
       title: 'Éditeur ADR & Notes d’Architecture',
       subtitle: 'Markdown temps réel avec modèles ADR & export ZIP instantané',
       description:
@@ -552,7 +614,7 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       statusLabel: 'WebApp proposée',
       category: 'freelance',
       categoryLabel: 'Freelance & Ops',
-      index: '08',
+      index: '09',
       title: 'Chrono Lab & Checklist Bootcamp',
       subtitle: 'Minuteur d’atelier, jalons de sprint & contrôle pré-vol',
       description:
