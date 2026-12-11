@@ -217,3 +217,20 @@ curl -fsS https://yourdomain.com/api/contact
 | Coolify deployment fails with port already allocated | Compose file uses `ports: - "3000:3000"` instead of `expose` | Point Coolify to `/docker-compose.coolify.yml` |
 | Container stays `unhealthy` or unreachable from proxy | `HOSTNAME` defaults to `127.0.0.1` instead of `0.0.0.0` | Keep `HOSTNAME: 0.0.0.0` and `PORT: 3000` in the `runner` environment |
 | `/cms` is still accessible in production | `ENABLE_CMS` is unset or `"true"` | Set `ENABLE_CMS=false` in Coolify environment variables and restart |
+
+## Useful Links
+
+Official websites, container documentation, and GitHub repositories referenced throughout this deployment guide:
+
+| Category | Resource | Link |
+| :--- | :--- | :--- |
+| Official Website | Docker | [docker.com](https://www.docker.com/) |
+| Official Documentation | Docker Multi-Stage Builds | [docs.docker.com — Multi-Stage Builds](https://docs.docker.com/build/building/multi-stage/) |
+| Official Documentation | Docker Compose Reference | [docs.docker.com — Compose](https://docs.docker.com/compose/) |
+| Official Website | Coolify Self-Hosting Platform | [coolify.io](https://coolify.io/) |
+| Official Documentation | Coolify Documentation | [coolify.io/docs](https://coolify.io/docs) |
+| Official Documentation | Next.js Self-Hosting & Standalone Output | [nextjs.org — Deploying](https://nextjs.org/docs/app/getting-started/deploying) |
+| GitHub Repository | `coollabsio/coolify` | [github.com/coollabsio/coolify](https://github.com/coollabsio/coolify) |
+| GitHub Repository | `docker/compose` | [github.com/docker/compose](https://github.com/docker/compose) |
+| GitHub Profile | LE Long (`le-long-code`) | [github.com/le-long-code](https://github.com/le-long-code) |
+

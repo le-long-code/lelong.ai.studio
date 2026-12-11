@@ -469,6 +469,393 @@ export const GMAIL_SMTP_GUIDE: Record<Locale, GmailSmtpGuideContent> = {
   },
 };
 
+export type UsefulLinkCategory =
+  | 'official-website'
+  | 'official-docs'
+  | 'github-repo';
+
+export interface TutorialUsefulLink {
+  label: string;
+  category: UsefulLinkCategory;
+  description: string;
+  url: string;
+}
+
+export interface TutorialUsefulLinksSection {
+  heading: string;
+  intro: string;
+  links: TutorialUsefulLink[];
+}
+
+export type BespokeTutorialSlug =
+  | 'google-ai-studio-best-practices'
+  | 'gmail-smtp'
+  | 'html-cv-to-pdf';
+
+export const USEFUL_LINK_CATEGORY_LABELS: Record<
+  Locale,
+  Record<UsefulLinkCategory, string>
+> = {
+  en: {
+    'official-website': 'Official Website',
+    'official-docs': 'Official Documentation',
+    'github-repo': 'GitHub Repository',
+  },
+  fr: {
+    'official-website': 'Site officiel',
+    'official-docs': 'Documentation officielle',
+    'github-repo': 'Dépôt GitHub',
+  },
+};
+
+export const TUTORIAL_USEFUL_LINKS: Record<
+  BespokeTutorialSlug,
+  Record<Locale, TutorialUsefulLinksSection>
+> = {
+  'google-ai-studio-best-practices': {
+    en: {
+      heading: '06. Useful Links',
+      intro:
+        'Official websites, documentation, ecosystem platforms, and GitHub repositories referenced in this playbook.',
+      links: [
+        {
+          label: 'Google AI Studio',
+          category: 'official-website',
+          description:
+            'Official Google AI Studio workspace for prototyping Gemini apps, managing prompts, and deploying full-stack projects.',
+          url: 'https://aistudio.google.com/',
+        },
+        {
+          label: 'Gemini API Documentation',
+          category: 'official-docs',
+          description:
+            'Official model reference, structured outputs, function calling, and @google/genai SDK guides.',
+          url: 'https://ai.google.dev/gemini-api/docs',
+        },
+        {
+          label: 'Next.js App Router Documentation',
+          category: 'official-docs',
+          description:
+            'Official framework documentation for Server Components, Route Handlers, Metadata API, and standalone builds.',
+          url: 'https://nextjs.org/docs',
+        },
+        {
+          label: 'F.R.A.I.S.E AI Studio Network',
+          category: 'official-website',
+          description:
+            'French-speaking Google AI Studio community ecosystem and architectural showcase.',
+          url: 'https://fraise.ai.studio',
+        },
+        {
+          label: 'Formations AI Studio Bootcamps',
+          category: 'official-website',
+          description:
+            'Hands-on AI agent engineering bootcamps and coaching curriculum.',
+          url: 'https://formations.ai.studio',
+        },
+        {
+          label: 'Google GenAI JS/TS SDK (googleapis/js-genai)',
+          category: 'github-repo',
+          description:
+            'Official TypeScript and JavaScript SDK source code, release notes, and examples on GitHub.',
+          url: 'https://github.com/googleapis/js-genai',
+        },
+        {
+          label: 'Next.js on GitHub (vercel/next.js)',
+          category: 'github-repo',
+          description:
+            'Official Next.js framework repository, issue tracker, and App Router examples.',
+          url: 'https://github.com/vercel/next.js',
+        },
+        {
+          label: 'LE Long on GitHub (le-long-code)',
+          category: 'github-repo',
+          description:
+            'Author GitHub profile featuring open-source AI Studio engineering tools and starter architectures.',
+          url: 'https://github.com/le-long-code',
+        },
+      ],
+    },
+    fr: {
+      heading: '06. Liens utiles',
+      intro:
+        'Sites officiels, documentations de référence, plateformes de l’écosystème et dépôts GitHub associés à ce guide.',
+      links: [
+        {
+          label: 'Google AI Studio',
+          category: 'official-website',
+          description:
+            'Environnement officiel Google AI Studio pour prototyper des applications Gemini et déployer des projets Full-Stack.',
+          url: 'https://aistudio.google.com/',
+        },
+        {
+          label: 'Documentation officielle API Gemini',
+          category: 'official-docs',
+          description:
+            'Référence des modèles Gemini, sorties structurées, appels de fonctions et guides du SDK @google/genai.',
+          url: 'https://ai.google.dev/gemini-api/docs',
+        },
+        {
+          label: 'Documentation officielle Next.js App Router',
+          category: 'official-docs',
+          description:
+            'Documentation officielle pour Server Components, Route Handlers, Metadata API et builds standalone.',
+          url: 'https://nextjs.org/docs',
+        },
+        {
+          label: 'Réseau F.R.A.I.S.E AI Studio',
+          category: 'official-website',
+          description:
+            'Écosystème francophone dédié à l’architecture et aux réalisations sous Google AI Studio.',
+          url: 'https://fraise.ai.studio',
+        },
+        {
+          label: 'Bootcamps Formations AI Studio',
+          category: 'official-website',
+          description:
+            'Programmes intensifs de formation et coaching en ingénierie d’agents IA.',
+          url: 'https://formations.ai.studio',
+        },
+        {
+          label: 'SDK Google GenAI JS/TS (googleapis/js-genai)',
+          category: 'github-repo',
+          description:
+            'Dépôt GitHub officiel du SDK TypeScript/JavaScript Google GenAI, notes de version et exemples.',
+          url: 'https://github.com/googleapis/js-genai',
+        },
+        {
+          label: 'Next.js sur GitHub (vercel/next.js)',
+          category: 'github-repo',
+          description:
+            'Dépôt officiel du framework Next.js, suivi des versions et exemples App Router.',
+          url: 'https://github.com/vercel/next.js',
+        },
+        {
+          label: 'LE Long sur GitHub (le-long-code)',
+          category: 'github-repo',
+          description:
+            'Profil GitHub de l’auteur regroupant outils d’ingénierie AI Studio et architectures de référence.',
+          url: 'https://github.com/le-long-code',
+        },
+      ],
+    },
+  },
+  'gmail-smtp': {
+    en: {
+      heading: '06. Useful Links',
+      intro:
+        'Official Google security consoles, SMTP documentation, and Nodemailer open-source repositories.',
+      links: [
+        {
+          label: 'Google Account Security',
+          category: 'official-website',
+          description:
+            'Official Google Account security dashboard to enable and verify 2-Step Verification.',
+          url: 'https://myaccount.google.com/security',
+        },
+        {
+          label: 'Google App Passwords Console',
+          category: 'official-website',
+          description:
+            'Direct official console for generating and revoking 16-character App Passwords.',
+          url: 'https://myaccount.google.com/apppasswords',
+        },
+        {
+          label: 'Google Help — Sign in with App Passwords',
+          category: 'official-docs',
+          description:
+            'Official Google support documentation covering eligibility, Workspace policies, and troubleshooting.',
+          url: 'https://support.google.com/accounts/answer/185833',
+        },
+        {
+          label: 'Nodemailer SMTP Documentation',
+          category: 'official-docs',
+          description:
+            'Official Nodemailer reference for SSL/TLS (465), STARTTLS (587), authentication, and transport pooling.',
+          url: 'https://nodemailer.com/smtp/',
+        },
+        {
+          label: 'Nodemailer on GitHub (nodemailer/nodemailer)',
+          category: 'github-repo',
+          description:
+            'Official Node.js mail transport repository, security advisories, and changelog.',
+          url: 'https://github.com/nodemailer/nodemailer',
+        },
+        {
+          label: 'LE Long on GitHub (le-long-code)',
+          category: 'github-repo',
+          description:
+            'Author GitHub profile with full-stack Next.js and server-side integration patterns.',
+          url: 'https://github.com/le-long-code',
+        },
+      ],
+    },
+    fr: {
+      heading: '06. Liens utiles',
+      intro:
+        'Consoles de sécurité officielles Google, documentations SMTP et dépôts GitHub de référence.',
+      links: [
+        {
+          label: 'Sécurité du compte Google',
+          category: 'official-website',
+          description:
+            'Tableau de bord officiel Google pour activer et vérifier la validation en deux étapes.',
+          url: 'https://myaccount.google.com/security',
+        },
+        {
+          label: 'Console Mots de passe d’application Google',
+          category: 'official-website',
+          description:
+            'Accès direct officiel pour créer ou révoquer des mots de passe d’application à 16 caractères.',
+          url: 'https://myaccount.google.com/apppasswords',
+        },
+        {
+          label: 'Aide Google — Mots de passe d’application',
+          category: 'official-docs',
+          description:
+            'Documentation officielle Google sur les prérequis, Google Workspace et le dépannage.',
+          url: 'https://support.google.com/accounts/answer/185833',
+        },
+        {
+          label: 'Documentation officielle Nodemailer SMTP',
+          category: 'official-docs',
+          description:
+            'Référence officielle Nodemailer pour SSL/TLS (465), STARTTLS (587) et l’authentification serveur.',
+          url: 'https://nodemailer.com/smtp/',
+        },
+        {
+          label: 'Nodemailer sur GitHub (nodemailer/nodemailer)',
+          category: 'github-repo',
+          description:
+            'Dépôt GitHub officiel de Nodemailer, correctifs de sécurité et notes de version.',
+          url: 'https://github.com/nodemailer/nodemailer',
+        },
+        {
+          label: 'LE Long sur GitHub (le-long-code)',
+          category: 'github-repo',
+          description:
+            'Profil GitHub de l’auteur présentant des architectures Next.js et intégrations serveur sécurisées.',
+          url: 'https://github.com/le-long-code',
+        },
+      ],
+    },
+  },
+  'html-cv-to-pdf': {
+    en: {
+      heading: '06. Useful Links',
+      intro:
+        'Official CSS Paged Media specifications, MDN print references, Next.js docs, and open-source repositories.',
+      links: [
+        {
+          label: 'MDN Web Docs — CSS @page Rule',
+          category: 'official-docs',
+          description:
+            'Official reference for page size (A4/Letter), margins, and print pagination rules.',
+          url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/@page',
+        },
+        {
+          label: 'MDN Web Docs — Printing & @media print',
+          category: 'official-docs',
+          description:
+            'Official browser guide for print stylesheets, page breaks, and hiding screen-only controls.',
+          url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing',
+        },
+        {
+          label: 'W3C CSS Paged Media Module Level 3',
+          category: 'official-docs',
+          description:
+            'Official W3C technical specification governing page boxes, margins, and print layout.',
+          url: 'https://www.w3.org/TR/css-page-3/',
+        },
+        {
+          label: 'Next.js Official Website',
+          category: 'official-website',
+          description:
+            'Official Next.js platform powering the server-rendered CV and print routes.',
+          url: 'https://nextjs.org/',
+        },
+        {
+          label: 'Next.js Font Optimization (next/font)',
+          category: 'official-docs',
+          description:
+            'Official Next.js guide for self-hosted web fonts embedded cleanly in printed PDFs.',
+          url: 'https://nextjs.org/docs/app/getting-started/fonts',
+        },
+        {
+          label: 'Next.js on GitHub (vercel/next.js)',
+          category: 'github-repo',
+          description:
+            'Official Next.js source repository and App Router rendering architecture.',
+          url: 'https://github.com/vercel/next.js',
+        },
+        {
+          label: 'LE Long on GitHub (le-long-code)',
+          category: 'github-repo',
+          description:
+            'Author GitHub profile featuring ATS-friendly CV templates and web engineering repositories.',
+          url: 'https://github.com/le-long-code',
+        },
+      ],
+    },
+    fr: {
+      heading: '06. Liens utiles',
+      intro:
+        'Spécifications officielles CSS Paged Media, références d’impression MDN, documentation Next.js et dépôts GitHub.',
+      links: [
+        {
+          label: 'MDN Web Docs — Règle CSS @page',
+          category: 'official-docs',
+          description:
+            'Documentation officielle sur le format de page (A4/Letter), les marges et la pagination d’impression.',
+          url: 'https://developer.mozilla.org/fr/docs/Web/CSS/@page',
+        },
+        {
+          label: 'MDN Web Docs — Impression & @media print',
+          category: 'official-docs',
+          description:
+            'Guide officiel pour les feuilles de style d’impression, sauts de page et masquage des boutons écran.',
+          url: 'https://developer.mozilla.org/fr/docs/Web/CSS/CSS_media_queries/Printing',
+        },
+        {
+          label: 'W3C CSS Paged Media Module Level 3',
+          category: 'official-docs',
+          description:
+            'Spécification technique officielle du W3C pour la mise en page paginée et l’export PDF.',
+          url: 'https://www.w3.org/TR/css-page-3/',
+        },
+        {
+          label: 'Site officiel Next.js',
+          category: 'official-website',
+          description:
+            'Site officiel de Next.js qui propulse les pages CV et l’impression native.',
+          url: 'https://nextjs.org/',
+        },
+        {
+          label: 'Optimisation des polices Next.js (next/font)',
+          category: 'official-docs',
+          description:
+            'Documentation officielle Next.js sur les polices auto-hébergées intégrées aux PDF générés.',
+          url: 'https://nextjs.org/docs/app/getting-started/fonts',
+        },
+        {
+          label: 'Next.js sur GitHub (vercel/next.js)',
+          category: 'github-repo',
+          description:
+            'Dépôt GitHub officiel du framework Next.js et de l’architecture App Router.',
+          url: 'https://github.com/vercel/next.js',
+        },
+        {
+          label: 'LE Long sur GitHub (le-long-code)',
+          category: 'github-repo',
+          description:
+            'Profil GitHub de l’auteur avec modèles de CV compatibles ATS et projets d’ingénierie web.',
+          url: 'https://github.com/le-long-code',
+        },
+      ],
+    },
+  },
+};
+
 export function getTutorials(locale: Locale): TutorialSummary[] {
   return TUTORIALS_BY_LOCALE[locale];
 }
@@ -476,3 +863,18 @@ export function getTutorials(locale: Locale): TutorialSummary[] {
 export function getGmailSmtpGuide(locale: Locale): GmailSmtpGuideContent {
   return GMAIL_SMTP_GUIDE[locale];
 }
+
+export function getTutorialUsefulLinks(
+  slug: BespokeTutorialSlug,
+  locale: Locale
+): TutorialUsefulLinksSection {
+  return TUTORIAL_USEFUL_LINKS[slug][locale];
+}
+
+export function getUsefulLinkCategoryLabel(
+  category: UsefulLinkCategory,
+  locale: Locale
+): string {
+  return USEFUL_LINK_CATEGORY_LABELS[locale][category];
+}
+

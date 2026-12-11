@@ -12,8 +12,10 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CopyCodeBlock from '@/components/CopyCodeBlock';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
+import TutorialUsefulLinks from '@/components/TutorialUsefulLinks';
 import { getDictionary, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
 import { getAiStudioBestPracticesGuide } from '@/lib/ai-studio-guide';
+import { getTutorialUsefulLinks } from '@/lib/tutorials';
 import { buildCanonicalUrl } from '@/lib/site';
 
 interface AiStudioGuideViewProps {
@@ -23,6 +25,7 @@ interface AiStudioGuideViewProps {
 export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
   const dict = getDictionary(locale);
   const guide = getAiStudioBestPracticesGuide(locale);
+  const usefulLinks = getTutorialUsefulLinks('google-ai-studio-best-practices', locale);
   const homeHref = getHomeHref(locale);
   const canonicalUrl = buildCanonicalUrl(
     getTutorialHref('google-ai-studio-best-practices', locale)
@@ -75,6 +78,7 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
     { id: 'team-matrix', label: guide.sections.teamMatrix.heading },
     { id: 'agile-steps', label: guide.sections.agileSteps.heading },
     { id: 'prompt-template', label: guide.sections.promptTemplate.heading },
+    { id: 'useful-links', label: usefulLinks.heading },
   ];
 
   return (
@@ -325,6 +329,8 @@ export default function AiStudioGuideView({ locale }: AiStudioGuideViewProps) {
                   />
                 </div>
               </section>
+
+              <TutorialUsefulLinks section={usefulLinks} locale={locale} />
             </div>
 
             <aside className="lg:col-span-4">

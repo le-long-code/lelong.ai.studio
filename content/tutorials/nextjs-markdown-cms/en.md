@@ -71,3 +71,17 @@ published: true
 | 4. Commit | Upload `cms-bundle.json` to apply diffs to `content/` | Git / repository files |
 
 Safe rendering is enforced with `react-markdown` and `remark-gfm`—never raw HTML injection—and executable frontmatter engines (`---js`) are disabled at parse time.
+
+## Useful Links
+
+Official websites, reference documentation, and open-source repositories used in this architecture:
+
+| Category | Resource | Link |
+| :--- | :--- | :--- |
+| Official Website | Next.js Framework | [nextjs.org](https://nextjs.org/) |
+| Official Documentation | Next.js App Router Documentation | [nextjs.org/docs/app](https://nextjs.org/docs/app) |
+| Official Documentation | MDN IndexedDB API Reference | [developer.mozilla.org — IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) |
+| GitHub Repository | `remarkjs/react-markdown` | [github.com/remarkjs/react-markdown](https://github.com/remarkjs/react-markdown) |
+| GitHub Repository | `eemeli/yaml` (YAML Parser & Serializer) | [github.com/eemeli/yaml](https://github.com/eemeli/yaml) |
+| GitHub Profile | LE Long (`le-long-code`) | [github.com/le-long-code](https://github.com/le-long-code) |
+

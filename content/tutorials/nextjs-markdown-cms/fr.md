@@ -71,3 +71,17 @@ published: true
 | 4. Commit | Importer `cms-bundle.json` pour appliquer le diff dans `content/` | Dépôt Git |
 
 Le rendu Markdown passe exclusivement par `react-markdown` et `remark-gfm` sans injection HTML brute, et les moteurs exécutables (`---js`) sont désactivés dès le parsing.
+
+## Liens utiles
+
+Sites officiels, documentations de référence et dépôts GitHub utilisés dans cette architecture :
+
+| Catégorie | Ressource | Lien |
+| :--- | :--- | :--- |
+| Site officiel | Framework Next.js | [nextjs.org](https://nextjs.org/) |
+| Documentation officielle | Documentation Next.js App Router | [nextjs.org/docs/app](https://nextjs.org/docs/app) |
+| Documentation officielle | Référence MDN API IndexedDB | [developer.mozilla.org — IndexedDB](https://developer.mozilla.org/fr/docs/Web/API/IndexedDB_API) |
+| Dépôt GitHub | `remarkjs/react-markdown` | [github.com/remarkjs/react-markdown](https://github.com/remarkjs/react-markdown) |
+| Dépôt GitHub | `eemeli/yaml` (Parseur & Sérialiseur YAML) | [github.com/eemeli/yaml](https://github.com/eemeli/yaml) |
+| Profil GitHub | LE Long (`le-long-code`) | [github.com/le-long-code](https://github.com/le-long-code) |
+

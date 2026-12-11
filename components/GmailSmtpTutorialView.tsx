@@ -4,8 +4,9 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CopyCodeBlock from '@/components/CopyCodeBlock';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
+import TutorialUsefulLinks from '@/components/TutorialUsefulLinks';
 import { getDictionary, getHomeHref, getTutorialHref, type Locale } from '@/lib/i18n';
-import { getGmailSmtpGuide } from '@/lib/tutorials';
+import { getGmailSmtpGuide, getTutorialUsefulLinks } from '@/lib/tutorials';
 import { buildCanonicalUrl } from '@/lib/site';
 
 const ENV_SNIPPET = `GMAIL_SMTP_USER="your.email@gmail.com"
@@ -43,6 +44,7 @@ interface GmailSmtpTutorialViewProps {
 export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewProps) {
   const dict = getDictionary(locale);
   const guide = getGmailSmtpGuide(locale);
+  const usefulLinks = getTutorialUsefulLinks('gmail-smtp', locale);
   const homeHref = getHomeHref(locale);
   const canonicalUrl = buildCanonicalUrl(getTutorialHref('gmail-smtp', locale));
 
@@ -93,6 +95,7 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
     { id: 'step-3', label: guide.steps.step3.heading },
     { id: 'step-4', label: guide.steps.step4.heading },
     { id: 'step-5', label: guide.steps.step5.heading },
+    { id: 'useful-links', label: usefulLinks.heading },
   ];
 
   return (
@@ -318,6 +321,8 @@ export default function GmailSmtpTutorialView({ locale }: GmailSmtpTutorialViewP
                   ))}
                 </div>
               </section>
+
+              <TutorialUsefulLinks section={usefulLinks} locale={locale} />
             </div>
 
             <aside className="lg:col-span-4">

@@ -11,6 +11,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CopyCodeBlock from '@/components/CopyCodeBlock';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
+import TutorialUsefulLinks from '@/components/TutorialUsefulLinks';
 import {
   getCvHref,
   getDictionary,
@@ -19,6 +20,7 @@ import {
   type Locale,
 } from '@/lib/i18n';
 import { getCvPdfGuide } from '@/lib/cv-pdf-guide';
+import { getTutorialUsefulLinks } from '@/lib/tutorials';
 import { buildCanonicalUrl } from '@/lib/site';
 
 interface CvPdfGuideViewProps {
@@ -28,6 +30,7 @@ interface CvPdfGuideViewProps {
 export default function CvPdfGuideView({ locale }: CvPdfGuideViewProps) {
   const dict = getDictionary(locale);
   const guide = getCvPdfGuide(locale);
+  const usefulLinks = getTutorialUsefulLinks('html-cv-to-pdf', locale);
   const homeHref = getHomeHref(locale);
   const cvHref = getCvHref(locale);
   const canonicalUrl = buildCanonicalUrl(
@@ -81,6 +84,7 @@ export default function CvPdfGuideView({ locale }: CvPdfGuideViewProps) {
     { id: 'print-trigger', label: guide.sections.printTrigger.heading },
     { id: 'ats-checklist', label: guide.sections.atsChecklist.heading },
     { id: 'troubleshooting', label: guide.sections.troubleshooting.heading },
+    { id: 'useful-links', label: usefulLinks.heading },
   ];
 
   return (
@@ -314,6 +318,8 @@ export default function CvPdfGuideView({ locale }: CvPdfGuideViewProps) {
                   ))}
                 </div>
               </section>
+
+              <TutorialUsefulLinks section={usefulLinks} locale={locale} />
             </div>
 
             <aside className="lg:col-span-4">

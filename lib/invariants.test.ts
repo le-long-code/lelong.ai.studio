@@ -7,7 +7,11 @@ import {
   collectSourceFiles,
   findForbiddenPublicSecretsInCode,
 } from './invariants';
-import { getTutorials } from './tutorials';
+import {
+  getTutorials,
+  getTutorialUsefulLinks,
+  type BespokeTutorialSlug,
+} from './tutorials';
 import { getMarkdownTutorials, loadCmsDocumentsFromDir } from './content-loader';
 
 const ROOT_DIR = process.cwd();
@@ -125,5 +129,38 @@ test('Markdown tutorials parse cleanly and include paired EN/FR Docker deploymen
   assert.equal(enDocker.frontmatter.alternateSlug, frDocker.frontmatter.slug);
   assert.equal(frDocker.frontmatter.alternateSlug, enDocker.frontmatter.slug);
 });
+
+test('every bespoke and Markdown tutorial includes bilingual Useful Links with official websites, docs, and GitHub repos', () => {
+  const bespokeSlugs: BespokeTutorialSlug[] = [
+    'google-ai-studio-best-practices',
+    'gmail-smtp',
+    'html-cv-to-pdf',
+  ];
+
+  for (const slug of bespokeSlugs) {
+    for (const locale of ['en', 'fr'] as const) {
+      const section = getTutorialUsefulLinks(slug, locale);
+      assert.ok(section.links.length >= 4, `Expected >=4 useful links for ${slug} (${locale})`);
+      const categories = new Set(section.links.map((item) => item.category));
+      assert.ok(categories.has('official-website'), `Missing official-website link in ${slug} (${locale})`);
+      assert.ok(categories.has('official-docs'), `Missing official-docs link in ${slug} (${locale})`);
+      assert.ok(categories.has('github-repo'), `Missing github-repo link in ${slug} (${locale})`);
+      for (const link of section.links) {
+        assert.ok(link.url.startsWith('https://'), `Non-https link in ${slug}: ${link.url}`);
+      }
+    }
+  }
+
+  for (const doc of getMarkdownTutorials('en')) {
+    assert.ok(doc.body.includes('## Useful Links'), `Missing ## Useful Links in EN ${doc.frontmatter.slug}`);
+    assert.ok(doc.body.includes('https://github.com/'), `Missing GitHub link in EN ${doc.frontmatter.slug}`);
+  }
+
+  for (const doc of getMarkdownTutorials('fr')) {
+    assert.ok(doc.body.includes('## Liens utiles'), `Missing ## Liens utiles in FR ${doc.frontmatter.slug}`);
+    assert.ok(doc.body.includes('https://github.com/'), `Missing GitHub link in FR ${doc.frontmatter.slug}`);
+  }
+});
+
 
 
