@@ -78,7 +78,7 @@ if (event.allDay) {
 
 Pour construire une application interactive multi-vues de qualité production dans Google AI Studio :
 
-1. **Ancrer les invariants dès le Sprint 0** : précisez la stack (`Next.js 15+ App Router`, `Tailwind v4`, contraste clair/sombre, `lucide-react`) et la parité bilingue (`/agenda` ↔ `/fr/agenda`) avant de générer du code.
+1. **Ancrer les invariants dès le Sprint 0** : précisez la stack (`Next.js 15+ App Router`, `Tailwind v4`, contraste clair/sombre, `lucide-react`) et la parité bilingue (`/ai-studio/agenda` ↔ `/fr/ai-studio/agenda`) avant de générer du code.
 2. **Couvrir les modules purs avec `node:test`** : testez les récurrences (notamment les fins de mois comme le 31 janvier ramené au 28 février), l’échappement `.ics` aller-retour et la déduplication via `npx --yes tsx --test`.
 3. **Privilégier le HTML natif accessible** : utilisez `<button>`, `<input>` avec `<label>`, `<select>` et des modales `role="dialog"` fermables avec `Échap`. Évitez les `<div>` cliquables.
 4. **Soigner le rendu Desktop (`1440px`) et Mobile (`390px`)** : sur mobile, la vue Mois affiche des repères colorés compacts et un panneau **Événements du jour sélectionné** juste sous la grille pour rester 100 % exploitable sans défilement horizontal.
@@ -103,7 +103,7 @@ Plutôt qu’un découpage horizontal risqué, livrez **5 tranches verticales co
 [Une tranche verticale précise, ex. : « Ajouter l’aperçu d’import .ics/.json avec modes Fusionner et Remplacer. »]
 
 ### Checklists des rôles d’experts (exécution directe)
-- Architecte : Garder le parsing et la fusion purs dans lib/agenda.ts ; préserver la parité /agenda <-> /fr/agenda.
+- Architecte : Garder le parsing et la fusion purs dans lib/agenda.ts ; préserver la parité /ai-studio/agenda <-> /fr/ai-studio/agenda.
 - Frontend & A11y : Utiliser boutons/labels natifs, tabular-nums, contraste clair/sombre et mise en page mobile 390px.
 - Stockage & Sécurité : Rejeter proprement les fichiers invalides avec alerte claire ; préserver le repli IndexedDB -> localStorage.
 - QA : Ajouter des tests node:test dans lib/agenda.test.ts, exécuter npm run verify et contrôler le rendu navigateur.
@@ -126,7 +126,7 @@ npm test
 npm run verify
 ```
 
-Contrôlez ensuite `/agenda` et `/fr/agenda` en rendu réel sur ordinateur (`1440x900`) et mobile (`390x844`) :
+Contrôlez ensuite `/ai-studio/agenda` et `/fr/ai-studio/agenda` en rendu réel sur ordinateur (`1440x900`) et mobile (`390x844`) :
 1. Vérifiez l’affichage des événements de démonstration en vues **Mois**, **Semaine** et **Jour**.
 2. Créez un événement récurrent, rechargez la page et confirmez sa persistance locale.
 3. Exportez en `.ics` et `.json`, videz l’agenda, réimportez le fichier exporté et vérifiez la restauration complète sans erreur console.

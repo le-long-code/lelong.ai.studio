@@ -78,7 +78,7 @@ if (event.allDay) {
 
 When building multi-view interactive apps in Google AI Studio, follow these five guardrails:
 
-1. **Anchor project invariants in Sprint 0**: Tell AI Studio your framework (`Next.js 15+ App Router`), styling rules (`Tailwind v4`, dark/light parity, `lucide-react`), and bilingual routing (`EN /agenda` ↔ `FR /fr/agenda`) before requesting feature code.
+1. **Anchor project invariants in Sprint 0**: Tell AI Studio your framework (`Next.js 15+ App Router`), styling rules (`Tailwind v4`, dark/light parity, `lucide-react`), and bilingual routing (`EN /ai-studio/agenda` ↔ `FR /fr/ai-studio/agenda`) before requesting feature code.
 2. **Write `node:test` unit tests alongside pure modules**: Test recurrence clamping (e.g., January 31 monthly recurrence clamping to February 28), `.ics` round-trip escaping, and merge/replace deduplication via `npx --yes tsx --test`.
 3. **Enforce accessible native HTML**: Always use `<button>`, `<input>` with `<label>`, `<select>`, and `role="dialog"` modals with `Escape` support. Never make clickable `<div>` elements—automated accessibility tools and keyboard users rely on real semantic roles.
 4. **Design for both `1440px` desktop and `390px` mobile**: On mobile Month view, render compact event indicators inside day cells and place a **Selected Day** event list directly below the grid so every event stays readable and tappable without horizontal overflow.
@@ -103,7 +103,7 @@ Instead of horizontal layers ("all backend first, all UI last"), ship **vertical
 [Describe one vertical slice, e.g., "Add .ics and JSON import preview with Merge and Replace modes."]
 
 ### Expert Verification Lenses (Execute Directly — No Roleplay)
-- Architect: Keep parsing and merge deduplication pure in lib/agenda.ts; preserve /agenda <-> /fr/agenda parity.
+- Architect: Keep parsing and merge deduplication pure in lib/agenda.ts; preserve /ai-studio/agenda <-> /fr/ai-studio/agenda parity.
 - Frontend & A11y: Use native buttons/labels, tabular-nums counters, dark/light Tailwind v4 classes, and 390px mobile responsiveness.
 - Storage & Security: Validate uploaded files safely with inline error alerts; keep IndexedDB -> localStorage fallback intact.
 - QA: Add node:test assertions in lib/agenda.test.ts, run npm run verify, and check live browser rendering.
@@ -126,7 +126,7 @@ npm test
 npm run verify
 ```
 
-Then verify the live rendered application at `/agenda` and `/fr/agenda` in both desktop (`1440x900`) and mobile (`390x844`) viewports:
+Then verify the live rendered application at `/ai-studio/agenda` and `/fr/ai-studio/agenda` in both desktop (`1440x900`) and mobile (`390x844`) viewports:
 1. Confirm seeded events render in **Month**, **Week**, and **Day** views.
 2. Create a recurring event, reload the page, and confirm it persists in browser storage.
 3. Export `.ics` and `.json`, clear all events, re-import the exported file, and verify all events return intact with zero console errors.

@@ -67,8 +67,6 @@ test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', (
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'ai-studio', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'agenda', 'page.tsx'),
-    path.join(ROOT_DIR, 'app', 'agenda', 'page.tsx'),
-    path.join(ROOT_DIR, 'app', 'fr', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv-1page', 'page.tsx'),
@@ -86,6 +84,17 @@ test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', (
   for (const routeFile of requiredRoutes) {
     assert.ok(fs.existsSync(routeFile), `Missing required route: ${routeFile}`);
   }
+
+  assert.equal(
+    fs.existsSync(path.join(ROOT_DIR, 'app', 'agenda', 'page.tsx')),
+    false,
+    'Legacy /agenda route should remain removed'
+  );
+  assert.equal(
+    fs.existsSync(path.join(ROOT_DIR, 'app', 'fr', 'agenda', 'page.tsx')),
+    false,
+    'Legacy /fr/agenda route should remain removed'
+  );
 });
 
 test('Docker local and Coolify deployment configurations and health route exist without secret leaks', () => {

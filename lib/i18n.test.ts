@@ -103,8 +103,6 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(getAgendaHref('fr'), '/fr/ai-studio/agenda');
   assert.equal(getAlternateLocalePath('/ai-studio/agenda', 'fr'), '/fr/ai-studio/agenda');
   assert.equal(getAlternateLocalePath('/fr/ai-studio/agenda', 'en'), '/ai-studio/agenda');
-  assert.equal(getAlternateLocalePath('/agenda', 'fr'), '/fr/ai-studio/agenda');
-  assert.equal(getAlternateLocalePath('/fr/agenda', 'en'), '/ai-studio/agenda');
   assert.equal(getCvHref('en'), '/cv');
   assert.equal(getCvHref('fr'), '/fr/cv');
   assert.equal(getCompactCvHref('en'), '/cv-1page');

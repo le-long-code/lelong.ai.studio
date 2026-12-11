@@ -1,6 +1,6 @@
 # Building a Browser-Backed Agenda App with Google AI Studio (Best Practices & Agile Guide)
 
-This engineering reference documents the architecture, prompt strategy, data interchange format, and agile verification loop used to build the **Browser-Backed Agenda Web Application** (`/agenda` and `/fr/agenda`) inside **Google AI Studio**.
+This engineering reference documents the architecture, prompt strategy, data interchange format, and agile verification loop used to build the **Browser-Backed Agenda Web Application** (`/ai-studio/agenda` and `/fr/ai-studio/agenda`) inside **Google AI Studio**.
 
 ---
 
@@ -29,7 +29,7 @@ For personal productivity tools, schedule viewers, and privacy-first web apps, s
                                 │ clean async CRUD snapshots
 ┌───────────────────────────────┴─────────────────────────────────────────┐
 │                    Layer 3: Next.js App Router UI                       │
-│  app/agenda/page.tsx & app/fr/agenda/page.tsx                           │
+│  app/ai-studio/agenda/page.tsx & app/fr/ai-studio/agenda/page.tsx       │
 │  • Server Component shells with SEO alternates & bilingual copy         │
 │  • Client Workspace: Toolbar, Sidebar, Month/Week/Day Views, Modals     │
 └─────────────────────────────────────────────────────────────────────────┘
@@ -71,7 +71,7 @@ Building a full interactive application in a single vague prompt often creates t
 ### Sprint Cadence
 
 1. **Sprint 1 — Domain Engine & Interchange + Unit Tests**: Define types, validation, recurrence expansion, `.ics` serializer/parser, JSON backup parser, and deterministic seed generator. Verify with `tsx --test lib/agenda.test.ts`.
-2. **Sprint 2 — Browser Storage Adapter & Bilingual Routing**: Build the IndexedDB + `localStorage` fallback adapter, register `/agenda` ↔ `/fr/agenda` in `lib/i18n.ts` and `app/sitemap.ts`, and test route symmetry.
+2. **Sprint 2 — Browser Storage Adapter & Bilingual Routing**: Build the IndexedDB + `localStorage` fallback adapter, register `/ai-studio/agenda` ↔ `/fr/ai-studio/agenda` in `lib/i18n.ts` and `app/sitemap.ts`, and test route symmetry.
 3. **Sprint 3 — Calendar Views & Event Editor**: Build Month, Week, and Day views plus the accessible Event Editor modal with inline validation and dark/light theme parity.
 4. **Sprint 4 — Import/Export Workflows & Browser Reminders**: Wire `.ics`/`.json` downloads, drag-and-drop file preview, merge/replace import execution, and opt-in browser notifications with in-page banner fallback.
 5. **Sprint 5 — Documentation, Invariants & Live Browser Verification**: Publish EN/FR documentation, run `npm run verify` (`test`, `typecheck`, `lint`, `build`), and inspect desktop (`1440x900`) and mobile (`390x844`) views in headless Chromium.

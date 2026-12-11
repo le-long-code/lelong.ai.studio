@@ -567,10 +567,7 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
     if (
       cleanPath === '/ai-studio/agenda' ||
       cleanPath === '/en/ai-studio/agenda' ||
-      cleanPath === '/fr/ai-studio/agenda' ||
-      cleanPath === '/agenda' ||
-      cleanPath === '/en/agenda' ||
-      cleanPath === '/fr/agenda'
+      cleanPath === '/fr/ai-studio/agenda'
     ) {
       return '/fr/ai-studio/agenda';
     }
@@ -625,10 +622,7 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
   if (
     cleanPath === '/fr/ai-studio/agenda' ||
     cleanPath === '/ai-studio/agenda' ||
-    cleanPath === '/en/ai-studio/agenda' ||
-    cleanPath === '/fr/agenda' ||
-    cleanPath === '/agenda' ||
-    cleanPath === '/en/agenda'
+    cleanPath === '/en/ai-studio/agenda'
   ) {
     return '/ai-studio/agenda';
   }
