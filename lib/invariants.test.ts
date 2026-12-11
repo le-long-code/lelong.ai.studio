@@ -55,13 +55,16 @@ test('every tutorial slug has matching English, French, and legacy docs routes',
 test('repository engineering contract and best-practices docs exist', () => {
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'AGENTS.md')));
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'docs', 'GOOGLE_AI_STUDIO_BEST_PRACTICES.md')));
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'docs', 'AI_STUDIO_AGENDA_APP_GUIDE.md')));
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'docs', 'HTML_CV_PDF_EXPORT.md')));
 });
 
-test('bilingual CV, legal routes and SEO sitemap/robots routes exist', () => {
+test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', () => {
   const requiredRoutes = [
     path.join(ROOT_DIR, 'app', 'sitemap.ts'),
     path.join(ROOT_DIR, 'app', 'robots.ts'),
+    path.join(ROOT_DIR, 'app', 'agenda', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'fr', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv-1page', 'page.tsx'),

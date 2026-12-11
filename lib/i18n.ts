@@ -125,6 +125,8 @@ export interface SiteDictionary {
   };
   footer: {
     portfolioLabel: string;
+    agendaLabel: string;
+    agendaHref: string;
     cvLabel: string;
     cvHref: string;
     coverLetterLabel: string;
@@ -296,6 +298,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     footer: {
       portfolioLabel: 'Portfolio',
+      agendaLabel: 'Agenda',
+      agendaHref: '/agenda',
       cvLabel: 'CV',
       cvHref: '/cv',
       coverLetterLabel: 'Cover Letter',
@@ -468,6 +472,8 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     footer: {
       portfolioLabel: 'Portfolio',
+      agendaLabel: 'Agenda',
+      agendaHref: '/fr/agenda',
       cvLabel: 'CV',
       cvHref: '/fr/cv',
       coverLetterLabel: 'Lettre de motivation',
@@ -528,6 +534,10 @@ export function getCoverLetterHref(locale: Locale): string {
   return locale === 'fr' ? '/fr/lettre-de-motivation' : '/cover-letter';
 }
 
+export function getAgendaHref(locale: Locale): string {
+  return locale === 'fr' ? '/fr/agenda' : '/agenda';
+}
+
 export function getLegalNoticeHref(locale: Locale): string {
   return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
 }
@@ -541,6 +551,9 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
 
   if (targetLocale === 'fr') {
     if (cleanPath === '/' || cleanPath === '/en') return '/fr';
+    if (cleanPath === '/agenda' || cleanPath === '/en/agenda' || cleanPath === '/fr/agenda') {
+      return '/fr/agenda';
+    }
     if (cleanPath === '/cv' || cleanPath === '/fr/cv' || cleanPath === '/en/cv') {
       return '/fr/cv';
     }
@@ -586,6 +599,9 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
 
   // targetLocale === 'en'
   if (cleanPath === '/fr' || cleanPath === '/en' || cleanPath === '/') return '/';
+  if (cleanPath === '/fr/agenda' || cleanPath === '/agenda' || cleanPath === '/en/agenda') {
+    return '/agenda';
+  }
   if (cleanPath === '/fr/cv' || cleanPath === '/cv' || cleanPath === '/en/cv') {
     return '/cv';
   }

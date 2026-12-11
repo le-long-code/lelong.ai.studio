@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_LOCALE,
+  getAgendaHref,
   getAlternateLocalePath,
   getCompactCvHref,
   getCoverLetterHref,
@@ -91,6 +92,10 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
 test('route href helpers generate expected localized paths', () => {
   assert.equal(getHomeHref('en'), '/');
   assert.equal(getHomeHref('fr'), '/fr');
+  assert.equal(getAgendaHref('en'), '/agenda');
+  assert.equal(getAgendaHref('fr'), '/fr/agenda');
+  assert.equal(getAlternateLocalePath('/agenda', 'fr'), '/fr/agenda');
+  assert.equal(getAlternateLocalePath('/fr/agenda', 'en'), '/agenda');
   assert.equal(getCvHref('en'), '/cv');
   assert.equal(getCvHref('fr'), '/fr/cv');
   assert.equal(getCompactCvHref('en'), '/cv-1page');
