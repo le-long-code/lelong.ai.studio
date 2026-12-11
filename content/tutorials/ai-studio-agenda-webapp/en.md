@@ -21,7 +21,7 @@ tags:
 
 ## What You Will Build (and Live Demo)
 
-You can try the finished application directly at [Open the Browser-Backed Agenda](/agenda) (and its French counterpart at [/fr/agenda](/fr/agenda)). It provides:
+You can try the finished application directly at [Open the Browser-Backed Agenda](/ai-studio/agenda) (and its French counterpart at [/fr/ai-studio/agenda](/fr/ai-studio/agenda)). It provides:
 
 - **Zero-server persistence**: Events, category filters, and view preferences are stored locally in **IndexedDB** with automatic fallback to **`localStorage`** and session memory.
 - **Month, Week, and Day views**: Switch timelines smoothly, jump via the mini-calendar, search across titles/locations/notes, and filter by category.
@@ -137,7 +137,7 @@ Official specifications, browser API references, documentation, and GitHub repos
 
 | Category | Resource | Link |
 | :--- | :--- | :--- |
-| Live Application | Browser-Backed Agenda (this site) | [/agenda](/agenda) |
+| Live Application | Browser-Backed Agenda (this site) | [/ai-studio/agenda](/ai-studio/agenda) |
 | Official Website | Google AI Studio | [aistudio.google.com](https://aistudio.google.com/) |
 | Official Documentation | MDN Web Docs — IndexedDB API | [developer.mozilla.org — IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) |
 | Official Documentation | IETF RFC 5545 — iCalendar Specification | [datatracker.ietf.org — RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545) |

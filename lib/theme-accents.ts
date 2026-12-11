@@ -179,3 +179,8 @@ export function getExperienceEraAccent(period: string): DomainAccentTokens {
   }
   return DOMAIN_ACCENTS['ai-vision'];
 }
+
+export function getStudioAccent(domain: AccentDomain): DomainAccentTokens {
+  return DOMAIN_ACCENTS[domain] ?? DOMAIN_ACCENTS['ai-vision'];
+}
+

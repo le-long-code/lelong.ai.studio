@@ -125,6 +125,8 @@ export interface SiteDictionary {
   };
   footer: {
     portfolioLabel: string;
+    aiStudioLabel: string;
+    aiStudioHref: string;
     agendaLabel: string;
     agendaHref: string;
     cvLabel: string;
@@ -162,7 +164,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       skipToContent: 'Skip to main content',
       links: [
         { href: '/#projects', label: 'Projects' },
-        { href: '/#skills', label: 'Skills' },
+        { href: '/ai-studio', label: 'AI Studio' },
         { href: '/#experience', label: 'Experience' },
         { href: '/tutorials', label: 'Tutorials' },
         { href: '/#contact', label: 'Contact' },
@@ -298,8 +300,10 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     footer: {
       portfolioLabel: 'Portfolio',
+      aiStudioLabel: 'AI Studio',
+      aiStudioHref: '/ai-studio',
       agendaLabel: 'Agenda',
-      agendaHref: '/agenda',
+      agendaHref: '/ai-studio/agenda',
       cvLabel: 'CV',
       cvHref: '/cv',
       coverLetterLabel: 'Cover Letter',
@@ -334,7 +338,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       skipToContent: 'Aller au contenu principal',
       links: [
         { href: '/fr#projects', label: 'Projets' },
-        { href: '/fr#skills', label: 'Compétences' },
+        { href: '/fr/ai-studio', label: 'AI Studio' },
         { href: '/fr#experience', label: 'Parcours' },
         { href: '/tutoriels', label: 'Tutoriels' },
         { href: '/fr#contact', label: 'Contact' },
@@ -472,8 +476,10 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
     },
     footer: {
       portfolioLabel: 'Portfolio',
+      aiStudioLabel: 'AI Studio',
+      aiStudioHref: '/fr/ai-studio',
       agendaLabel: 'Agenda',
-      agendaHref: '/fr/agenda',
+      agendaHref: '/fr/ai-studio/agenda',
       cvLabel: 'CV',
       cvHref: '/fr/cv',
       coverLetterLabel: 'Lettre de motivation',
@@ -534,8 +540,12 @@ export function getCoverLetterHref(locale: Locale): string {
   return locale === 'fr' ? '/fr/lettre-de-motivation' : '/cover-letter';
 }
 
+export function getAiStudioHref(locale: Locale): string {
+  return locale === 'fr' ? '/fr/ai-studio' : '/ai-studio';
+}
+
 export function getAgendaHref(locale: Locale): string {
-  return locale === 'fr' ? '/fr/agenda' : '/agenda';
+  return locale === 'fr' ? '/fr/ai-studio/agenda' : '/ai-studio/agenda';
 }
 
 export function getLegalNoticeHref(locale: Locale): string {
@@ -551,8 +561,18 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
 
   if (targetLocale === 'fr') {
     if (cleanPath === '/' || cleanPath === '/en') return '/fr';
-    if (cleanPath === '/agenda' || cleanPath === '/en/agenda' || cleanPath === '/fr/agenda') {
-      return '/fr/agenda';
+    if (cleanPath === '/ai-studio' || cleanPath === '/en/ai-studio' || cleanPath === '/fr/ai-studio') {
+      return '/fr/ai-studio';
+    }
+    if (
+      cleanPath === '/ai-studio/agenda' ||
+      cleanPath === '/en/ai-studio/agenda' ||
+      cleanPath === '/fr/ai-studio/agenda' ||
+      cleanPath === '/agenda' ||
+      cleanPath === '/en/agenda' ||
+      cleanPath === '/fr/agenda'
+    ) {
+      return '/fr/ai-studio/agenda';
     }
     if (cleanPath === '/cv' || cleanPath === '/fr/cv' || cleanPath === '/en/cv') {
       return '/fr/cv';
@@ -599,8 +619,18 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
 
   // targetLocale === 'en'
   if (cleanPath === '/fr' || cleanPath === '/en' || cleanPath === '/') return '/';
-  if (cleanPath === '/fr/agenda' || cleanPath === '/agenda' || cleanPath === '/en/agenda') {
-    return '/agenda';
+  if (cleanPath === '/fr/ai-studio' || cleanPath === '/ai-studio' || cleanPath === '/en/ai-studio') {
+    return '/ai-studio';
+  }
+  if (
+    cleanPath === '/fr/ai-studio/agenda' ||
+    cleanPath === '/ai-studio/agenda' ||
+    cleanPath === '/en/ai-studio/agenda' ||
+    cleanPath === '/fr/agenda' ||
+    cleanPath === '/agenda' ||
+    cleanPath === '/en/agenda'
+  ) {
+    return '/ai-studio/agenda';
   }
   if (cleanPath === '/fr/cv' || cleanPath === '/cv' || cleanPath === '/en/cv') {
     return '/cv';

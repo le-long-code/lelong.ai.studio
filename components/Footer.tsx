@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Calendar, ExternalLink, FileText, Github, Linkedin, Mail, MessageSquare, Scale, ShieldCheck } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, Github, LayoutGrid, Linkedin, Mail, MessageSquare, Scale, ShieldCheck } from 'lucide-react';
 import { getProfile } from '@/lib/portfolio';
 import { getDictionary, getHomeHref, type Locale } from '@/lib/i18n';
 
@@ -78,11 +78,11 @@ export default function Footer({ locale = 'en' }: FooterProps) {
               {dict.footer.contactLabel}
             </Link>
             <Link
-              href={dict.footer.agendaHref}
+              href={dict.footer.aiStudioHref}
               className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-zinc-50"
             >
-              <Calendar className="h-4 w-4" aria-hidden="true" />
-              {dict.footer.agendaLabel}
+              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+              {dict.footer.aiStudioLabel}
             </Link>
             <Link
               href={dict.footer.tutorialsHref}

@@ -63,6 +63,10 @@ test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', (
   const requiredRoutes = [
     path.join(ROOT_DIR, 'app', 'sitemap.ts'),
     path.join(ROOT_DIR, 'app', 'robots.ts'),
+    path.join(ROOT_DIR, 'app', 'ai-studio', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'ai-studio', 'agenda', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv', 'page.tsx'),

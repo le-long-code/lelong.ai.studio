@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DEFAULT_LOCALE,
   getAgendaHref,
+  getAiStudioHref,
   getAlternateLocalePath,
   getCompactCvHref,
   getCoverLetterHref,
@@ -30,6 +31,8 @@ test('default locale is English and both dictionaries have complete navigation',
 
   assert.equal(en.nav.links.length, 5);
   assert.equal(fr.nav.links.length, 5);
+  assert.ok(en.nav.links.some((l) => l.href === '/ai-studio'));
+  assert.ok(fr.nav.links.some((l) => l.href === '/fr/ai-studio'));
   assert.ok(en.nav.links.some((l) => l.href === '/tutorials'));
   assert.ok(fr.nav.links.some((l) => l.href === '/tutoriels'));
 });
@@ -92,10 +95,16 @@ test('getAlternateLocalePath maps every route accurately between en and fr', () 
 test('route href helpers generate expected localized paths', () => {
   assert.equal(getHomeHref('en'), '/');
   assert.equal(getHomeHref('fr'), '/fr');
-  assert.equal(getAgendaHref('en'), '/agenda');
-  assert.equal(getAgendaHref('fr'), '/fr/agenda');
-  assert.equal(getAlternateLocalePath('/agenda', 'fr'), '/fr/agenda');
-  assert.equal(getAlternateLocalePath('/fr/agenda', 'en'), '/agenda');
+  assert.equal(getAiStudioHref('en'), '/ai-studio');
+  assert.equal(getAiStudioHref('fr'), '/fr/ai-studio');
+  assert.equal(getAlternateLocalePath('/ai-studio', 'fr'), '/fr/ai-studio');
+  assert.equal(getAlternateLocalePath('/fr/ai-studio', 'en'), '/ai-studio');
+  assert.equal(getAgendaHref('en'), '/ai-studio/agenda');
+  assert.equal(getAgendaHref('fr'), '/fr/ai-studio/agenda');
+  assert.equal(getAlternateLocalePath('/ai-studio/agenda', 'fr'), '/fr/ai-studio/agenda');
+  assert.equal(getAlternateLocalePath('/fr/ai-studio/agenda', 'en'), '/ai-studio/agenda');
+  assert.equal(getAlternateLocalePath('/agenda', 'fr'), '/fr/ai-studio/agenda');
+  assert.equal(getAlternateLocalePath('/fr/agenda', 'en'), '/ai-studio/agenda');
   assert.equal(getCvHref('en'), '/cv');
   assert.equal(getCvHref('fr'), '/fr/cv');
   assert.equal(getCompactCvHref('en'), '/cv-1page');

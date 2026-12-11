@@ -7,6 +7,7 @@ import { HeroTopologyBackdrop } from '@/components/AnimatedProjectDiagram';
 import ProjectsGrid from '@/components/ProjectsGrid';
 import SkillsSection from '@/components/SkillsSection';
 import ExperienceSection from '@/components/ExperienceSection';
+import AiStudioSection from '@/components/AiStudioSection';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
@@ -203,6 +204,7 @@ export default function HomePageContent({
         />
         <SkillsSection locale={locale} introOverride={skillsIntro} />
         <ExperienceSection locale={locale} introOverride={experienceIntro} />
+        <AiStudioSection locale={locale} />
         <ContactForm locale={locale} introOverride={contactIntro} />
       </main>
 

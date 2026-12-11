@@ -128,12 +128,12 @@ export interface AgendaUiCopy {
 
 export const AGENDA_COPY: Record<Locale, AgendaUiCopy> = {
   en: {
-    eyebrow: 'Browser-Backed Workspace · Local First',
+    eyebrow: 'AI Studio WebApp · Browser-Backed',
     title: 'Agenda & Schedule Manager',
     subtitle:
       'Runs 100% in your browser with IndexedDB persistence, recurring events, and standard iCalendar (.ics) & JSON import/export.',
     readTutorialCta: 'Read AI Studio Agenda Playbook',
-    backHome: 'Back to Home',
+    backHome: 'Back to AI Studio',
     views: {
       month: 'Month',
       week: 'Week',
@@ -264,12 +264,12 @@ export const AGENDA_COPY: Record<Locale, AgendaUiCopy> = {
     },
   },
   fr: {
-    eyebrow: 'Espace local · Navigateur comme backend',
+    eyebrow: 'WebApp AI Studio · Navigateur comme backend',
     title: 'Agenda & Gestionnaire de planning',
     subtitle:
       '100 % stocké dans votre navigateur via IndexedDB, avec événements récurrents et import/export standard iCalendar (.ics) et JSON.',
     readTutorialCta: 'Lire le guide AI Studio Agenda',
-    backHome: 'Retour à l’accueil',
+    backHome: 'Retour à AI Studio',
     views: {
       month: 'Mois',
       week: 'Semaine',

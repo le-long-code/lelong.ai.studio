@@ -21,7 +21,7 @@ tags:
 
 ## Ce que vous allez construire (et démo en direct)
 
-Testez directement l’application terminée sur [Ouvrir l’Agenda navigateur](/fr/agenda) (et sa version anglaise sur [/agenda](/agenda)). Elle inclut :
+Testez directement l’application terminée sur [Ouvrir l’Agenda navigateur](/fr/ai-studio/agenda) (et sa version anglaise sur [/ai-studio/agenda](/ai-studio/agenda)). Elle inclut :
 
 - **Persistance 100 % navigateur** : les événements, filtres et préférences sont enregistrés localement dans **IndexedDB** avec repli automatique vers **`localStorage`** et la mémoire de session.
 - **Vues Mois, Semaine et Jour** : navigation fluide, mini-calendrier, recherche instantanée (titre, lieu, notes) et filtres par catégorie.
@@ -137,7 +137,7 @@ Spécifications officielles, références API navigateur, documentations et dép
 
 | Catégorie | Ressource | Lien |
 | :--- | :--- | :--- |
-| Application en direct | Agenda Web Navigateur (ce site) | [/fr/agenda](/fr/agenda) |
+| Application en direct | Agenda Web Navigateur (ce site) | [/fr/ai-studio/agenda](/fr/ai-studio/agenda) |
 | Site officiel | Google AI Studio | [aistudio.google.com](https://aistudio.google.com/) |
 | Documentation officielle | MDN Web Docs — API IndexedDB | [developer.mozilla.org — IndexedDB](https://developer.mozilla.org/fr/docs/Web/API/IndexedDB_API) |
 | Documentation officielle | Spécification IETF RFC 5545 — iCalendar | [datatracker.ietf.org — RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545) |
