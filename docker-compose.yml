@@ -1,0 +1,36 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CANONICAL_SITE_URL: ${CANONICAL_SITE_URL:-http://localhost:3000}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      CANONICAL_SITE_URL: ${CANONICAL_SITE_URL:-http://localhost:3000}
+      ENABLE_CMS: ${ENABLE_CMS:-true}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GMAIL_SMTP_USER: ${GMAIL_SMTP_USER:-}
+      GMAIL_SMTP_APP_PASSWORD: ${GMAIL_SMTP_APP_PASSWORD:-}
+      CONTACT_RECIPIENT_EMAIL: ${CONTACT_RECIPIENT_EMAIL:-}
+      GMAIL_SMTP_PORT: ${GMAIL_SMTP_PORT:-465}
+      COOKIELESS_ANALYTICS_SRC: ${COOKIELESS_ANALYTICS_SRC:-}
+      COOKIELESS_ANALYTICS_SITE_ID: ${COOKIELESS_ANALYTICS_SITE_ID:-}
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

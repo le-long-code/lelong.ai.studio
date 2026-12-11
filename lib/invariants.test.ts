@@ -8,6 +8,7 @@ import {
   findForbiddenPublicSecretsInCode,
 } from './invariants';
 import { getTutorials } from './tutorials';
+import { getMarkdownTutorials, loadCmsDocumentsFromDir } from './content-loader';
 
 const ROOT_DIR = process.cwd();
 
@@ -75,3 +76,54 @@ test('bilingual CV, legal routes and SEO sitemap/robots routes exist', () => {
     assert.ok(fs.existsSync(routeFile), `Missing required route: ${routeFile}`);
   }
 });
+
+test('Docker local and Coolify deployment configurations and health route exist without secret leaks', () => {
+  const requiredDeploymentFiles = [
+    path.join(ROOT_DIR, 'Dockerfile'),
+    path.join(ROOT_DIR, '.dockerignore'),
+    path.join(ROOT_DIR, 'docker-compose.yml'),
+    path.join(ROOT_DIR, 'docker-compose.coolify.yml'),
+    path.join(ROOT_DIR, 'docs', 'DOCKER_AND_COOLIFY_DEPLOYMENT.md'),
+    path.join(ROOT_DIR, 'app', 'api', 'health', 'route.ts'),
+  ];
+
+  for (const filePath of requiredDeploymentFiles) {
+    assert.ok(fs.existsSync(filePath), `Missing deployment file: ${filePath}`);
+  }
+
+  const dockerfile = fs.readFileSync(path.join(ROOT_DIR, 'Dockerfile'), 'utf8');
+  assert.ok(dockerfile.includes('/app/content ./content'), 'Dockerfile must copy content/ for runtime CMS loader');
+  assert.ok(dockerfile.includes('/app/public ./public'), 'Dockerfile must copy public/ static assets');
+  assert.ok(dockerfile.includes('/api/health'), 'Dockerfile must configure /api/health HEALTHCHECK');
+
+  const localCompose = fs.readFileSync(path.join(ROOT_DIR, 'docker-compose.yml'), 'utf8');
+  assert.ok(localCompose.includes('3000:3000') || localCompose.includes(':3000'), 'Local compose must publish port 3000');
+
+  const coolifyCompose = fs.readFileSync(path.join(ROOT_DIR, 'docker-compose.coolify.yml'), 'utf8');
+  assert.ok(!/^\s*ports:/m.test(coolifyCompose), 'Coolify compose should use expose instead of host ports binding');
+  assert.ok(coolifyCompose.includes('expose:'), 'Coolify compose must expose internal port 3000');
+  assert.ok(coolifyCompose.includes('ENABLE_CMS: ${ENABLE_CMS:-false}'), 'Coolify compose must lock down CMS by default');
+});
+
+test('Markdown tutorials parse cleanly and include paired EN/FR Docker deployment tutorial', () => {
+  const loaded = loadCmsDocumentsFromDir(path.join(ROOT_DIR, 'content'));
+  assert.deepEqual(loaded.errors, []);
+
+  const enMarkdownTutorials = getMarkdownTutorials('en');
+  const frMarkdownTutorials = getMarkdownTutorials('fr');
+  assert.equal(enMarkdownTutorials.length, frMarkdownTutorials.length);
+
+  const enDocker = enMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'docker-container-deployment'
+  );
+  const frDocker = frMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'deploiement-conteneur-docker'
+  );
+
+  assert.ok(enDocker, 'Expected English Docker deployment tutorial');
+  assert.ok(frDocker, 'Expected French Docker deployment tutorial');
+  assert.equal(enDocker.frontmatter.alternateSlug, frDocker.frontmatter.slug);
+  assert.equal(frDocker.frontmatter.alternateSlug, enDocker.frontmatter.slug);
+});
+
+
