@@ -14,7 +14,7 @@ interface CvEditorSheetProps {
   initialCv: CvDocument;
   guideHref: string;
   guideLinkLabel: string;
-  topMetaRow: React.ReactNode;
+  topMetaRow?: React.ReactNode;
 }
 
 export default function CvEditorSheet({
@@ -76,6 +76,7 @@ export default function CvEditorSheet({
         {topMetaRow}
 
         <CvPrintActions
+          locale={initialCv.locale}
           printFilenameTitle={liveCv.printFilenameTitle}
           printPdfButtonLabel={liveCv.printPdfButtonLabel}
           atsTipsToggleLabel={liveCv.atsTipsToggleLabel}

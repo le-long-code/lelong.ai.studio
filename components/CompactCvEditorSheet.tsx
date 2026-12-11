@@ -14,7 +14,7 @@ interface CompactCvEditorSheetProps {
   initialCv: CompactCvDocument;
   guideHref: string;
   guideLinkLabel: string;
-  topMetaRow: React.ReactNode;
+  topMetaRow?: React.ReactNode;
 }
 
 export default function CompactCvEditorSheet({
@@ -79,6 +79,7 @@ export default function CompactCvEditorSheet({
         {topMetaRow}
 
         <CvPrintActions
+          locale={initialCv.locale}
           printFilenameTitle={liveCv.printFilenameTitle}
           printPdfButtonLabel={liveCv.printPdfButtonLabel}
           atsTipsToggleLabel={liveCv.atsTipsToggleLabel}

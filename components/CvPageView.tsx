@@ -92,6 +92,7 @@ export default function CvPageView({ locale }: CvPageViewProps) {
         />
 
         <div className="mx-auto max-w-4xl px-6 print:max-w-none print:px-0">
+          <div className="mb-5 print:hidden">{topMetaRow}</div>
           <CvEditorSheet
             initialCv={cv}
             guideHref={getTutorialHref('html-cv-to-pdf', locale)}
@@ -100,7 +101,6 @@ export default function CvPageView({ locale }: CvPageViewProps) {
                 ? 'Lire le guide complet : Exporter un CV HTML en PDF compatible ATS'
                 : 'Read the full guide: Exporting an HTML CV to an ATS-Compatible PDF'
             }
-            topMetaRow={topMetaRow}
           />
         </div>
       </main>

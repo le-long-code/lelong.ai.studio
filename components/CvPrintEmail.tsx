@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import {
+  CANDIDATE_EMAIL_CHANGED_EVENT,
   CV_PREPARE_PRINT_EVENT,
-  decodePrintContactEmail,
+  readStoredPrintContactEmail,
 } from '@/lib/cv-print-contact';
 
 interface CvPrintEmailProps {
@@ -16,8 +17,9 @@ export default function CvPrintEmail({ label }: CvPrintEmailProps) {
 
   useEffect(() => {
     const showForPrint = () => {
+      const stored = readStoredPrintContactEmail();
       flushSync(() => {
-        setPrintEmail(decodePrintContactEmail());
+        setPrintEmail(stored || null);
       });
     };
 
@@ -28,11 +30,13 @@ export default function CvPrintEmail({ label }: CvPrintEmailProps) {
     window.addEventListener(CV_PREPARE_PRINT_EVENT, showForPrint);
     window.addEventListener('beforeprint', showForPrint);
     window.addEventListener('afterprint', hideAfterPrint);
+    window.addEventListener(CANDIDATE_EMAIL_CHANGED_EVENT, hideAfterPrint);
 
     return () => {
       window.removeEventListener(CV_PREPARE_PRINT_EVENT, showForPrint);
       window.removeEventListener('beforeprint', showForPrint);
       window.removeEventListener('afterprint', hideAfterPrint);
+      window.removeEventListener(CANDIDATE_EMAIL_CHANGED_EVENT, hideAfterPrint);
     };
   }, []);
 

@@ -98,6 +98,7 @@ export default function TwoColCvPageView({ locale }: TwoColCvPageViewProps) {
             </div>
 
             <CvPrintActions
+              locale={locale}
               printFilenameTitle={cv.printFilenameTitle}
               printPdfButtonLabel={cv.printPdfButtonLabel}
               atsTipsToggleLabel={cv.atsTipsToggleLabel}
