@@ -15,4 +15,4 @@ secondaryCtaLabel: Prendre contact
 secondaryCtaHref: "#contact"
 ---
 
-Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio), RAG et livraison FullStack.
+Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (F.R.A.I.S.E & SERVANT), coaching bootcamps Agents IA (formations.ai.studio), RAG et livraison FullStack.

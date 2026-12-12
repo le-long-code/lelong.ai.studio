@@ -87,6 +87,8 @@ test('getTwoColCvDocument returns aligned 1-page 2-column EN and FR documents', 
   assert.equal(enTwoCol.keyFigures.length, frTwoCol.keyFigures.length);
   assert.equal(enTwoCol.keyClientBadges.length, frTwoCol.keyClientBadges.length);
   assert.equal(enTwoCol.flagshipPlatforms.length, frTwoCol.flagshipPlatforms.length);
+  assert.ok(enTwoCol.flagshipPlatforms.some((p) => p.url === 'https://servant.ai.studio'));
+  assert.ok(frTwoCol.flagshipPlatforms.some((p) => p.url === 'https://servant.ai.studio'));
   assert.ok(enTwoCol.educationShort.school.includes('ENSIMAG'));
   assert.ok(frTwoCol.educationShort.school.includes('ENSIMAG'));
 });

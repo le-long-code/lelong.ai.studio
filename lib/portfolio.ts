@@ -84,7 +84,7 @@ export const PROFILE: ProfileData = {
   name: 'LE Long',
   headline: 'Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach',
   education: 'Software Engineering Degree (M.Eng. / Bac +5) — ENSIMAG 1998',
-  bio: 'ENSIMAG Software Engineer (25+ years of experience, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E founder), AI Agents bootcamp coaching (formations.ai.studio), RAG, and Full-Stack delivery.',
+  bio: 'ENSIMAG Software Engineer (25+ years of experience, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E & SERVANT), AI Agents bootcamp coaching (formations.ai.studio), RAG, and Full-Stack delivery.',
   portfolioUrl: 'https://lelong.ai.studio/',
   linkedinUrl: 'https://www.linkedin.com/in/le-long-ai-engineer',
   githubUrl: 'https://github.com/le-long-code',
@@ -111,7 +111,7 @@ export const PROFILE_FR: ProfileData = {
   ...PROFILE,
   headline: 'Architecte Google AI Studio · Ingénieur Agents IA FullStack · Formateur Bootcamps',
   education: 'Diplôme d’Ingénieur Logiciel (Bac +5) — ENSIMAG 1998',
-  bio: 'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio), RAG et livraison FullStack.',
+  bio: 'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (F.R.A.I.S.E & SERVANT), coaching bootcamps Agents IA (formations.ai.studio), RAG et livraison FullStack.',
   languages: ['Français (Courant)', 'Anglais (Professionnel)'],
   softSkills: [
     'Livraison Agile par tranches verticales & Produits IA',
@@ -250,6 +250,60 @@ export const PROJECTS: ProjectItem[] = [
     ],
     liveUrl: 'https://formations.ai.studio',
     githubUrl: 'https://github.com/le-long-code',
+  },
+  {
+    slug: 'servant-ai-studio',
+    title: 'SERVANT — SERvers for Agent Native Teams',
+    subtitle:
+      'Multi-language server templates (Stdlib V1 & Production V1.1), Coolify docker-compose generator, and runtime benchmark studio for Node.js, Python, Go, and PHP',
+    category: 'ai-studio',
+    categoryLabel: 'AI Studio',
+    year: '2026',
+    role: 'Creator & Principal Systems Architect',
+    clientOrContext: 'servant.ai.studio · Open-Source Agent-Native Infrastructure',
+    thumbnail: '/images/projects/servant-ai-studio.svg',
+    thumbnailAlt:
+      'SERVANT studio preview comparing Node.js 26, Python 3.15, Go 1.27, and PHP 8.6 Stdlib and Production templates with unified /health JSON contracts and Coolify Docker Compose deployment',
+    sceneSetting: 'indoor',
+    mediaCaption: 'SERVANT Studio · Multi-runtime server templates, host benchmarks, and Coolify Compose',
+    stack: ['Next.js', 'TypeScript', 'Node.js 26', 'Python 3.15', 'Go 1.27', 'PHP 8.6', 'Docker', 'Coolify'],
+    summary:
+      'Built servant.ai.studio (github.com/le-long-code/servant), an open-source workbench helping engineering teams and AI agents scaffold, benchmark, and deploy ultra-minimal JSON API servers across Coolify and serverless tiers.',
+    overview:
+      'Agent-native engineering teams frequently spin up lightweight microservices, webhook listeners, and tool backends across multiple languages—yet most starter kits pull in heavy frameworks by default without quantifying memory or VPS cost trade-offs. SERVANT (SERvers for Agent Native Teams) pairs 4 zero-dependency Stdlib LTS templates (V1) with 5 Production framework and SAPI variants (V1.1) behind one standardized JSON API contract, interactive Coolify Compose studio, and container benchmark lab.',
+    problem:
+      'Choosing between Node.js, Python, Go, and PHP—or between bare stdlib HTTP servers and production frameworks like Fastify, FastAPI, Fiber, FrankenPHP, and PHP-FPM + Nginx—often relies on guesswork rather than reproducible RSS memory, image size, latency, and Coolify VPS capacity metrics.',
+    architecture: [
+      'Four zero-dependency Stdlib LTS templates (Node.js 26 node:http, Python 3.15 ThreadingHTTPServer, Go 1.27 net/http on Alpine, PHP 8.6 CLI) alongside five Production variants (Fastify 5, FastAPI + Uvicorn, Go Fiber v2, FrankenPHP worker mode, PHP-FPM + Nginx sidecar).',
+      'Standardized JSON API contract across all nine templates (GET / returning status, runtime, and ISO 8601 timestamp; GET /health for Coolify Traefik/Caddy probes).',
+      'Hybrid host probe and calibrated benchmark studio inside the Next.js app paired with ./scripts/benchmark.sh for local Docker image footprint and load testing.',
+      'Coolify v4+ Docker Compose stacks (docker-compose.coolify.yml & per-variant files) using expose: ["3000"] instead of host port bindings and strict deploy.resources.limits RAM caps (32M–256M) with monthly VPS cost modeling.',
+    ],
+    decisions: [
+      {
+        title: 'Compare V1 Stdlib baselines directly against V1.1 Production frameworks',
+        rationale:
+          'Putting zero-dependency stdlib servers side-by-side with Fastify, FastAPI, Fiber, and FrankenPHP lets teams measure exact RAM, cold-start, and throughput trade-offs before adding dependencies.',
+      },
+      {
+        title: 'Use a Hybrid Host Probe + calibrated container reference in the web studio',
+        rationale:
+          'Cloud sandboxes and PaaS containers prohibit privileged Docker-in-Docker; executing real local runtime probes where available and pairing with scripts/benchmark.sh delivers authentic telemetry with $0 extra infra.',
+      },
+      {
+        title: 'Enforce Coolify expose: ["3000"] and explicit RAM guardrails',
+        rationale:
+          'Avoiding host port collisions and capping containers (e.g., 32M for Go net/http, 128M for FrankenPHP) lets teams pack dozens of isolated agent APIs onto a single $4.50–$5/mo Coolify VPS safely.',
+      },
+    ],
+    metrics: [
+      { label: 'Server Templates', value: '9 Variants' },
+      { label: 'Go Stdlib RAM Cap', value: '32 MB' },
+      { label: 'License', value: 'MIT Open Source' },
+      { label: 'Live Platform', value: 'servant.ai.studio' },
+    ],
+    liveUrl: 'https://servant.ai.studio',
+    githubUrl: 'https://github.com/le-long-code/servant',
   },
   {
     slug: 'ai-vision-agent-pipeline',
@@ -561,6 +615,60 @@ export const PROJECTS_FR: ProjectItem[] = [
     githubUrl: 'https://github.com/le-long-code',
   },
   {
+    slug: 'servant-ai-studio',
+    title: 'SERVANT — SERvers for Agent Native Teams',
+    subtitle:
+      'Modèles de serveurs multi-langages (Stdlib V1 & Production V1.1), générateur Coolify docker-compose et studio de benchmark pour Node.js, Python, Go et PHP',
+    category: 'ai-studio',
+    categoryLabel: 'AI Studio',
+    year: '2026',
+    role: 'Créateur & Architecte Systèmes Principal',
+    clientOrContext: 'servant.ai.studio · Infrastructure Open Source Agent-Native',
+    thumbnail: '/images/projects/servant-ai-studio.svg',
+    thumbnailAlt:
+      'Aperçu de SERVANT comparant Node.js 26, Python 3.15, Go 1.27 et PHP 8.6 en variantes Stdlib et Production avec contrat JSON /health unifié et déploiement Coolify Docker Compose',
+    sceneSetting: 'indoor',
+    mediaCaption: 'SERVANT Studio · Templates serveurs multi-runtimes, benchmarks et Coolify Compose',
+    stack: ['Next.js', 'TypeScript', 'Node.js 26', 'Python 3.15', 'Go 1.27', 'PHP 8.6', 'Docker', 'Coolify'],
+    summary:
+      'Création de servant.ai.studio (github.com/le-long-code/servant), un atelier open source permettant aux équipes et agents IA de générer, benchmarker et déployer des API JSON minimalistes sur Coolify et architectures serverless.',
+    overview:
+      'Les équipes travaillant avec des agents IA déploient fréquemment de petits microservices, récepteurs de webhooks et backends d’outils dans plusieurs langages — mais les kits de démarrage embarquent souvent des frameworks lourds sans mesurer l’empreinte mémoire ni le coût VPS. SERVANT (SERvers for Agent Native Teams) réunit 4 modèles Stdlib LTS sans dépendance (V1) et 5 variantes Production (V1.1) derrière un contrat API JSON unifié, un studio Coolify Compose et un laboratoire de benchmarks.',
+    problem:
+      'Choisir entre Node.js, Python, Go et PHP — ou entre bibliothèque standard et frameworks comme Fastify, FastAPI, Fiber, FrankenPHP et PHP-FPM + Nginx — repose souvent sur l’intuition faute de mesures reproductibles sur la RAM RSS, la taille d’image, la latence et la densité sur VPS Coolify.',
+    architecture: [
+      'Quatre modèles Stdlib LTS sans dépendance (Node.js 26 node:http, Python 3.15 ThreadingHTTPServer, Go 1.27 net/http sur Alpine, PHP 8.6 CLI) et cinq variantes Production (Fastify 5, FastAPI + Uvicorn, Go Fiber v2, FrankenPHP en mode worker, PHP-FPM + Nginx).',
+      'Contrat API JSON standardisé sur les 9 variantes (GET / retournant statut, runtime et horodatage ISO 8601 ; GET /health pour les sondes Coolify Traefik/Caddy).',
+      'Studio de benchmark hybride dans l’application Next.js (sondes locales sur l’hôte + références calibrées) couplé au script ./scripts/benchmark.sh pour les mesures Docker complètes.',
+      'Stacks Docker Compose prêtes pour Coolify v4+ utilisant expose: ["3000"] sans collision de ports hôtes et garde-fous RAM explicites (32M à 256M) avec estimateur de coûts VPS.',
+    ],
+    decisions: [
+      {
+        title: 'Comparer directement les bases Stdlib V1 aux frameworks Production V1.1',
+        rationale:
+          'Mettre face à face des serveurs sans dépendance et Fastify, FastAPI, Fiber ou FrankenPHP permet de quantifier le coût réel en mémoire, taille d’image et débit avant d’ajouter des briques.',
+      },
+      {
+        title: 'Adopter une architecture Sonde Hôte Hybride + référence conteneur calibrée',
+        rationale:
+          'Les environnements managés interdisent Docker-in-Docker privilégié ; exécuter de vraies mesures locales tout en fournissant scripts/benchmark.sh évite tout coût ou faille DinD.',
+      },
+      {
+        title: 'Imposer expose: ["3000"] et des limites mémoire strictes pour Coolify',
+        rationale:
+          'Éviter les conflits de ports et borner chaque conteneur (32 Mo pour Go net/http, 128 Mo pour FrankenPHP) permet d’héberger sereinement des dizaines de micro-API sur un seul VPS à 4,50–5 €/mois.',
+      },
+    ],
+    metrics: [
+      { label: 'Modèles de serveurs', value: '9 variantes' },
+      { label: 'Limite RAM Go Stdlib', value: '32 Mo' },
+      { label: 'Licence', value: 'MIT Open Source' },
+      { label: 'Plateforme en ligne', value: 'servant.ai.studio' },
+    ],
+    liveUrl: 'https://servant.ai.studio',
+    githubUrl: 'https://github.com/le-long-code/servant',
+  },
+  {
     slug: 'ai-vision-agent-pipeline',
     title: 'Pipeline Autonome Vision, RAG & Agents LLM',
     subtitle: 'Inspection spatiale en temps réel associant OpenCV, RAG, World Models et workflows agentiques structurés',
@@ -770,7 +878,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'AI Studio, AI Agents & Architecture',
     summary: 'Google AI Studio ecosystem, multimodal Gemini & RAG pipelines, OOP Design Patterns, and Agile Product Ownership.',
     items: [
-      'AI Studio & AI Agents: Google AI Studio, F.R.A.I.S.E Network, Antigravity, Gemini API, RAG',
+      'AI Studio & AI Agents: Google AI Studio, F.R.A.I.S.E Network, SERVANT (servant.ai.studio), Antigravity, Gemini API, RAG',
       'Architecture & Methods: Design Patterns, OOP, Microservices, Agile Product Ownership',
       'Multimodal & Vision: OpenCV, Structured Outputs, Tool Calling, World Models, Jupyter',
       'Bootcamp Coaching: Free & Paid AI Agent Modules (formations.ai.studio) & Team Projects',
@@ -804,7 +912,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     summary: 'Automated browser testing, containerized pipelines, Linux/VPS administration, and OWASP/GDPR defense.',
     items: [
       'Automated QA: Playwright End-to-End Suites & node:test Invariant Checks',
-      'Containers & CI/CD: Docker, Git, Jenkins & Containerized Deployment',
+      'Containers & CI/CD: Docker, Coolify Compose, Git, Jenkins & Multi-Runtime Benchmarks',
       'Server Administration: Linux / VPS Admin, Dedicated Servers & International Cloud',
       'Security & Compliance: OWASP Security, GDPR (RGPD) / LCEN & Zero-Secret Client Boundaries',
     ],
@@ -817,7 +925,7 @@ export const SKILL_GROUPS_FR: SkillGroup[] = [
     title: 'AI Studio, Agents IA & Architecture',
     summary: 'Écosystème Google AI Studio, API Gemini, RAG, Design Patterns POO, Microservices et Product Ownership Agile.',
     items: [
-      'AI Studio & Agents IA : Google AI Studio, Réseau F.R.A.I.S.E, Antigravity, API Gemini, RAG',
+      'AI Studio & Agents IA : Google AI Studio, Réseau F.R.A.I.S.E, SERVANT (servant.ai.studio), Antigravity, API Gemini, RAG',
       'Architecture & Méthodes : Design Patterns, POO, Microservices, Product Ownership Agile',
       'Vision & Multimodal : OpenCV, sorties structurées, Tool Calling, World Models, Jupyter',
       'Coaching Bootcamps : Modules Agents IA gratuits & payants (formations.ai.studio)',
@@ -851,7 +959,7 @@ export const SKILL_GROUPS_FR: SkillGroup[] = [
     summary: 'Tests navigateur automatisés, conteneurs Docker, administration Linux/VPS, sécurité OWASP et conformité RGPD.',
     items: [
       'QA automatisée : Suites E2E Playwright & tests unitaires node:test',
-      'Conteneurs & CI/CD : Docker, Git, Jenkins & pipelines conteneurisés',
+      'Conteneurs & CI/CD : Docker, Coolify Compose, Git, Jenkins & benchmarks multi-runtimes',
       'Administration systèmes : Linux / admin VPS, serveurs dédiés & cloud international',
       'Sécurité & Conformité : Sécurité OWASP, RGPD / LCEN & isolation stricte des secrets',
     ],
@@ -863,12 +971,13 @@ export const EXPERIENCE_TIMELINE: ExperienceRole[] = [
     period: '2026',
     duration: 'Current',
     title: 'Founder, Google AI Studio Architect & AI Agent Coach',
-    organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
+    organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio) · SERVANT (servant.ai.studio)',
     location: 'France · Remote / International',
     summary:
-      'Founder of the F.R.A.I.S.E freelance AI Studio engineers network, AI agent bootcamp coaching, and multimodal Vision/RAG/LLM pipeline architecture.',
+      'Founder of the F.R.A.I.S.E freelance AI Studio engineers network, SERVANT multi-runtime server & Coolify benchmark studio, AI agent bootcamp coaching, and multimodal Vision/RAG/LLM architecture.',
     highlights: [
       'Founder of the F.R.A.I.S.E (FReelance AI Studio Engineers) professional network.',
+      'Creator of SERVANT (servant.ai.studio): open-source multi-language server templates (Node.js, Python, Go, PHP), Coolify Docker Compose studio, and runtime benchmarks.',
       'Design and coaching of bootcamps: agile team projects built with AI agents (formations.ai.studio).',
       'Multimodal pipeline architecture: Vision, RAG & LLM Agents (Gemini API, FastAPI, Next.js, Docker containers, and Playwright E2E suites).',
     ],
@@ -936,12 +1045,13 @@ export const EXPERIENCE_TIMELINE_FR: ExperienceRole[] = [
     period: '2026',
     duration: 'En cours',
     title: 'Fondateur, Architecte Google AI Studio & Coach Agents IA',
-    organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
+    organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio) · SERVANT (servant.ai.studio)',
     location: 'France · Remote / International',
     summary:
-      'Fondateur du réseau pro F.R.A.I.S.E, conception et coaching de bootcamps Agents IA et architecture de pipelines multimodaux Vision, RAG & Agents LLM.',
+      'Fondateur du réseau pro F.R.A.I.S.E, créateur de SERVANT (modèles serveurs multi-langages & benchmarks Coolify), coaching de bootcamps Agents IA et architecture de pipelines Vision, RAG & Agents LLM.',
     highlights: [
       'Fondateur du réseau pro F.R.A.I.S.E (FReelance AI Studio Engineers).',
+      'Créateur de SERVANT (servant.ai.studio) : modèles serveurs open source (Node.js, Python, Go, PHP), studio Coolify Docker Compose et benchmarks multi-runtimes.',
       'Conception et coaching de bootcamps : projets agiles en équipe avec agents IA (formations.ai.studio).',
       'Architecture de pipelines multimodaux : Vision, RAG & Agents LLM (API Gemini, FastAPI, Next.js, containers Docker et suites E2E Playwright).',
     ],

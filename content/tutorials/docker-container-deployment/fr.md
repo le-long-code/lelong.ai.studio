@@ -230,7 +230,9 @@ Sites officiels, documentations conteneur et dépôts GitHub mentionnés dans ce
 | Site officiel | Plateforme d’auto-hébergement Coolify | [coolify.io](https://coolify.io/) |
 | Documentation officielle | Documentation officielle Coolify | [coolify.io/docs](https://coolify.io/docs) |
 | Documentation officielle | Next.js Self-Hosting & Standalone | [nextjs.org — Deploying](https://nextjs.org/docs/app/getting-started/deploying) |
+| Site officiel | SERVANT — Templates Serveurs & Studio Coolify | [servant.ai.studio](https://servant.ai.studio) |
 | Dépôt GitHub | `coollabsio/coolify` | [github.com/coollabsio/coolify](https://github.com/coollabsio/coolify) |
 | Dépôt GitHub | `docker/compose` | [github.com/docker/compose](https://github.com/docker/compose) |
+| Dépôt GitHub | `le-long-code/servant` (Templates Stdlib & Production V1.1) | [github.com/le-long-code/servant](https://github.com/le-long-code/servant) |
 | Profil GitHub | LE Long (`le-long-code`) | [github.com/le-long-code](https://github.com/le-long-code) |
 

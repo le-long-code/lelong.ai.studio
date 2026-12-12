@@ -230,7 +230,9 @@ Official websites, container documentation, and GitHub repositories referenced t
 | Official Website | Coolify Self-Hosting Platform | [coolify.io](https://coolify.io/) |
 | Official Documentation | Coolify Documentation | [coolify.io/docs](https://coolify.io/docs) |
 | Official Documentation | Next.js Self-Hosting & Standalone Output | [nextjs.org — Deploying](https://nextjs.org/docs/app/getting-started/deploying) |
+| Official Website | SERVANT — Agent Native Server Templates & Coolify Studio | [servant.ai.studio](https://servant.ai.studio) |
 | GitHub Repository | `coollabsio/coolify` | [github.com/coollabsio/coolify](https://github.com/coollabsio/coolify) |
 | GitHub Repository | `docker/compose` | [github.com/docker/compose](https://github.com/docker/compose) |
+| GitHub Repository | `le-long-code/servant` (Stdlib & Production V1.1 Templates) | [github.com/le-long-code/servant](https://github.com/le-long-code/servant) |
 | GitHub Profile | LE Long (`le-long-code`) | [github.com/le-long-code](https://github.com/le-long-code) |
 

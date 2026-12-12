@@ -196,7 +196,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Selected Engineering Work',
       heading: 'Featured Projects & Case Studies',
       description:
-        'Google AI Studio ecosystem platforms (F.R.A.I.S.E & Formations AI Studio), applied vision/RAG pipelines, community systems, cross-platform mobile education, and 24x7 aviation software.',
+        'Google AI Studio ecosystem platforms (F.R.A.I.S.E, Formations AI Studio & SERVANT), applied vision/RAG pipelines, community systems, cross-platform mobile education, and 24x7 aviation software.',
       filterAria: 'Filter projects by domain',
       showingCountLabel: 'Showing',
       emptyFilter: 'No case studies match this filter.',
@@ -370,7 +370,7 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       eyebrow: 'Réalisations sélectionnées',
       heading: 'Projets & Études de cas',
       description:
-        'Plateformes de l’écosystème Google AI Studio (F.R.A.I.S.E & Formations AI Studio), pipelines Vision/RAG, systèmes communautaires, mobile éducatif et systèmes aéronautiques 24h/24.',
+        'Plateformes de l’écosystème Google AI Studio (F.R.A.I.S.E, Formations AI Studio & SERVANT), pipelines Vision/RAG, systèmes communautaires, mobile éducatif et systèmes aéronautiques 24h/24.',
       filterAria: 'Filtrer les projets par domaine',
       showingCountLabel: 'Affichage',
       emptyFilter: 'Aucune étude de cas ne correspond à ce filtre.',

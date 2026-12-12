@@ -7,6 +7,7 @@ export type AccentDomain =
   | 'community-platform'
   | 'web-mobile'
   | 'aviation-critical'
+  | 'servant-infra'
   | 'devops-security'
   | 'leadership';
 
@@ -102,6 +103,19 @@ const DOMAIN_ACCENTS: Record<AccentDomain, DomainAccentTokens> = {
     svgPrimaryHex: '#D97706',
     svgSecondaryHex: '#0284C7',
   },
+  'servant-infra': {
+    domain: 'servant-infra',
+    textClass: 'text-sky-700 dark:text-cyan-400',
+    hoverTextClass: 'group-hover:text-sky-700 dark:group-hover:text-cyan-400',
+    bulletClass: 'bg-sky-600 dark:bg-cyan-400',
+    borderHoverClass: 'hover:border-sky-300 dark:hover:border-cyan-500/40',
+    topAccentGradientClass: 'from-sky-600 via-teal-500 to-indigo-500',
+    softWashClass:
+      'from-sky-500/[0.07] via-teal-500/[0.04] to-transparent dark:from-sky-500/[0.12] dark:via-teal-500/[0.06] dark:to-transparent',
+    timelineDotClass: 'bg-gradient-to-br from-sky-500 to-teal-400',
+    svgPrimaryHex: '#0284C7',
+    svgSecondaryHex: '#14B8A6',
+  },
   'devops-security': {
     domain: 'devops-security',
     textClass: 'text-amber-700 dark:text-amber-400',
@@ -136,6 +150,8 @@ export function getProjectAccent(slug: string, category?: ProjectCategory): Doma
       return DOMAIN_ACCENTS['ai-studio-network'];
     case 'formations-ai-studio':
       return DOMAIN_ACCENTS['ai-studio-coaching'];
+    case 'servant-ai-studio':
+      return DOMAIN_ACCENTS['servant-infra'];
     case 'ai-vision-agent-pipeline':
       return DOMAIN_ACCENTS['ai-vision'];
     case 'hackathon-community-platform':

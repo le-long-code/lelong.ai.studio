@@ -7,7 +7,7 @@ import { getTutorials } from '@/lib/tutorials';
 import { buildCanonicalUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date('2026-12-07T00:00:00.000Z');
+  const lastModified = new Date('2026-12-12T00:00:00.000Z');
   const tutorials = getTutorials('en');
   const bespokeSlugs = new Set(tutorials.map((t) => t.slug));
   const markdownTutorials = getMarkdownTutorials('en').filter(

@@ -15,4 +15,4 @@ secondaryCtaLabel: Contact
 secondaryCtaHref: "#contact"
 ---
 
-ENSIMAG Software Engineer (25+ years of experience, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E founder), AI Agents bootcamp coaching (formations.ai.studio), RAG, and Full-Stack delivery.
+ENSIMAG Software Engineer (25+ years of experience, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E & SERVANT), AI Agents bootcamp coaching (formations.ai.studio), RAG, and Full-Stack delivery.

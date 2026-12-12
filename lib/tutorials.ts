@@ -554,6 +554,13 @@ export const TUTORIAL_USEFUL_LINKS: Record<
           url: 'https://formations.ai.studio',
         },
         {
+          label: 'SERVANT — SERvers for Agent Native Teams',
+          category: 'official-website',
+          description:
+            'Multi-language server templates (Node 26, Python 3.15, Go 1.27, PHP 8.6), Coolify Compose configs, and container benchmarks.',
+          url: 'https://servant.ai.studio',
+        },
+        {
           label: 'Google GenAI JS/TS SDK (googleapis/js-genai)',
           category: 'github-repo',
           description:
@@ -566,6 +573,13 @@ export const TUTORIAL_USEFUL_LINKS: Record<
           description:
             'Official Next.js framework repository, issue tracker, and App Router examples.',
           url: 'https://github.com/vercel/next.js',
+        },
+        {
+          label: 'SERVANT on GitHub (le-long-code/servant)',
+          category: 'github-repo',
+          description:
+            'Open-source Stdlib LTS & Production V1.1 Docker/Coolify server templates and benchmark harness (MIT).',
+          url: 'https://github.com/le-long-code/servant',
         },
         {
           label: 'LE Long on GitHub (le-long-code)',
@@ -617,6 +631,13 @@ export const TUTORIAL_USEFUL_LINKS: Record<
           url: 'https://formations.ai.studio',
         },
         {
+          label: 'SERVANT — SERvers for Agent Native Teams',
+          category: 'official-website',
+          description:
+            'Templates serveurs multi-langages (Node 26, Python 3.15, Go 1.27, PHP 8.6), configurations Coolify et benchmarks conteneurs.',
+          url: 'https://servant.ai.studio',
+        },
+        {
           label: 'SDK Google GenAI JS/TS (googleapis/js-genai)',
           category: 'github-repo',
           description:
@@ -629,6 +650,13 @@ export const TUTORIAL_USEFUL_LINKS: Record<
           description:
             'Dépôt officiel du framework Next.js, suivi des versions et exemples App Router.',
           url: 'https://github.com/vercel/next.js',
+        },
+        {
+          label: 'SERVANT sur GitHub (le-long-code/servant)',
+          category: 'github-repo',
+          description:
+            'Dépôt open-source MIT des templates serveurs Stdlib LTS & Production V1.1 prêts pour Docker et Coolify.',
+          url: 'https://github.com/le-long-code/servant',
         },
         {
           label: 'LE Long sur GitHub (le-long-code)',

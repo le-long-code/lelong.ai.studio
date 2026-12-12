@@ -262,7 +262,7 @@ test('repository content/ directory passes schema validation and EN/FR bilingual
   const enMarkdownProjects = getMarkdownProjects('en');
   const frMarkdownProjects = getMarkdownProjects('fr');
   assert.equal(enMarkdownProjects.length, frMarkdownProjects.length);
-  assert.ok(enMarkdownProjects.length >= 2);
+  assert.ok(enMarkdownProjects.length >= 3);
 
   const enMerged = getMergedProjects('en');
   const frMerged = getMergedProjects('fr');
@@ -275,9 +275,22 @@ test('repository content/ directory passes schema validation and EN/FR bilingual
   assert.ok(fraiseFr?.markdownBody);
   assert.equal(fraiseEn?.diagramId, 'fraise-ai-studio');
 
+  const servantEn = getMergedProjectBySlug('servant-ai-studio', 'en');
+  const servantFr = getMergedProjectBySlug('servant-ai-studio', 'fr');
+  assert.ok(servantEn?.markdownBody);
+  assert.ok(servantFr?.markdownBody);
+  assert.equal(servantEn?.diagramId, 'servant-ai-studio');
+  assert.equal(servantFr?.diagramId, 'servant-ai-studio');
+  assert.equal(servantEn?.liveUrl, 'https://servant.ai.studio');
+  assert.equal(servantFr?.githubUrl, 'https://github.com/le-long-code/servant');
+
   const adjacent = getAdjacentMergedProjects('formations-ai-studio', 'en');
   assert.equal(adjacent.prev?.slug, 'fraise-ai-studio');
-  assert.equal(adjacent.next?.slug, 'ai-vision-agent-pipeline');
+  assert.equal(adjacent.next?.slug, 'servant-ai-studio');
+
+  const servantAdjacent = getAdjacentMergedProjects('servant-ai-studio', 'en');
+  assert.equal(servantAdjacent.prev?.slug, 'formations-ai-studio');
+  assert.equal(servantAdjacent.next?.slug, 'ai-vision-agent-pipeline');
 
   const homeEn = getHomeSectionOverrides('en');
   const homeFr = getHomeSectionOverrides('fr');

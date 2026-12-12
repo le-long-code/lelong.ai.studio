@@ -374,7 +374,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
         educationAndInfo: 'Formation, Langues & Informations',
       },
       summary:
-        'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, dont systèmes critiques 24h/24) alliant architecture Google AI Studio (fondateur F.R.A.I.S.E), coaching bootcamps Agents IA (formations.ai.studio), RAG...',
+        'Ingénieur Logiciel ENSIMAG (25+ ans d’expérience, systèmes critiques 24h/24) alliant architecture Google AI Studio (F.R.A.I.S.E, SERVANT), coaching bootcamps Agents IA (formations.ai.studio) et RAG.',
       skillLines: [
         {
           category: 'AI Studio & Agents IA',
@@ -405,11 +405,11 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
           duration: '',
           title: 'Fondateur, Architecte Google AI Studio & Coach Agents IA',
           organization:
-            'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
+            'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio · SERVANT (servant.ai.studio)',
           bullets: [
-            'Fondateur du réseau pro F.R.A.I.S.E (FReelance AI Studio Engineers)',
+            'Fondateur du réseau pro F.R.A.I.S.E (FReelance AI Studio Engineers) et créateur de SERVANT (templates serveurs Node/Python/Go/PHP & Coolify pour agents IA)',
             'Conception et coaching de bootcamps : projets agiles en équipe avec agents IA.',
-            'Architecture de pipelines multimodaux : Vision, RAG & Agents LLM (API Gemini, FastAPI, Next.js, containers Docker et suites E2E Playwright).',
+            'Architecture de pipelines multimodaux : Vision, RAG & Agents LLM (API Gemini, FastAPI, Next.js, Docker/Coolify et suites E2E Playwright).',
           ],
         },
         {
@@ -481,7 +481,7 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
       educationAndInfo: 'Education, Languages & Details',
     },
     summary:
-      'ENSIMAG Software Engineer (25+ years of experience, including 24x7 critical systems) combining Google AI Studio architecture (F.R.A.I.S.E founder), AI Agents bootcamp coaching (formations.ai.studio), RAG...',
+      'ENSIMAG Software Engineer (25+ years, including 24x7 critical systems) combining Google AI Studio architecture (F.R.A.I.S.E, SERVANT), AI Agents bootcamp coaching (formations.ai.studio), and RAG.',
     skillLines: [
       {
         category: 'AI Studio & AI Agents',
@@ -509,11 +509,11 @@ export function getCompactCvDocument(locale: Locale = 'en'): CompactCvDocument {
         period: '2026',
         duration: '',
         title: 'Founder, Google AI Studio Architect & AI Agent Coach',
-        organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio (formations.ai.studio)',
+        organization: 'F.R.A.I.S.E (fraise.ai.studio) · Formations AI Studio · SERVANT (servant.ai.studio)',
         bullets: [
-          'Founder of the F.R.A.I.S.E (FReelance AI Studio Engineers) professional network',
+          'Founder of F.R.A.I.S.E (FReelance AI Studio Engineers) network and creator of SERVANT (multi-runtime Node/Python/Go/PHP & Coolify templates for AI agents)',
           'Bootcamp design & coaching: agile team projects with AI agents.',
-          'Multimodal pipeline architecture: Vision, RAG & LLM Agents (Gemini API, FastAPI, Next.js, Docker containers, and Playwright E2E suites).',
+          'Multimodal pipeline architecture: Vision, RAG & LLM Agents (Gemini API, FastAPI, Next.js, Docker/Coolify, and Playwright E2E suites).',
         ],
       },
       {
@@ -643,7 +643,7 @@ export function getTwoColCvDocument(locale: Locale = 'en'): TwoColCvDocument {
       flagshipPlatforms: [
         { name: 'F.R.A.I.S.E', role: 'Réseau pro AI Studio', url: 'https://fraise.ai.studio' },
         { name: 'Formations AI Studio', role: 'Bootcamps Agents IA', url: 'https://formations.ai.studio' },
-        { name: 'Portfolio & Études de cas', role: 'Architecture & Guides', url: 'https://lelong.ai.studio' },
+        { name: 'SERVANT', role: 'Serveurs & Coolify IA', url: 'https://servant.ai.studio' },
       ],
     };
   }
@@ -700,7 +700,7 @@ export function getTwoColCvDocument(locale: Locale = 'en'): TwoColCvDocument {
     flagshipPlatforms: [
       { name: 'F.R.A.I.S.E', role: 'Freelance AI Studio Network', url: 'https://fraise.ai.studio' },
       { name: 'Formations AI Studio', role: 'AI Agents Bootcamps', url: 'https://formations.ai.studio' },
-      { name: 'Portfolio & Case Studies', role: 'Architecture & Guides', url: 'https://lelong.ai.studio' },
+      { name: 'SERVANT', role: 'Agent Server Templates', url: 'https://servant.ai.studio' },
     ],
   };
 }

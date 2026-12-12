@@ -91,6 +91,7 @@ interface AnimatedProjectDiagramProps {
 const SUPPORTED_DIAGRAM_SLUGS = new Set([
   'fraise-ai-studio',
   'formations-ai-studio',
+  'servant-ai-studio',
   'ai-vision-agent-pipeline',
   'hackathon-community-platform',
   'fullstack-lms-mobile-suite',
@@ -271,6 +272,109 @@ export default function AnimatedProjectDiagram({ slug, locale }: AnimatedProject
           {isFr
             ? 'Parcours double gratuit & payant : apprentissage continu des bonnes pratiques agents IA et validation automatisée.'
             : 'Dual free & paid training architecture: keeping engineering teams aligned with fast-evolving AI agent best practices.'}
+        </figcaption>
+      </figure>
+    );
+  }
+
+  if (slug === 'servant-ai-studio') {
+    return (
+      <figure className="my-6 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 sm:p-6 dark:border-zinc-800 dark:bg-[#0D1117]">
+        <svg
+          viewBox="0 0 920 340"
+          fill="none"
+          role="img"
+          aria-label={
+            isFr
+              ? 'Schéma animé SERVANT reliant 9 modèles Node.js, Python, Go et PHP au contrat JSON /health et à Coolify Docker Compose'
+              : 'Animated architecture diagram for SERVANT multi-runtime server templates, JSON contract, and Coolify Compose deployment'
+          }
+          className="h-auto w-full"
+        >
+          <defs>
+            <linearGradient id="servant-arch-grad" x1="60" y1="160" x2="860" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0284C7" />
+              <stop offset="50%" stopColor="#14B8A6" />
+              <stop offset="100%" stopColor="#6366F1" />
+            </linearGradient>
+          </defs>
+
+          <path
+            d="M 245 104 C 305 104, 315 150, 365 150 M 245 216 C 305 216, 315 170, 365 170 M 575 160 H 665"
+            stroke="url(#servant-arch-grad)"
+            strokeWidth="2.4"
+            strokeDasharray="6 6"
+            className={flowClass}
+          />
+          <path
+            d="M 470 236 V 274 H 775 V 236"
+            stroke="#14B8A6"
+            strokeOpacity="0.55"
+            strokeWidth="2"
+            strokeDasharray="6 6"
+            className={flowClass}
+          />
+
+          <rect x="35" y="56" width="210" height="96" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <text x="55" y="92" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            01. V1 Stdlib LTS (4)
+          </text>
+          <text x="55" y="114" className="fill-sky-700 dark:fill-sky-400" fontSize="11">
+            Node 26 · Python 3.15 · Go 1.27 · PHP 8.6
+          </text>
+          <text x="55" y="134" className="fill-zinc-500 dark:fill-zinc-400" fontSize="10.5">
+            {isFr ? 'Zéro dépendance externe' : 'Zero external dependencies'}
+          </text>
+
+          <rect x="35" y="168" width="210" height="96" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <text x="55" y="204" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            02. V1.1 Production (5)
+          </text>
+          <text x="55" y="226" className="fill-teal-700 dark:fill-teal-400" fontSize="11">
+            Fastify · FastAPI · Fiber · FrankenPHP
+          </text>
+          <text x="55" y="246" className="fill-zinc-500 dark:fill-zinc-400" fontSize="10.5">
+            + PHP-FPM + Nginx Sidecar
+          </text>
+
+          <rect x="365" y="84" width="210" height="152" rx="14" className="fill-white stroke-sky-500/60 dark:fill-[#131922] dark:stroke-cyan-400/50" strokeWidth="1.8" />
+          <text x="470" y="122" textAnchor="middle" className="fill-zinc-900 dark:fill-zinc-100" fontSize="14" fontWeight="600">
+            Unified API Contract
+          </text>
+          <rect x="387" y="138" width="166" height="24" rx="6" className="fill-sky-50 dark:fill-sky-950/50" />
+          <text x="470" y="154" textAnchor="middle" className="fill-sky-700 dark:fill-sky-300" fontSize="11" fontWeight="600">
+            GET / &amp; GET /health
+          </text>
+          <text x="470" y="186" textAnchor="middle" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
+            {isFr ? 'Sonde hôte + Benchmark Lab' : 'Host Probe + Benchmark Lab'}
+          </text>
+          <text x="470" y="210" textAnchor="middle" className="fill-teal-700 dark:fill-teal-400" fontSize="11" fontWeight="600">
+            ./scripts/benchmark.sh
+          </text>
+
+          <rect x="665" y="84" width="220" height="152" rx="12" className="fill-white stroke-zinc-200 dark:fill-[#131922] dark:stroke-zinc-700" strokeWidth="1.5" />
+          <circle cx="775" cy="128" r="18" className="fill-indigo-50 stroke-indigo-500 dark:fill-indigo-950/40 dark:stroke-indigo-400" strokeWidth="1.6" />
+          <path d="M 767 128 L 773 134 L 784 122" stroke="#6366F1" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="775" y="174" textAnchor="middle" className="fill-zinc-900 dark:fill-zinc-100" fontSize="13" fontWeight="600">
+            Coolify Compose Studio
+          </text>
+          <text x="775" y="196" textAnchor="middle" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
+            {isFr ? 'expose: ["3000"] · Limites RAM' : 'expose: ["3000"] · RAM Guardrails'}
+          </text>
+          <text x="775" y="216" textAnchor="middle" className="fill-indigo-700 dark:fill-indigo-400" fontSize="11">
+            servant.ai.studio
+          </text>
+
+          <text x="622" y="298" textAnchor="middle" className="fill-teal-700 dark:fill-teal-400" fontSize="11" fontWeight="600">
+            {isFr
+              ? 'Comparaison coûts VPS (Hetzner CX22 / Cloud Run) & empreinte mémoire RSS'
+              : 'VPS Cost Estimator (Coolify / Cloud Run) & Real RSS Memory Footprint'}
+          </text>
+        </svg>
+        <figcaption className="mt-2 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          {isFr
+            ? 'Flux SERVANT : 9 variantes Stdlib & Production alignées sur un contrat JSON commun, benchées et prêtes pour Coolify.'
+            : 'SERVANT workflow: 9 Stdlib and Production templates sharing one JSON contract, benchmarked and ready for Coolify Compose.'}
         </figcaption>
       </figure>
     );

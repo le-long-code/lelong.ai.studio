@@ -33,11 +33,13 @@ test('getAdjacentProjects returns proper previous and next case studies', () => 
 });
 
 test('filterProjectsByCategory returns all items or narrows by category', () => {
-  assert.equal(filterProjectsByCategory(PROJECTS, 'all').length, 6);
+  assert.equal(filterProjectsByCategory(PROJECTS, 'all').length, 7);
   const aiStudioOnly = filterProjectsByCategory(PROJECTS, 'ai-studio');
-  assert.equal(aiStudioOnly.length, 2);
+  assert.equal(aiStudioOnly.length, 3);
   assert.equal(aiStudioOnly[0].liveUrl, 'https://fraise.ai.studio');
   assert.equal(aiStudioOnly[1].liveUrl, 'https://formations.ai.studio');
+  assert.equal(aiStudioOnly[2].liveUrl, 'https://servant.ai.studio');
+  assert.equal(aiStudioOnly[2].githubUrl, 'https://github.com/le-long-code/servant');
 
   const aiOnly = filterProjectsByCategory(PROJECTS, 'ai-vision');
   assert.equal(aiOnly.length, 1);
@@ -80,6 +82,7 @@ test('PROFILE and SKILL_GROUPS reflect Google AI Studio focus without exposing d
   assert.ok(allSkillsText.includes('Google AI Studio'));
   assert.ok(allSkillsText.includes('F.R.A.I.S.E'));
   assert.ok(allSkillsText.includes('formations.ai.studio'));
+  assert.ok(allSkillsText.includes('servant.ai.studio'));
   assert.ok(allSkillsText.includes('RAG'));
   assert.ok(allSkillsText.includes('Go'));
   assert.ok(allSkillsText.includes('NextJS'));

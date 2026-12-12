@@ -36,13 +36,16 @@ export const metadata: Metadata = {
     template: '%s | LE Long',
   },
   description:
-    'ENSIMAG Software Engineer (25+ years, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E), AI Agents bootcamp coaching (formations.ai.studio), RAG & Full-Stack delivery.',
+    'ENSIMAG Software Engineer (25+ years, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E & SERVANT), AI Agents bootcamp coaching (formations.ai.studio), RAG & Full-Stack delivery.',
   keywords: [
     'LE Long',
     'Google AI Studio',
     'F.R.A.I.S.E',
     'fraise.ai.studio',
     'formations.ai.studio',
+    'SERVANT',
+    'servant.ai.studio',
+    'Coolify',
     'AI Agents',
     'Bootcamp Coach',
     'ENSIMAG',
@@ -62,13 +65,13 @@ export const metadata: Metadata = {
     siteName: 'LE Long — Engineering Portfolio',
     title: 'LE Long — Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach',
     description:
-      'ENSIMAG Software Engineer (25+ years, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E), AI Agents bootcamp coaching (formations.ai.studio), RAG & Full-Stack delivery.',
+      'ENSIMAG Software Engineer (25+ years, including 24x7 critical systems) uniting Google AI Studio architecture (F.R.A.I.S.E & SERVANT), AI Agents bootcamp coaching (formations.ai.studio), RAG & Full-Stack delivery.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'LE Long — Google AI Studio Architect · Full-Stack AI Agents Engineer · Bootcamp Coach',
     description:
-      'ENSIMAG Software Engineer (25+ years) uniting Google AI Studio architecture (fraise.ai.studio) and AI Agents bootcamp coaching (formations.ai.studio).',
+      'ENSIMAG Software Engineer (25+ years) uniting Google AI Studio architecture (fraise.ai.studio, servant.ai.studio) and AI Agents bootcamp coaching (formations.ai.studio).',
   },
 };
 
@@ -107,6 +110,8 @@ const siteJsonLd = {
         'https://github.com/le-long-code',
         'https://fraise.ai.studio',
         'https://formations.ai.studio',
+        'https://servant.ai.studio',
+        'https://github.com/le-long-code/servant',
         buildCanonicalUrl('/'),
       ],
       knowsLanguage: ['fr', 'en'],
@@ -117,9 +122,10 @@ const siteJsonLd = {
         'AI Agents',
         'Retrieval-Augmented Generation (RAG)',
         'Design Patterns & Microservices',
+        'Multi-Runtime Server Templates (Node.js, Python, Go, PHP)',
         'FastAPI & NextJS',
         'TypeScript & Python',
-        'Playwright & Docker',
+        'Playwright, Docker & Coolify',
         'OWASP & GDPR',
       ],
     },

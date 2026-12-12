@@ -9,6 +9,7 @@ import {
 test('getProjectAccent maps each case study to a distinct domain visual signature', () => {
   const fraise = getProjectAccent('fraise-ai-studio', 'ai-studio');
   const formations = getProjectAccent('formations-ai-studio', 'ai-studio');
+  const servant = getProjectAccent('servant-ai-studio', 'ai-studio');
   const ai = getProjectAccent('ai-vision-agent-pipeline', 'ai-vision');
   const community = getProjectAccent('hackathon-community-platform', 'architecture');
   const lms = getProjectAccent('fullstack-lms-mobile-suite', 'web-mobile');
@@ -17,12 +18,14 @@ test('getProjectAccent maps each case study to a distinct domain visual signatur
   const domains = new Set([
     fraise.domain,
     formations.domain,
+    servant.domain,
     ai.domain,
     community.domain,
     lms.domain,
     aviation.domain,
   ]);
-  assert.equal(domains.size, 6);
+  assert.equal(domains.size, 7);
+  assert.equal(servant.domain, 'servant-infra');
   assert.ok(ai.topAccentGradientClass.includes('from-'));
   assert.ok(aviation.svgPrimaryHex.startsWith('#'));
 });
