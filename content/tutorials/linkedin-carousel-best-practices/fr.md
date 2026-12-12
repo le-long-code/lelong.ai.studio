@@ -107,8 +107,9 @@ La régularité l’emporte toujours sur les coups d’éclat isolés. Alternez 
 
 1. **Capturer au fil de l’eau (5 min)** : dès qu’un problème technique ou un choix d’architecture vous marque, notez 4 puces dans un brouillon du studio.
 2. **Mettre en slides & auditer (20 min)** : choisissez un modèle dans le [Créateur de Slides PDF LinkedIn](/fr/ai-studio/linkedin-slides), répartissez sur 5 à 8 slides et consultez le **Contrôle de lisibilité LinkedIn** intégré.
-3. **Peaufiner l’accroche (10 min)** : ouvrez l’onglet **Post & Accroche**, vérifiez les 210 premiers caractères dans l’aperçu en direct et préparez le premier commentaire.
-4. **Exporter & publier (10 min)** : cliquez sur **Télécharger PDF LinkedIn**, contrôlez visuellement les pages, cliquez sur **Ajouter un document (`+`)** dans LinkedIn, renseignez un titre explicite, publiez et ajoutez votre lien en 1er commentaire.
+3. **Relire ou enregistrer en mode Lecteur (5 min)** : lancez le **Lecteur fenêtre**, le mode **Flottant** (pour éditer en direct tout en prévisualisant) ou le mode **Plein écran** avec le **minuteur de défilement (2s / 3s / 5s / 8s)** et le **Mode épuré (`H`)** afin de valider le rythme de lecture ou capturer un aperçu vidéo propre.
+4. **Peaufiner l’accroche (10 min)** : ouvrez l’onglet **Post & Accroche**, vérifiez les 210 premiers caractères dans l’aperçu en direct et préparez le premier commentaire.
+5. **Exporter & publier (5 min)** : cliquez sur **Télécharger PDF LinkedIn**, contrôlez visuellement les pages, cliquez sur **Ajouter un document (`+`)** dans LinkedIn, renseignez un titre explicite, publiez et ajoutez votre lien en 1er commentaire.
 
 ---
 

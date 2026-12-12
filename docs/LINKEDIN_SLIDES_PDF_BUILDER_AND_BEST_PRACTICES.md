@@ -52,10 +52,12 @@ This document serves as both the **engineering reference** for the AI Studio **L
 │  • Primary: IndexedDB ("lelong-linkedin-slides-db", stores: decks, meta)│
 │  • Fallbacks: localStorage -> in-memory map (with explicit seeded flag) │
 ├─────────────────────────────────────────────────────────────────────────┤
-│                    Layer 4: Next.js App Router & Canvas Export          │
+│                    Layer 4: Next.js App Router, Player & Canvas Export    │
 │  app/ai-studio/linkedin-slides/page.tsx & fr/ai-studio/linkedin-slides  │
 │  components/linkedin-slides/*                                           │
 │  • Live WYSIWYG slide preview + 2x high-DPI Canvas JPEG/PNG exporter    │
+│  • Window, Floating (draggable S/L), & Full-Screen presentation modes   │
+│  • Auto-play timer (2s/3s/5s/8s), loop, clean recording HUD (`H`)       │
 │  • Tabbed editor (Slide Content, Style & Format, Post & Hook)           │
 └─────────────────────────────────────────────────────────────────────────┘
 ```

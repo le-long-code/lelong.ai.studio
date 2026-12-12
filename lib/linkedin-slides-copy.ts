@@ -95,6 +95,30 @@ export interface LinkedInSlidesCopy {
     body: string;
     createFromTemplateBtn: string;
   };
+  player: {
+    theaterBtn: string;
+    floatingBtn: string;
+    fullscreenBtn: string;
+    theaterTitle: string;
+    floatingTitle: string;
+    fullscreenTitle: string;
+    playBtn: string;
+    pauseBtn: string;
+    intervalLabel: string;
+    loopOnLabel: string;
+    loopOffLabel: string;
+    hideControlsBtn: string;
+    showControlsBtn: string;
+    compactSizeBtn: string;
+    largeSizeBtn: string;
+    switchTheaterBtn: string;
+    switchFloatingBtn: string;
+    enterFullscreenBtn: string;
+    exitFullscreenBtn: string;
+    closeBtn: string;
+    keyboardHint: string;
+    cleanModeHint: string;
+  };
 }
 
 export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
@@ -209,6 +233,30 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       body: 'Start a fresh LinkedIn PDF deck from one of the proven weekly templates or import a JSON backup.',
       createFromTemplateBtn: 'Choose Starter Template',
     },
+    player: {
+      theaterBtn: 'Window Player',
+      floatingBtn: 'Floating',
+      fullscreenBtn: 'Full Screen',
+      theaterTitle: 'Window Presentation Player',
+      floatingTitle: 'Floating Player',
+      fullscreenTitle: 'Full-Screen Presentation',
+      playBtn: 'Play',
+      pauseBtn: 'Pause',
+      intervalLabel: 'Slide timer',
+      loopOnLabel: 'Loop on',
+      loopOffLabel: 'Loop off',
+      hideControlsBtn: 'Clean mode',
+      showControlsBtn: 'Show controls',
+      compactSizeBtn: 'Compact size',
+      largeSizeBtn: 'Large size',
+      switchTheaterBtn: 'Window',
+      switchFloatingBtn: 'Float',
+      enterFullscreenBtn: 'Full Screen',
+      exitFullscreenBtn: 'Exit Full Screen',
+      closeBtn: 'Close player',
+      keyboardHint: 'Space play · Arrows navigate · H clean mode · F full screen · Esc exit',
+      cleanModeHint: 'Press H or move cursor to show controls',
+    },
   },
   fr: {
     eyebrow: 'AI Studio · Atelier Publication',
@@ -320,6 +368,30 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       title: 'Aucun carrousel dans votre espace local',
       body: 'Démarrez un nouveau document PDF LinkedIn à partir d’un modèle éprouvé ou importez une sauvegarde JSON.',
       createFromTemplateBtn: 'Choisir un modèle de départ',
+    },
+    player: {
+      theaterBtn: 'Lecteur fenêtre',
+      floatingBtn: 'Flottant',
+      fullscreenBtn: 'Plein écran',
+      theaterTitle: 'Lecteur de présentation fenêtre',
+      floatingTitle: 'Lecteur flottant',
+      fullscreenTitle: 'Présentation plein écran',
+      playBtn: 'Lecture',
+      pauseBtn: 'Pause',
+      intervalLabel: 'Minuteur',
+      loopOnLabel: 'Boucle activée',
+      loopOffLabel: 'Boucle coupée',
+      hideControlsBtn: 'Mode épuré',
+      showControlsBtn: 'Afficher les contrôles',
+      compactSizeBtn: 'Taille compacte',
+      largeSizeBtn: 'Grande taille',
+      switchTheaterBtn: 'Fenêtre',
+      switchFloatingBtn: 'Flottant',
+      enterFullscreenBtn: 'Plein écran',
+      exitFullscreenBtn: 'Quitter plein écran',
+      closeBtn: 'Fermer le lecteur',
+      keyboardHint: 'Espace lecture · Flèches naviguer · H mode épuré · F plein écran · Échap fermer',
+      cleanModeHint: 'Appuyez sur H ou bougez le curseur pour afficher les contrôles',
     },
   },
 };

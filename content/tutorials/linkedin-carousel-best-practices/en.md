@@ -107,8 +107,9 @@ Publishing regularly beats publishing viral once a quarter. Use a repeatable 4-p
 
 1. **Capture during the week (5 min)**: Whenever you solve a tricky bug, write an ADR, or coach a workshop team, drop 4 bullet points into a draft deck inside the builder.
 2. **Draft & lint (20 min)**: Pick a starter template in [LinkedIn Slides PDF Builder](/ai-studio/linkedin-slides), fill 5–8 slides, and check the built-in **LinkedIn Readability Check** to trim any slide exceeding 55 words or 12-word headlines.
-3. **Hook & companion post (10 min)**: Open the **Post & Hook** tab, test your opening 210 characters in the live fold preview, and prepare your first-comment resource link.
-4. **Export, verify & publish (10 min)**: Click **Download LinkedIn PDF**, inspect the generated pages in your PDF viewer, upload via LinkedIn’s **Add a document (`+`)** button, give it an explicit document title, publish, and immediately post your first comment.
+3. **Rehearse or record in Player Mode (5 min)**: Open **Window Player**, **Floating** preview (to keep editing while watching live), or **Full Screen** with the **2s / 3s / 5s / 8s auto-play timer** and **Clean mode (`H`)** to verify reading rhythm or record a clean carousel teaser video.
+4. **Hook & companion post (10 min)**: Open the **Post & Hook** tab, test your opening 210 characters in the live fold preview, and prepare your first-comment resource link.
+5. **Export, verify & publish (5 min)**: Click **Download LinkedIn PDF**, inspect the generated pages in your PDF viewer, upload via LinkedIn’s **Add a document (`+`)** button, give it an explicit document title, publish, and immediately post your first comment.
 
 ---
 

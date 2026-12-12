@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import {
   Copy,
   Download,
@@ -25,6 +26,7 @@ import {
   type LinkedInSlide,
 } from '@/lib/linkedin-slides';
 import { getLinkedInSlidesCopy } from '@/lib/linkedin-slides-copy';
+import type { PlayerMode } from '@/lib/linkedin-slides-player';
 import {
   loadLinkedInSlidesWorkspace,
   persistLinkedInSlidesWorkspace,
@@ -33,6 +35,7 @@ import type { Locale } from '@/lib/i18n';
 import SlidePreviewCard from './SlidePreviewCard';
 import SlideEditorPanel from './SlideEditorPanel';
 import DeckBrandingPanel from './DeckBrandingPanel';
+import DeckPlayer from './DeckPlayer';
 import LinkedInPostCompanion from './LinkedInPostCompanion';
 import {
   JsonBackupModal,
@@ -64,8 +67,24 @@ export default function LinkedInSlidesWorkspace({
   const [activeTab, setActiveTab] = useState<EditorTab>('slides');
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [jsonModalOpen, setJsonModalOpen] = useState(false);
+  const [playerMode, setPlayerMode] = useState<PlayerMode>('closed');
   const [exportBusy, setExportBusy] = useState(false);
   const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const playerRootRef = useRef<HTMLDivElement | null>(null);
+
+  const handleRequestFullscreen = useCallback(() => {
+    flushSync(() => {
+      setPlayerMode('fullscreen');
+    });
+    const el = playerRootRef.current;
+    if (el && typeof el.requestFullscreen === 'function') {
+      try {
+        void Promise.resolve(el.requestFullscreen()).catch(() => {});
+      } catch {
+        // Fallback smoothly to full-viewport presentation overlay if Fullscreen API is blocked
+      }
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -386,10 +405,11 @@ export default function LinkedInSlidesWorkspace({
               deck={activeDeck}
               slide={activeSlide}
               slideIndex={safeSlideIndex}
-              prevAria={copy.slideNav.prevSlideAria}
-              nextAria={copy.slideNav.nextSlideAria}
-              counterPrefix={copy.slideNav.slideCounterPrefix}
+              copy={copy}
               onSelectSlide={setActiveSlideIndex}
+              onOpenTheater={() => setPlayerMode('theater')}
+              onOpenFloating={() => setPlayerMode('floating')}
+              onOpenFullscreen={handleRequestFullscreen}
             />
           </div>
 
@@ -494,6 +514,19 @@ export default function LinkedInSlidesWorkspace({
         onClose={() => setJsonModalOpen(false)}
         onImportDeck={handleImportDeck}
       />
+
+      {activeDeck && (
+        <DeckPlayer
+          mode={playerMode}
+          deck={activeDeck}
+          slideIndex={safeSlideIndex}
+          copy={copy}
+          rootRef={playerRootRef}
+          onSelectSlide={setActiveSlideIndex}
+          onChangeMode={setPlayerMode}
+          onRequestFullscreen={handleRequestFullscreen}
+        />
+      )}
     </div>
   );
 }
