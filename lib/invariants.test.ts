@@ -162,6 +162,17 @@ test('Markdown tutorials parse cleanly and include paired EN/FR Docker deploymen
   assert.ok(frLinkedIn, 'Expected French LinkedIn best-practices tutorial');
   assert.equal(enLinkedIn.frontmatter.alternateSlug, frLinkedIn.frontmatter.slug);
   assert.equal(frLinkedIn.frontmatter.alternateSlug, enLinkedIn.frontmatter.slug);
+
+  const enServant = enMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'agent-backend-servant-coolify'
+  );
+  const frServant = frMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'backend-agent-servant-coolify'
+  );
+  assert.ok(enServant, 'Expected English SERVANT & Coolify tutorial');
+  assert.ok(frServant, 'Expected French SERVANT & Coolify tutorial');
+  assert.equal(enServant.frontmatter.alternateSlug, frServant.frontmatter.slug);
+  assert.equal(frServant.frontmatter.alternateSlug, enServant.frontmatter.slug);
 });
 
 test('every bespoke and Markdown tutorial includes bilingual Useful Links with official websites, docs, and GitHub repos', () => {

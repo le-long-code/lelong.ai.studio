@@ -12,14 +12,13 @@ categoryLabel: AI Studio
 year: "2026"
 role: Créateur & Architecte Systèmes Principal
 clientOrContext: servant.ai.studio · Infrastructure Open Source Agent-Native
-thumbnail: /images/projects/servant-ai-studio.svg
+thumbnail: /images/projects/servant-ai-studio-live.png
 thumbnailAlt: >-
-  Aperçu de SERVANT comparant Node.js 26, Python 3.15, Go 1.27 et PHP 8.6 en
-  variantes Stdlib et Production avec contrat JSON /health unifié et
-  déploiement Coolify Docker Compose
+  Capture en direct de servant.ai.studio comparant Node.js 26, Python 3.15, Go 1.27 et PHP 8.6
+  en variantes Stdlib et Production avec mesures du Benchmark Lab et code server.mjs
 sceneSetting: indoor
 diagramId: servant-ai-studio
-mediaCaption: SERVANT Studio · Templates serveurs multi-runtimes, benchmarks et Coolify Compose
+mediaCaption: Capture en direct de servant.ai.studio · Modèles multi-runtimes, Benchmark Lab et Coolify Compose
 summary: >-
   Création de servant.ai.studio (github.com/le-long-code/servant), un atelier
   open source permettant aux équipes et agents IA de générer, benchmarker et
@@ -70,10 +69,10 @@ decisions:
 metrics:
   - label: Modèles de serveurs
     value: 9 variantes
-  - label: Limite RAM Go Stdlib
-    value: 32 Mo
-  - label: Licence
-    value: MIT Open Source
+  - label: Go Stdlib RSS · Image
+    value: 7,4 Mo · 15,2 Mo
+  - label: Débit max Go Fiber
+    value: 78 000 req/s
   - label: Plateforme en ligne
     value: servant.ai.studio
 liveUrl: https://servant.ai.studio
@@ -97,3 +96,36 @@ Choisir entre Node.js, Python, Go et PHP — ou entre bibliothèque standard et 
 | **PHP 8.6** | `php -S` (`php:8.6-cli-alpine`) | `FrankenPHP` · `PHP-FPM + Nginx` | `64 Mo` / `128 Mo` / `160 Mo` |
 | **Node.js 26 LTS** | `node:http` (`node:26-alpine`) | `Fastify 5` | `128 Mo` / `192 Mo` |
 | **Python 3.15** | `ThreadingHTTPServer` | `FastAPI + Uvicorn` | `128 Mo` / `256 Mo` |
+
+### Benchmark Lab & Sorties Live des Conteneurs
+
+Mesures relevées sur [servant.ai.studio](https://servant.ai.studio) sur les 9 variantes Stdlib V1 et Production V1.1 :
+
+| Runtime & Variante | Code | Cold · p50 | Req/sec | RSS · Image | Limite Coolify |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Go · net/http** *(Stdlib)* | `27 LOC` | `14 ms · 0.16 ms` | `46 500` | `7,4 Mo · 15,2 Mo` | `32M / 0.25 CPU` |
+| **Go · Fiber v2** *(Prod)* | `25 LOC` | `18 ms · 0.11 ms` | `78 000` | `12,8 Mo · 21,4 Mo` | `48M / 0.50 CPU` |
+| **PHP · php -S** *(Stdlib)* | `8 LOC` | `41 ms · 0.78 ms` | `4 100` | `16,4 Mo · 88 Mo` | `64M / 0.50 CPU` |
+| **Python · Stdlib** | `19 LOC` | `92 ms · 1.48 ms` | `3 200` | `24,8 Mo · 124 Mo` | `128M / 0.50 CPU` |
+| **Node · node:http** *(Stdlib)* | `11 LOC` | `68 ms · 0.42 ms` | `18 400` | `34,2 Mo · 135 Mo` | `128M / 0.50 CPU` |
+| **PHP · FrankenPHP** *(Prod)* | `18 LOC` | `74 ms · 0.34 ms` | `22 400` | `38,4 Mo · 138 Mo` | `128M / 0.50 CPU` |
+| **PHP-FPM + Nginx** *(Prod)* | `8 LOC` | `145 ms · 0.62 ms` | `11 800` | `44,6 Mo · 141 Mo` | `160M / 0.75 CPU` |
+| **Node · Fastify 5** *(Prod)* | `14 LOC` | `118 ms · 0.28 ms` | `34 200` | `48,6 Mo · 152 Mo` | `192M / 0.75 CPU` |
+| **Python · FastAPI** *(Prod)* | `14 LOC` | `310 ms · 0.58 ms` | `16 800` | `64,2 Mo · 172 Mo` | `256M / 0.75 CPU` |
+
+Exemple de réponse JSON unifiée (`GET /` sur `templates/node/server.mjs`, `11 LOC · 461 B`) et commande de benchmark Docker :
+
+```json
+{
+  "service": "servant",
+  "runtime": "node-26-lts",
+  "status": "ok",
+  "timestamp": "2026-12-12T14:00:00.000Z"
+}
+```
+
+```bash
+VARIANT=all REQUESTS=200 ./scripts/benchmark.sh
+```
+
+Vous souhaitez associer une application Agents IA Next.js à un microservice SERVANT sur Coolify ? Consultez le tutoriel : [Coupler des Agents IA à un backend SERVANT sur Coolify](/tutoriels/backend-agent-servant-coolify).

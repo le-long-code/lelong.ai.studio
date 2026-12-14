@@ -195,11 +195,17 @@ test('contact form texts and validation errors are user-friendly and non-technic
 
   for (const locale of ['en', 'fr'] as const) {
     const dict = getDictionary(locale);
+    assert.ok(dict.contact.teamPhotoAlt.length > 20);
+    assert.ok(dict.contact.teamPhotoCaption.length > 10);
+    assert.equal('topicPresets' in dict.contact.form, false);
+
     const formStrings = [
       dict.contact.eyebrow,
       dict.contact.heading,
       dict.contact.description,
       dict.contact.privacyNote,
+      dict.contact.teamPhotoAlt,
+      dict.contact.teamPhotoCaption,
       ...Object.values(dict.contact.form).flatMap((val) =>
         Array.isArray(val) ? val.map((item) => `${item.label} ${item.value}`) : [String(val)]
       ),

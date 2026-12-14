@@ -261,11 +261,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     role: 'Creator & Principal Systems Architect',
     clientOrContext: 'servant.ai.studio · Open-Source Agent-Native Infrastructure',
-    thumbnail: '/images/projects/servant-ai-studio.svg',
+    thumbnail: '/images/projects/servant-ai-studio-live.png',
     thumbnailAlt:
-      'SERVANT studio preview comparing Node.js 26, Python 3.15, Go 1.27, and PHP 8.6 Stdlib and Production templates with unified /health JSON contracts and Coolify Docker Compose deployment',
+      'Live interface capture of servant.ai.studio comparing Node.js 26, Python 3.15, Go 1.27, and PHP 8.6 Stdlib and Production templates alongside Benchmark Lab metrics and server.mjs code',
     sceneSetting: 'indoor',
-    mediaCaption: 'SERVANT Studio · Multi-runtime server templates, host benchmarks, and Coolify Compose',
+    mediaCaption: 'Live capture of servant.ai.studio · Multi-runtime templates, Benchmark Lab delta & Coolify Compose',
     stack: ['Next.js', 'TypeScript', 'Node.js 26', 'Python 3.15', 'Go 1.27', 'PHP 8.6', 'Docker', 'Coolify'],
     summary:
       'Built servant.ai.studio (github.com/le-long-code/servant), an open-source workbench helping engineering teams and AI agents scaffold, benchmark, and deploy ultra-minimal JSON API servers across Coolify and serverless tiers.',
@@ -298,8 +298,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     metrics: [
       { label: 'Server Templates', value: '9 Variants' },
-      { label: 'Go Stdlib RAM Cap', value: '32 MB' },
-      { label: 'License', value: 'MIT Open Source' },
+      { label: 'Go Stdlib RSS · Image', value: '7.4 MB · 15.2 MB' },
+      { label: 'Go Fiber Peak Rate', value: '78,000 req/s' },
       { label: 'Live Platform', value: 'servant.ai.studio' },
     ],
     liveUrl: 'https://servant.ai.studio',
@@ -624,11 +624,11 @@ export const PROJECTS_FR: ProjectItem[] = [
     year: '2026',
     role: 'Créateur & Architecte Systèmes Principal',
     clientOrContext: 'servant.ai.studio · Infrastructure Open Source Agent-Native',
-    thumbnail: '/images/projects/servant-ai-studio.svg',
+    thumbnail: '/images/projects/servant-ai-studio-live.png',
     thumbnailAlt:
-      'Aperçu de SERVANT comparant Node.js 26, Python 3.15, Go 1.27 et PHP 8.6 en variantes Stdlib et Production avec contrat JSON /health unifié et déploiement Coolify Docker Compose',
+      'Capture en direct de servant.ai.studio comparant Node.js 26, Python 3.15, Go 1.27 et PHP 8.6 en variantes Stdlib et Production avec mesures du Benchmark Lab et code server.mjs',
     sceneSetting: 'indoor',
-    mediaCaption: 'SERVANT Studio · Templates serveurs multi-runtimes, benchmarks et Coolify Compose',
+    mediaCaption: 'Capture en direct de servant.ai.studio · Modèles multi-runtimes, Benchmark Lab et Coolify Compose',
     stack: ['Next.js', 'TypeScript', 'Node.js 26', 'Python 3.15', 'Go 1.27', 'PHP 8.6', 'Docker', 'Coolify'],
     summary:
       'Création de servant.ai.studio (github.com/le-long-code/servant), un atelier open source permettant aux équipes et agents IA de générer, benchmarker et déployer des API JSON minimalistes sur Coolify et architectures serverless.',
@@ -661,8 +661,8 @@ export const PROJECTS_FR: ProjectItem[] = [
     ],
     metrics: [
       { label: 'Modèles de serveurs', value: '9 variantes' },
-      { label: 'Limite RAM Go Stdlib', value: '32 Mo' },
-      { label: 'Licence', value: 'MIT Open Source' },
+      { label: 'Go Stdlib RSS · Image', value: '7,4 Mo · 15,2 Mo' },
+      { label: 'Débit max Go Fiber', value: '78 000 req/s' },
       { label: 'Plateforme en ligne', value: 'servant.ai.studio' },
     ],
     liveUrl: 'https://servant.ai.studio',

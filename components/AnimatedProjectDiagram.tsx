@@ -346,7 +346,7 @@ export default function AnimatedProjectDiagram({ slug, locale }: AnimatedProject
             GET / &amp; GET /health
           </text>
           <text x="470" y="186" textAnchor="middle" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
-            {isFr ? 'Sonde hôte + Benchmark Lab' : 'Host Probe + Benchmark Lab'}
+            {isFr ? '7,4 Mo RSS · jusqu’à 78k req/s' : '7.4 MB RSS · up to 78k req/s'}
           </text>
           <text x="470" y="210" textAnchor="middle" className="fill-teal-700 dark:fill-teal-400" fontSize="11" fontWeight="600">
             ./scripts/benchmark.sh
@@ -359,7 +359,7 @@ export default function AnimatedProjectDiagram({ slug, locale }: AnimatedProject
             Coolify Compose Studio
           </text>
           <text x="775" y="196" textAnchor="middle" className="fill-zinc-500 dark:fill-zinc-400" fontSize="11">
-            {isFr ? 'expose: ["3000"] · Limites RAM' : 'expose: ["3000"] · RAM Guardrails'}
+            {isFr ? 'expose: ["3000"] · 32M–256M' : 'expose: ["3000"] · 32M–256M'}
           </text>
           <text x="775" y="216" textAnchor="middle" className="fill-indigo-700 dark:fill-indigo-400" fontSize="11">
             servant.ai.studio

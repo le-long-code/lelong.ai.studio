@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, ExternalLink, Github, Linkedin, Send, ShieldCheck } from 'lucide-react';
+import ResilientImage from '@/components/ResilientImage';
 import { getProfile, validateContactInput, type ContactInput } from '@/lib/portfolio';
 import { getDictionary, getPrivacyHref, type Locale } from '@/lib/i18n';
 
@@ -190,6 +191,23 @@ export default function ContactForm({
                 </p>
               </div>
             </div>
+
+            <figure className="mt-8 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111114]">
+              <div className="h-[2px] w-full bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500" />
+              <div className="relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+                <ResilientImage
+                  src="/images/contact-team-collaboration.jpg"
+                  alt={dict.contact.teamPhotoAlt}
+                  fallbackTitle={dict.contact.teamPhotoCaption}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="border-t border-zinc-200 px-4 py-2.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+                {dict.contact.teamPhotoCaption}
+              </figcaption>
+            </figure>
           </div>
 
           <div className="lg:col-span-7">
@@ -226,37 +244,6 @@ export default function ContactForm({
                       value={honeypot}
                       onChange={(e) => setHoneypot(e.target.value)}
                     />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                      {formCopy.topicPresetsLabel}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {formCopy.topicPresets.map((preset) => {
-                        const selected = formData.subject === preset.value;
-                        return (
-                          <button
-                            key={preset.value}
-                            type="button"
-                            onClick={() =>
-                              setFormData((prev) => ({
-                                ...prev,
-                                subject: selected ? '' : preset.value,
-                              }))
-                            }
-                            aria-pressed={selected}
-                            className={`min-h-9 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
-                              selected
-                                ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-950/40 dark:text-blue-300'
-                                : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700'
-                            }`}
-                          >
-                            {preset.label}
-                          </button>
-                        );
-                      })}
-                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

@@ -95,13 +95,13 @@ export interface SiteDictionary {
     portfolioLabel: string;
     privacyNote: string;
     languagesLabel: string;
+    teamPhotoAlt: string;
+    teamPhotoCaption: string;
     form: {
       nameLabel: string;
       namePlaceholder: string;
       emailLabel: string;
       emailPlaceholder: string;
-      topicPresetsLabel: string;
-      topicPresets: { label: string; value: string }[];
       topicLabel: string;
       topicOptional: string;
       topicPlaceholder: string;
@@ -260,20 +260,17 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       portfolioLabel: 'Website',
       privacyNote: 'Your email stays private—simply use this form or reach out on LinkedIn.',
       languagesLabel: 'Spoken Languages',
+      teamPhotoAlt:
+        'Three software engineers collaborating happily at a sunlit wooden table with laptops and system architecture sketches overlooking a Mediterranean bay',
+      teamPhotoCaption: 'Direct engineering collaboration · France & Remote',
       form: {
         nameLabel: 'Your name',
         namePlaceholder: 'e.g. Camille Martin',
         emailLabel: 'Your email',
         emailPlaceholder: 'you@example.com',
-        topicPresetsLabel: 'Quick topic',
-        topicPresets: [
-          { label: 'AI Studio & F.R.A.I.S.E', value: 'Google AI Studio & F.R.A.I.S.E Ecosystem' },
-          { label: 'AI Agents Bootcamp', value: 'Bootcamp Coaching — formations.ai.studio' },
-          { label: 'Applied RAG & AI Systems', value: 'Applied RAG, Vision & Next.js Delivery' },
-        ],
         topicLabel: 'What is this about?',
         topicOptional: '(optional)',
-        topicPlaceholder: 'Project idea, advice, training, or collaboration',
+        topicPlaceholder: 'Any project, question, coaching request, or idea',
         messageLabel: 'Your message',
         messagePlaceholder:
           "Tell me a little about what you're looking for and when you'd like to start...",
@@ -435,20 +432,17 @@ export const SITE_DICTIONARIES: Record<Locale, SiteDictionary> = {
       privacyNote:
         'Votre adresse reste protégée : utilisez ce formulaire ou contactez-moi directement sur LinkedIn.',
       languagesLabel: 'Langues parlées',
+      teamPhotoAlt:
+        'Trois ingénieurs logiciels échangeant avec le sourire autour d’une table en bois devant ordinateurs portables et schémas d’architecture face à la mer Méditerranée',
+      teamPhotoCaption: 'Collaboration technique directe · France & Remote',
       form: {
         nameLabel: 'Votre nom',
         namePlaceholder: 'Ex. Camille Martin',
         emailLabel: 'Votre adresse e-mail',
         emailPlaceholder: 'vous@exemple.com',
-        topicPresetsLabel: 'Sujet rapide',
-        topicPresets: [
-          { label: 'AI Studio & F.R.A.I.S.E', value: 'Écosystème Google AI Studio & F.R.A.I.S.E' },
-          { label: 'Bootcamp Agents IA', value: 'Coaching Bootcamp — formations.ai.studio' },
-          { label: 'RAG Appliqué & Systèmes IA', value: 'Livraison RAG, Vision & Next.js' },
-        ],
         topicLabel: 'De quoi s’agit-il ?',
         topicOptional: '(facultatif)',
-        topicPlaceholder: 'Idée de projet, conseil, formation ou collaboration',
+        topicPlaceholder: 'Tout projet, question, besoin de formation ou idée',
         messageLabel: 'Votre message',
         messagePlaceholder:
           'Décrivez brièvement votre besoin et le calendrier souhaité...',
