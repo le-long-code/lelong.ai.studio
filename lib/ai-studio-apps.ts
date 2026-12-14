@@ -374,6 +374,34 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         contactTopic: 'Proposed WebApp: Bootcamp Lab Tracker',
       },
     },
+    {
+      id: 'video-builder-assembler',
+      status: 'proposed',
+      statusLabel: 'Proposed WebApp',
+      category: 'ai-engineering',
+      categoryLabel: 'AI & Prompts',
+      index: '10',
+      title: '10s Clip Video Builder & YouTube Assembler',
+      subtitle: 'Mount 10s Gemini / Flow clips into 60s+ MP4s locally in your browser',
+      description:
+        'Assemble 10s clips generated with the Gemini Android app or Google Flow into 1+ minute videos using IndexedDB storage, Web Worker FFmpeg stitching, last-frame PNG extraction, and a YouTube Export Kit.',
+      storageBadge: 'IndexedDB · FFmpeg WASM · YouTube Kit',
+      accentKey: 'ai-vision',
+      blueprint: {
+        problem:
+          'Generating 60s+ videos via pay-as-you-go APIs can cost $10–$36+ per minute, while consumer Gemini Pro / Flow clips are capped around 8–10s and need seamless stitching and continuous audio.',
+        capabilities: [
+          'IndexedDB blob library for 10s MP4 clips with virtual HTML5 timeline preview',
+          '1-click Extract Last Frame PNG to chain visual continuity into the next Gemini clip',
+          'Trim, reorder, mute clip audio, and overlay continuous voiceover or music MP3s',
+          'Lazy-loaded Web Worker FFmpeg WASM export + YouTube chapters & thumbnail kit',
+        ],
+        architecture:
+          'Pure timeline & FFmpeg filter builder in lib/video-builder.ts + IndexedDB mediaBlob store + lazy Web Worker WASM renderer (~1,400–1,850 LoC across 5 sprints).',
+        storageOrModel: '100% Browser Storage (IndexedDB) + Lazy FFmpeg WASM',
+        contactTopic: 'Proposed WebApp: 10s Clip Video Builder & YouTube Assembler',
+      },
+    },
   ],
   fr: [
     {
@@ -636,6 +664,34 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
           'Machine à états légère côté client avec paramètres d’atelier partageables par URL et persistance navigateur.',
         storageOrModel: 'localStorage navigateur + modèles JSON',
         contactTopic: 'WebApp proposée : Chrono Lab & Checklist Bootcamp',
+      },
+    },
+    {
+      id: 'video-builder-assembler',
+      status: 'proposed',
+      statusLabel: 'WebApp proposée',
+      category: 'ai-engineering',
+      categoryLabel: 'IA & Prompts',
+      index: '10',
+      title: 'Assembleur Vidéo 10s & Export YouTube',
+      subtitle: 'Montez vos clips Gemini / Flow de 10s en vidéos de 60s+ dans le navigateur',
+      description:
+        'Assemblez des séquences de 10s générées via l’app Gemini Android ou Google Flow en vidéos d’une minute ou plus grâce à IndexedDB, un Web Worker FFmpeg WASM, l’extraction de dernière image PNG et un kit d’export YouTube.',
+      storageBadge: 'IndexedDB · FFmpeg WASM · Kit YouTube',
+      accentKey: 'ai-vision',
+      blueprint: {
+        problem:
+          'Générer plus d’une minute par API coûte 10 à 36 $+ par minute, tandis que les clips de l’offre Gemini Pro / Flow durent ~8–10s et exigent un montage fluide avec piste audio continue.',
+        capabilities: [
+          'Bibliothèque IndexedDB pour clips MP4 de 10s avec aperçu virtuel HTML5 instantané',
+          'Extraction en 1 clic de la dernière image PNG pour chaîner la continuité visuelle',
+          'Découpe début/fin, réorganisation, coupure audio des clips et ajout voix off / musique MP3',
+          'Export MP4 via Web Worker FFmpeg WASM chargé à la demande + chapitres & miniature YouTube',
+        ],
+        architecture:
+          'Moteur pur dans lib/video-builder.ts + store IndexedDB mediaBlobs + Worker FFmpeg WASM paresseux (~1 400–1 850 LoC en 5 sprints).',
+        storageOrModel: '100 % navigateur (IndexedDB) + FFmpeg WASM à la demande',
+        contactTopic: 'WebApp proposée : Assembleur Vidéo 10s & Export YouTube',
       },
     },
   ],
