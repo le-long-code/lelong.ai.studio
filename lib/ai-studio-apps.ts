@@ -376,16 +376,17 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
     },
     {
       id: 'video-builder-assembler',
-      status: 'proposed',
-      statusLabel: 'Proposed WebApp',
+      status: 'live',
+      statusLabel: 'Live WebApp',
       category: 'ai-engineering',
       categoryLabel: 'AI & Prompts',
       index: '10',
       title: '10s Clip Video Builder & YouTube Assembler',
       subtitle: 'Mount 10s Gemini / Flow clips into 60s+ MP4s locally in your browser',
       description:
-        'Assemble 10s clips generated with the Gemini Android app or Google Flow into 1+ minute videos using IndexedDB storage, Web Worker FFmpeg stitching, last-frame PNG extraction, and a YouTube Export Kit.',
-      storageBadge: 'IndexedDB · FFmpeg WASM · YouTube Kit',
+        'Assemble 10s clips generated with the Gemini Android app or Google Flow into 1+ minute videos using IndexedDB storage, virtual HTML5 timeline preview, first/last-frame PNG extraction, and YouTube chapters.',
+      href: '/ai-studio/video-builder',
+      storageBadge: 'IndexedDB · HTML5 Timeline · YouTube Kit',
       accentKey: 'ai-vision',
       blueprint: {
         problem:
@@ -668,16 +669,17 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
     },
     {
       id: 'video-builder-assembler',
-      status: 'proposed',
-      statusLabel: 'WebApp proposée',
+      status: 'live',
+      statusLabel: 'WebApp active',
       category: 'ai-engineering',
       categoryLabel: 'IA & Prompts',
       index: '10',
       title: 'Assembleur Vidéo 10s & Export YouTube',
       subtitle: 'Montez vos clips Gemini / Flow de 10s en vidéos de 60s+ dans le navigateur',
       description:
-        'Assemblez des séquences de 10s générées via l’app Gemini Android ou Google Flow en vidéos d’une minute ou plus grâce à IndexedDB, un Web Worker FFmpeg WASM, l’extraction de dernière image PNG et un kit d’export YouTube.',
-      storageBadge: 'IndexedDB · FFmpeg WASM · Kit YouTube',
+        'Assemblez des séquences de 10s générées via l’app Gemini Android ou Google Flow en vidéos d’une minute ou plus grâce à IndexedDB, un aperçu timeline HTML5, l’extraction de première/dernière image PNG et les chapitres YouTube.',
+      href: '/fr/ai-studio/video-builder',
+      storageBadge: 'IndexedDB · Timeline HTML5 · Kit YouTube',
       accentKey: 'ai-vision',
       blueprint: {
         problem:

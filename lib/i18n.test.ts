@@ -14,6 +14,7 @@ import {
   getProjectHref,
   getTutorialHref,
   getTwoColCvHref,
+  getVideoBuilderHref,
 } from './i18n';
 import {
   getExperienceTimeline,
@@ -113,6 +114,16 @@ test('route href helpers generate expected localized paths', () => {
   assert.equal(
     getAlternateLocalePath('/fr/ai-studio/linkedin-slides', 'en'),
     '/ai-studio/linkedin-slides'
+  );
+  assert.equal(getVideoBuilderHref('en'), '/ai-studio/video-builder');
+  assert.equal(getVideoBuilderHref('fr'), '/fr/ai-studio/video-builder');
+  assert.equal(
+    getAlternateLocalePath('/ai-studio/video-builder', 'fr'),
+    '/fr/ai-studio/video-builder'
+  );
+  assert.equal(
+    getAlternateLocalePath('/fr/ai-studio/video-builder', 'en'),
+    '/ai-studio/video-builder'
   );
   assert.equal(getCvHref('en'), '/cv');
   assert.equal(getCvHref('fr'), '/fr/cv');

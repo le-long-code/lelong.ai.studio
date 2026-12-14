@@ -548,6 +548,12 @@ export function getLinkedInSlidesHref(locale: Locale): string {
     : '/ai-studio/linkedin-slides';
 }
 
+export function getVideoBuilderHref(locale: Locale): string {
+  return locale === 'fr'
+    ? '/fr/ai-studio/video-builder'
+    : '/ai-studio/video-builder';
+}
+
 export function getLegalNoticeHref(locale: Locale): string {
   return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
 }
@@ -577,6 +583,13 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
       cleanPath === '/fr/ai-studio/linkedin-slides'
     ) {
       return '/fr/ai-studio/linkedin-slides';
+    }
+    if (
+      cleanPath === '/ai-studio/video-builder' ||
+      cleanPath === '/en/ai-studio/video-builder' ||
+      cleanPath === '/fr/ai-studio/video-builder'
+    ) {
+      return '/fr/ai-studio/video-builder';
     }
     if (cleanPath === '/cv' || cleanPath === '/fr/cv' || cleanPath === '/en/cv') {
       return '/fr/cv';
@@ -639,6 +652,13 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
     cleanPath === '/en/ai-studio/linkedin-slides'
   ) {
     return '/ai-studio/linkedin-slides';
+  }
+  if (
+    cleanPath === '/fr/ai-studio/video-builder' ||
+    cleanPath === '/ai-studio/video-builder' ||
+    cleanPath === '/en/ai-studio/video-builder'
+  ) {
+    return '/ai-studio/video-builder';
   }
   if (cleanPath === '/fr/cv' || cleanPath === '/cv' || cleanPath === '/en/cv') {
     return '/cv';

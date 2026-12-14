@@ -74,6 +74,8 @@ test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', (
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'agenda', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'ai-studio', 'linkedin-slides', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'linkedin-slides', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'ai-studio', 'video-builder', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'video-builder', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv-1page', 'page.tsx'),

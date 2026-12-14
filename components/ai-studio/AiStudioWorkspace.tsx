@@ -8,6 +8,7 @@ import {
   BookOpen,
   Calendar,
   FileText,
+  Film,
   Layers,
   Presentation,
   Search,
@@ -38,6 +39,8 @@ function getAppIcon(id: string) {
       return FileText;
     case 'linkedin-slides':
       return Presentation;
+    case 'video-builder-assembler':
+      return Film;
     default:
       return Layers;
   }
