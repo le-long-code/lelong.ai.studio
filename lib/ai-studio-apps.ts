@@ -391,13 +391,13 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         problem:
           'Generating 60s+ videos via pay-as-you-go APIs can cost $10–$36+ per minute, while consumer Gemini Pro / Flow clips are capped around 8–10s and need seamless stitching and continuous audio.',
         capabilities: [
-          'IndexedDB blob library for 10s MP4 clips with virtual HTML5 timeline preview',
-          '1-click Extract Last Frame PNG to chain visual continuity into the next Gemini clip',
+          'IndexedDB blob library for 10s MP4 clips with virtual HTML5 timeline preview (16:9 & 9:16)',
+          '1-click Extract First & Last Frame PNG to chain continuity and build thumbnails',
           'Trim, reorder, mute clip audio, and overlay continuous voiceover or music MP3s',
-          'Lazy-loaded Web Worker FFmpeg WASM export + YouTube chapters & thumbnail kit',
+          'Single-threaded Web Worker FFmpeg WASM export + YouTube chapters & thumbnail kit',
         ],
         architecture:
-          'Pure timeline & FFmpeg filter builder in lib/video-builder.ts + IndexedDB mediaBlob store + lazy Web Worker WASM renderer (~1,400–1,850 LoC across 5 sprints).',
+          'Pure timeline & FFmpeg filter builder in lib/video-builder.ts + IndexedDB mediaBlobs store + lazy single-threaded WASM worker (~1,400–1,850 LoC across 4–5 sprints).',
         storageOrModel: '100% Browser Storage (IndexedDB) + Lazy FFmpeg WASM',
         contactTopic: 'Proposed WebApp: 10s Clip Video Builder & YouTube Assembler',
       },
@@ -683,13 +683,13 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         problem:
           'Générer plus d’une minute par API coûte 10 à 36 $+ par minute, tandis que les clips de l’offre Gemini Pro / Flow durent ~8–10s et exigent un montage fluide avec piste audio continue.',
         capabilities: [
-          'Bibliothèque IndexedDB pour clips MP4 de 10s avec aperçu virtuel HTML5 instantané',
-          'Extraction en 1 clic de la dernière image PNG pour chaîner la continuité visuelle',
+          'Bibliothèque IndexedDB pour clips MP4 de 10s avec aperçu virtuel HTML5 instantané (16:9 & 9:16)',
+          'Extraction en 1 clic de la première et dernière image PNG (continuité & miniatures)',
           'Découpe début/fin, réorganisation, coupure audio des clips et ajout voix off / musique MP3',
-          'Export MP4 via Web Worker FFmpeg WASM chargé à la demande + chapitres & miniature YouTube',
+          'Export MP4 via Web Worker FFmpeg WASM mono-thread + chapitres & miniature YouTube',
         ],
         architecture:
-          'Moteur pur dans lib/video-builder.ts + store IndexedDB mediaBlobs + Worker FFmpeg WASM paresseux (~1 400–1 850 LoC en 5 sprints).',
+          'Moteur pur dans lib/video-builder.ts + store IndexedDB mediaBlobs + Worker FFmpeg WASM mono-thread paresseux (~1 400–1 850 LoC en 4–5 sprints).',
         storageOrModel: '100 % navigateur (IndexedDB) + FFmpeg WASM à la demande',
         contactTopic: 'WebApp proposée : Assembleur Vidéo 10s & Export YouTube',
       },
