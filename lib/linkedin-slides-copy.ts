@@ -51,6 +51,37 @@ export interface LinkedInSlidesCopy {
     codeCaptionLabel: string;
     ctaLabelField: string;
   };
+  visualPicker: {
+    sectionTitle: string;
+    modeNone: string;
+    modeImage: string;
+    modeQr: string;
+    dropzoneTitle: string;
+    dropzoneHint: string;
+    chooseFileBtn: string;
+    pasteHint: string;
+    compressingLabel: string;
+    imageReadyLabel: string;
+    presetsHeading: string;
+    fitLabel: string;
+    fitContain: string;
+    fitCover: string;
+    altLabel: string;
+    altPlaceholder: string;
+    captionLabel: string;
+    captionPlaceholder: string;
+    removeVisualBtn: string;
+    corsWarning: string;
+    invalidFileError: string;
+    qrUrlLabel: string;
+    qrUrlPlaceholder: string;
+    useFirstCommentUrlBtn: string;
+    qrLabelField: string;
+    qrLabelPlaceholder: string;
+    qrInvalidHint: string;
+    qrLongUrlHint: string;
+    qrMobileTip: string;
+  };
   layoutNames: Record<SlideLayoutType, string>;
   branding: {
     deckTitleLabel: string;
@@ -173,6 +204,38 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       codeCaptionLabel: 'Snippet Takeaway Caption',
       ctaLabelField: 'Swipe / Action Prompt',
     },
+    visualPicker: {
+      sectionTitle: 'Slide Visual (Image or QR Code)',
+      modeNone: 'None',
+      modeImage: 'Image',
+      modeQr: 'QR Code',
+      dropzoneTitle: 'Drop an image, upload, or paste (Ctrl/Cmd+V)',
+      dropzoneHint: 'Auto-compressed to ≤1200 px WebP/JPEG for crisp PDF export & compact saves.',
+      chooseFileBtn: 'Choose image',
+      pasteHint: 'Tip: copy any screenshot and press Ctrl+V / Cmd+V here.',
+      compressingLabel: 'Optimizing image...',
+      imageReadyLabel: 'Image attached',
+      presetsHeading: 'Built-in Studio & Portfolio Presets',
+      fitLabel: 'Framing',
+      fitContain: 'Contain (no crop)',
+      fitCover: 'Cover (fill card)',
+      altLabel: 'Alt text (accessibility)',
+      altPlaceholder: 'Describe what this screenshot or photo shows...',
+      captionLabel: 'Optional visual caption',
+      captionPlaceholder: 'Short takeaway under the visual...',
+      removeVisualBtn: 'Clear visual',
+      corsWarning:
+        'External http(s) image URLs are stripped because remote servers block HTML5 canvas PDF export (CORS). Upload/paste the image or pick a local preset instead.',
+      invalidFileError: 'Please choose a valid PNG, JPEG, WebP, GIF, or SVG image.',
+      qrUrlLabel: 'Target URL (https://...)',
+      qrUrlPlaceholder: 'https://lelong.ai.studio/ai-studio/linkedin-slides',
+      useFirstCommentUrlBtn: 'Use 1st comment URL',
+      qrLabelField: 'Scan label',
+      qrLabelPlaceholder: 'Scan to open live tool',
+      qrInvalidHint: 'Enter a valid http:// or https:// URL to generate a scannable QR code.',
+      qrLongUrlHint: 'URL exceeds 120 chars—shorten it so the QR grid stays easy to scan on mobile.',
+      qrMobileTip: 'Rendered on a white quiet-zone card. Keep the clickable link in 1st comment for mobile readers.',
+    },
     layoutNames: {
       cover: 'Cover Hook',
       points: 'Key Takeaways',
@@ -180,6 +243,7 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       metric: 'Metric / Proof',
       comparison: 'Before vs. After',
       code: 'Code / Pattern',
+      visual: 'Image / Visual',
       cta: 'Closing CTA',
     },
     branding: {
@@ -309,6 +373,38 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       codeCaptionLabel: 'Commentaire sous l’extrait',
       ctaLabelField: 'Invitation au glissement / Action',
     },
+    visualPicker: {
+      sectionTitle: 'Visuel de slide (Image ou QR code)',
+      modeNone: 'Aucun',
+      modeImage: 'Image',
+      modeQr: 'QR Code',
+      dropzoneTitle: 'Glissez une image, importez ou collez (Ctrl/Cmd+V)',
+      dropzoneHint: 'Optimisée automatiquement (≤1200 px WebP/JPEG) pour un PDF net et léger.',
+      chooseFileBtn: 'Choisir une image',
+      pasteHint: 'Astuce : copiez une capture d’écran puis appuyez sur Ctrl+V / Cmd+V ici.',
+      compressingLabel: 'Optimisation de l’image...',
+      imageReadyLabel: 'Image attachée',
+      presetsHeading: 'Visuels intégrés (Studio & Portfolio)',
+      fitLabel: 'Cadrage',
+      fitContain: 'Contain (entier)',
+      fitCover: 'Cover (remplir)',
+      altLabel: 'Texte alternatif (accessibilité)',
+      altPlaceholder: 'Décrivez brièvement cette capture ou photo...',
+      captionLabel: 'Légende optionnelle',
+      captionPlaceholder: 'Court message sous le visuel...',
+      removeVisualBtn: 'Retirer',
+      corsWarning:
+        'Les URL d’images externes http(s) sont bloquées/supprimées car les serveurs distants empêchent l’export PDF canvas (CORS). Collez ou importez l’image, ou choisissez un visuel intégré.',
+      invalidFileError: 'Veuillez sélectionner une image PNG, JPEG, WebP, GIF ou SVG valide.',
+      qrUrlLabel: 'URL cible (https://...)',
+      qrUrlPlaceholder: 'https://lelong.ai.studio/fr/ai-studio/linkedin-slides',
+      useFirstCommentUrlBtn: 'Utiliser le lien du 1er com.',
+      qrLabelField: 'Légende du scan',
+      qrLabelPlaceholder: 'Scanner pour ouvrir l’outil',
+      qrInvalidHint: 'Saisissez une URL valide (http:// ou https://) pour générer le QR code.',
+      qrLongUrlHint: 'URL supérieure à 120 car. — raccourcissez-la pour faciliter le scan sur mobile.',
+      qrMobileTip: 'Affiché sur fond blanc sécurisé. Laissez aussi le lien cliquable en 1er commentaire.',
+    },
     layoutNames: {
       cover: 'Couverture / Hook',
       points: 'Points clés',
@@ -316,6 +412,7 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       metric: 'Chiffre / Preuve',
       comparison: 'Avant / Après',
       code: 'Code / Schéma',
+      visual: 'Image / Visuel',
       cta: 'Conclusion & CTA',
     },
     branding: {

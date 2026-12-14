@@ -16,7 +16,24 @@ export type SlideLayoutType =
   | 'metric'
   | 'comparison'
   | 'code'
+  | 'visual'
   | 'cta';
+
+export type SlideImageFit = 'contain' | 'cover';
+
+export type SlideVisual =
+  | {
+      kind: 'image';
+      src: string;
+      alt: string;
+      fit: SlideImageFit;
+      caption?: string;
+    }
+  | {
+      kind: 'qr';
+      url: string;
+      label?: string;
+    };
 
 export interface SlideAspectSpec {
   id: SlideAspectRatio;
@@ -62,6 +79,7 @@ export interface LinkedInSlide {
   codeSnippet: string;
   codeCaption: string;
   ctaLabel: string;
+  visual?: SlideVisual;
 }
 
 export interface LinkedInDeck {
@@ -377,6 +395,39 @@ export function createBlankSlide(
           ? 'Gardez les blocs de code sous 8 lignes et 44 caractères par ligne.'
           : 'Keep code snippets under 8 lines and ~44 chars per line for mobile clarity.',
         ctaLabel: '',
+      };
+    case 'visual':
+      return {
+        id: createSlideId(),
+        layout: 'visual',
+        eyebrow: isFr ? 'Visuel & Preuve' : 'Visual & Proof',
+        headline: isFr
+          ? 'Montrez l’architecture ou le produit en action'
+          : 'Show the architecture or product in action',
+        body: isFr
+          ? 'Importez une capture, collez depuis le presse-papiers (Ctrl/Cmd+V), choisissez un visuel intégré ou générez un QR code.'
+          : 'Upload a screenshot, paste from clipboard (Ctrl/Cmd+V), pick a studio preset, or generate a scannable QR code.',
+        items: [],
+        metricValue: '',
+        metricLabel: '',
+        leftTitle: '',
+        leftItems: [],
+        rightTitle: '',
+        rightItems: [],
+        codeSnippet: '',
+        codeCaption: '',
+        ctaLabel: '',
+        visual: {
+          kind: 'image',
+          src: '/images/projects/servant-ai-studio-live.png',
+          alt: isFr
+            ? 'Aperçu en direct de l’interface AI Studio'
+            : 'Live preview of the AI Studio engineering workspace',
+          fit: 'contain',
+          caption: isFr
+            ? 'Exemple : capture produit nette avec marge respirante.'
+            : 'Example: crisp product screenshot with balanced safe margins.',
+        },
       };
     case 'cta':
       return {
@@ -848,6 +899,12 @@ export function countWords(text: string): number {
 }
 
 export function getSlideWordCount(slide: LinkedInSlide): number {
+  const visualText =
+    slide.visual?.kind === 'image'
+      ? [slide.visual.caption ?? '']
+      : slide.visual?.kind === 'qr'
+        ? [slide.visual.label ?? '']
+        : [];
   const parts = [
     slide.eyebrow,
     slide.headline,
@@ -861,6 +918,7 @@ export function getSlideWordCount(slide: LinkedInSlide): number {
     ...slide.rightItems,
     slide.codeCaption,
     slide.ctaLabel,
+    ...visualText,
   ];
   return countWords(parts.join(' '));
 }
@@ -974,6 +1032,47 @@ export function auditLinkedInDeck(
           : `Slide ${idx + 1}: ${totalWords} words. Trim under 55 words for effortless mobile scanning.`,
       });
     }
+    if (slide.layout === 'visual' && !slide.visual) {
+      findings.push({
+        id: `visual-empty-${slide.id}`,
+        severity: 'warn',
+        slideIndex: idx,
+        message: isFr
+          ? `Slide ${idx + 1} : mise en page Image / Visuel sans image ni QR code attaché.`
+          : `Slide ${idx + 1}: Image / Visual layout has no image or QR code attached yet.`,
+      });
+    }
+    if (slide.visual?.kind === 'image' && !slide.visual.alt.trim()) {
+      findings.push({
+        id: `visual-alt-missing-${slide.id}`,
+        severity: 'warn',
+        slideIndex: idx,
+        message: isFr
+          ? `Slide ${idx + 1} : ajoutez un texte alternatif (alt) pour l’accessibilité de l’image.`
+          : `Slide ${idx + 1}: add alt text to keep the attached image accessible.`,
+      });
+    }
+    if (slide.visual?.kind === 'qr') {
+      if (!isValidQrUrl(slide.visual.url)) {
+        findings.push({
+          id: `qr-invalid-${slide.id}`,
+          severity: 'warn',
+          slideIndex: idx,
+          message: isFr
+            ? `Slide ${idx + 1} : URL de QR code invalide (utilisez https:// ou http://).`
+            : `Slide ${idx + 1}: QR code URL is invalid (use an https:// or http:// link).`,
+        });
+      } else if (slide.visual.url.trim().length > 120) {
+        findings.push({
+          id: `qr-long-${slide.id}`,
+          severity: 'warn',
+          slideIndex: idx,
+          message: isFr
+            ? `Slide ${idx + 1} : URL de QR code longue (${slide.visual.url.trim().length} car.). Raccourcissez sous 120 car. pour rester scannable.`
+            : `Slide ${idx + 1}: QR code URL is long (${slide.visual.url.trim().length} chars). Keep under 120 chars for crisp scanning.`,
+        });
+      }
+    }
   });
 
   if (hasLinkInMainCaption) {
@@ -1055,6 +1154,7 @@ export function duplicateSlideAt(
     items: [...source.items],
     leftItems: [...source.leftItems],
     rightItems: [...source.rightItems],
+    visual: source.visual ? { ...source.visual } : undefined,
   };
   const next = [...slides];
   next.splice(index + 1, 0, clone);
@@ -1085,8 +1185,74 @@ const VALID_LAYOUTS = new Set<SlideLayoutType>([
   'metric',
   'comparison',
   'code',
+  'visual',
   'cta',
 ]);
+
+export function isExternalHttpUrl(value: string): boolean {
+  const trimmed = value.trim();
+  return /^https?:\/\//i.test(trimmed) || /^\/\//.test(trimmed);
+}
+
+export function isSafeSlideImageSrc(src: string): boolean {
+  const trimmed = src.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/images/') && !trimmed.startsWith('//')) {
+    return !trimmed.includes('..');
+  }
+  return /^data:image\/(?:png|jpeg|jpg|webp|gif|svg\+xml)(?:;charset=[^;,]+)?;base64,[a-z0-9+/=\s]+$/i.test(
+    trimmed
+  );
+}
+
+export function isValidQrUrl(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+export function extractFirstUrlFromText(text: string): string | null {
+  const match = text.match(/https?:\/\/[^\s<>()]+/i);
+  if (!match) return null;
+  return match[0].replace(/[.,;:!?)]+$/, '');
+}
+
+export function sanitizeSlideVisual(raw: unknown): SlideVisual | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const rec = raw as Record<string, unknown>;
+  if (rec.kind === 'image') {
+    const src = typeof rec.src === 'string' ? rec.src.trim() : '';
+    if (!isSafeSlideImageSrc(src)) return undefined;
+    const fit: SlideImageFit = rec.fit === 'cover' ? 'cover' : 'contain';
+    const alt = typeof rec.alt === 'string' ? rec.alt.trim().slice(0, 180) : '';
+    const caption =
+      typeof rec.caption === 'string' ? rec.caption.trim().slice(0, 140) : '';
+    return {
+      kind: 'image',
+      src,
+      alt,
+      fit,
+      ...(caption ? { caption } : {}),
+    };
+  }
+  if (rec.kind === 'qr') {
+    const url = typeof rec.url === 'string' ? rec.url.trim().slice(0, 500) : '';
+    if (!url) return undefined;
+    const label =
+      typeof rec.label === 'string' ? rec.label.trim().slice(0, 100) : '';
+    return {
+      kind: 'qr',
+      url,
+      ...(label ? { label } : {}),
+    };
+  }
+  return undefined;
+}
 
 function normalizeStringArray(raw: unknown, fallback: string[]): string[] {
   if (!Array.isArray(raw)) return fallback;
@@ -1104,6 +1270,7 @@ export function sanitizeSlide(raw: unknown, locale: Locale = 'en'): LinkedInSlid
   const layout = VALID_LAYOUTS.has(rec.layout as SlideLayoutType)
     ? (rec.layout as SlideLayoutType)
     : 'points';
+  const visual = sanitizeSlideVisual(rec.visual);
   return {
     id: typeof rec.id === 'string' && rec.id.trim() ? rec.id.trim() : createSlideId(),
     layout,
@@ -1120,6 +1287,7 @@ export function sanitizeSlide(raw: unknown, locale: Locale = 'en'): LinkedInSlid
     codeSnippet: typeof rec.codeSnippet === 'string' ? rec.codeSnippet : '',
     codeCaption: typeof rec.codeCaption === 'string' ? rec.codeCaption : '',
     ctaLabel: typeof rec.ctaLabel === 'string' ? rec.ctaLabel : '',
+    ...(visual ? { visual } : {}),
   };
 }
 

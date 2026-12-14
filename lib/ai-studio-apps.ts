@@ -194,7 +194,8 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         problem:
           'Publishing consistently on LinkedIn requires turning technical notes into crisp mobile-readable PDF carousels without spending hours in heavy design software.',
         capabilities: [
-          'Native 4:5 (1080×1350), 1:1, and 16:9 slide layouts across 7 carousel archetypes',
+          'Native 4:5 (1080×1350), 1:1, and 16:9 slide layouts across 8 carousel archetypes',
+          'Unified Image (upload, Ctrl+V paste, local presets) & QR code picker on any slide',
           'Pure TypeScript multi-page PDF 1.4 export with invisible searchable text layer',
           'Real-time 210-char "...see more" post hook preview & outbound-link warning',
           'Multi-deck local library persisted in IndexedDB with JSON backup & templates',
@@ -457,7 +458,8 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         problem:
           'Publier régulièrement sur LinkedIn demande de transformer vos notes techniques en carrousels PDF lisibles sur mobile sans passer des heures sur un outil de PAO.',
         capabilities: [
-          'Formats natifs 4:5 (1080×1350), 1:1 et 16:9 sur 7 gabarits de slides',
+          'Formats natifs 4:5 (1080×1350), 1:1 et 16:9 sur 8 gabarits de slides',
+          'Sélecteur unifié Image (import, Ctrl+V, visuels studio) & QR code sur toute slide',
           'Export PDF 1.4 multi-pages pur TypeScript avec couche texte indexable',
           'Aperçu temps réel avant « ...voir plus » (210 car.) et alerte lien sortant',
           'Bibliothèque multi-carrousels en IndexedDB avec sauvegarde JSON',

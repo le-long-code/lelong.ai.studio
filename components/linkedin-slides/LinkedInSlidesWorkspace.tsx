@@ -195,6 +195,7 @@ export default function LinkedInSlidesWorkspace({
         items: [...s.items],
         leftItems: [...s.leftItems],
         rightItems: [...s.rightItems],
+        visual: s.visual ? { ...s.visual } : undefined,
       })),
       updatedAt: new Date().toISOString(),
     };
@@ -467,6 +468,8 @@ export default function LinkedInSlidesWorkspace({
                   slide={activeSlide}
                   slideIndex={safeSlideIndex}
                   totalSlides={activeDeck.slides.length}
+                  firstComment={activeDeck.firstComment}
+                  locale={locale}
                   copy={copy}
                   onUpdateSlide={handleUpdateSlide}
                   onAddSlide={handleAddSlide}

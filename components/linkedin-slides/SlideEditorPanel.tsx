@@ -6,11 +6,15 @@ import type {
   SlideLayoutType,
 } from '@/lib/linkedin-slides';
 import type { LinkedInSlidesCopy } from '@/lib/linkedin-slides-copy';
+import type { Locale } from '@/lib/i18n';
+import SlideVisualPicker from './SlideVisualPicker';
 
 interface SlideEditorPanelProps {
   slide: LinkedInSlide;
   slideIndex: number;
   totalSlides: number;
+  firstComment: string;
+  locale: Locale;
   copy: LinkedInSlidesCopy;
   onUpdateSlide: (patch: Partial<LinkedInSlide>) => void;
   onAddSlide: () => void;
@@ -26,6 +30,7 @@ const LAYOUT_OPTIONS: SlideLayoutType[] = [
   'metric',
   'comparison',
   'code',
+  'visual',
   'cta',
 ];
 
@@ -41,6 +46,8 @@ export default function SlideEditorPanel({
   slide,
   slideIndex,
   totalSlides,
+  firstComment,
+  locale,
   copy,
   onUpdateSlide,
   onAddSlide,
@@ -372,6 +379,16 @@ export default function SlideEditorPanel({
           />
         </div>
       )}
+
+      {/* Unified Slide Visual Picker (Image + QR Code) */}
+      <SlideVisualPicker
+        key={slide.id}
+        visual={slide.visual}
+        firstComment={firstComment}
+        locale={locale}
+        copy={copy}
+        onChangeVisual={(visual) => onUpdateSlide({ visual })}
+      />
     </div>
   );
 }

@@ -6,14 +6,26 @@ import {
   buildLinkedInPdfFilename,
   createBlankSlide,
   duplicateSlideAt,
+  extractFirstUrlFromText,
   getDeckTemplates,
+  isExternalHttpUrl,
+  isSafeSlideImageSrc,
+  isValidQrUrl,
   moveSlide,
   parseDeckImportJson,
+  sanitizeSlide,
+  sanitizeSlideVisual,
   serializeDeckToJson,
   SLIDE_ASPECT_SPECS,
   SLIDE_THEMES,
   splitLinkedInPostHook,
 } from './linkedin-slides';
+import {
+  BUILT_IN_SLIDE_PRESETS,
+  buildQrMatrix,
+} from './linkedin-slide-visuals';
+import fs from 'node:fs';
+import path from 'node:path';
 
 test('seed decks and templates stay aligned across EN and FR locales', () => {
   const enDeck = buildArchitectureSeedDeck('en', '2026-12-11T10:00:00.000Z');
@@ -111,4 +123,81 @@ test('slide move, duplicate, filename sanitization, and JSON round-trip work det
 
   const badJson = parseDeckImportJson('{not valid json', 'en');
   assert.equal(badJson.ok, false);
+});
+
+test('visual schema strips external CORS image URLs, validates QR URLs, and builds QR matrices', () => {
+  assert.equal(isExternalHttpUrl('https://cdn.example.com/photo.png'), true);
+  assert.equal(isExternalHttpUrl('/images/projects/servant-ai-studio-live.png'), false);
+
+  assert.equal(isSafeSlideImageSrc('https://cdn.example.com/photo.png'), false);
+  assert.equal(isSafeSlideImageSrc('javascript:alert(1)'), false);
+  assert.equal(isSafeSlideImageSrc('/images/../secret.png'), false);
+  assert.equal(isSafeSlideImageSrc('/images/projects/servant-ai-studio-live.png'), true);
+  assert.equal(isSafeSlideImageSrc('data:image/webp;base64,UklGRh4AAABXRUJQ'), true);
+
+  // External image URL is stripped during sanitization
+  const stripped = sanitizeSlideVisual({
+    kind: 'image',
+    src: 'https://remote.example.com/cors-blocked.jpg',
+    alt: 'Remote photo',
+    fit: 'cover',
+  });
+  assert.equal(stripped, undefined);
+
+  // Built-in presets exist on disk
+  for (const preset of BUILT_IN_SLIDE_PRESETS) {
+    const filePath = path.join(process.cwd(), 'public', preset.src);
+    assert.ok(fs.existsSync(filePath), `Missing preset image asset: ${preset.src}`);
+  }
+
+  // QR matrix + first comment URL extraction
+  assert.equal(
+    extractFirstUrlFromText('Read the full guide at https://lelong.ai.studio/ai-studio/linkedin-slides.'),
+    'https://lelong.ai.studio/ai-studio/linkedin-slides'
+  );
+  assert.equal(isValidQrUrl('https://lelong.ai.studio'), true);
+  assert.equal(isValidQrUrl('not-a-url'), false);
+
+  const matrix = buildQrMatrix('https://lelong.ai.studio/ai-studio/linkedin-slides');
+  assert.ok(matrix && matrix.size >= 21);
+  assert.equal(matrix?.modules.length, (matrix?.size ?? 0) * (matrix?.size ?? 0));
+
+  // Visual layout & QR round-trip + audit warnings
+  const visualSlide = createBlankSlide('visual', 'en');
+  assert.equal(visualSlide.layout, 'visual');
+  assert.equal(visualSlide.visual?.kind, 'image');
+
+  const qrSlide = sanitizeSlide({
+    layout: 'cta',
+    headline: 'Try it live',
+    visual: {
+      kind: 'qr',
+      url: 'https://example.com/' + 'a'.repeat(130),
+      label: 'Scan now',
+    },
+  });
+  assert.equal(qrSlide.visual?.kind, 'qr');
+
+  const deck = {
+    ...buildArchitectureSeedDeck('en'),
+    slides: [
+      { ...visualSlide, visual: undefined },
+      qrSlide,
+      sanitizeSlide({
+        layout: 'points',
+        headline: 'Missing alt check',
+        visual: {
+          kind: 'image',
+          src: '/images/hero-remote-team-terrace.jpg',
+          alt: '',
+          fit: 'cover',
+        },
+      }),
+    ],
+  };
+
+  const report = auditLinkedInDeck(deck, 'en');
+  assert.ok(report.findings.some((f) => f.id.startsWith('visual-empty-')));
+  assert.ok(report.findings.some((f) => f.id.startsWith('qr-long-')));
+  assert.ok(report.findings.some((f) => f.id.startsWith('visual-alt-missing-')));
 });

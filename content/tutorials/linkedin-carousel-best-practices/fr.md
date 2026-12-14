@@ -6,10 +6,10 @@ alternateSlug: linkedin-carousel-best-practices
 title: Bonnes pratiques Carrousel PDF LinkedIn & Méthode de publication
 description: >-
   Guide complet pour publier régulièrement sur LinkedIn grâce aux slides PDF :
-  formats optimaux (4:5 vs 1:1), rétention au glissement, accroche avant
-  « voir plus » (210 caractères), cadence hebdomadaire et utilisation du studio.
+  formats optimaux (4:5 vs 1:1), visuels et QR codes, accroche avant « voir plus »
+  (210 caractères), cadence hebdomadaire et guide complet des fonctionnalités du studio.
 category: Contenu & Publication
-readTime: 10 min de lecture
+readTime: 12 min de lecture
 updatedAt: Décembre 2026
 published: true
 tags:
@@ -39,7 +39,7 @@ Le choix du format conditionne directement la surface occupée par votre post su
 | :--- | :--- | :--- | :--- |
 | **4:5 Portrait** (Recommandé) | `1080 × 1350 px` (`540 × 675 pt`) | Méthodes, listes, leçons terrain, comparatifs | Hauteur maximale sur smartphone sans rognage |
 | **1:1 Carré** | `1080 × 1080 px` (`540 × 540 pt`) | Checklists compactes et tableaux équilibrés | Hauteur intermédiaire, neutre desktop/mobile |
-| **16:9 Paysage** | `1920 × 1080 px` (`720 × 405 pt`) | Schémas larges d’architecture ou extraits de code | Emprise verticale plus compacte |
+| **16:9 Paysage** | `1920 × 1080 px` (`720 × 405 pt`) | Schémas larges d’architecture, code ou présentation | Emprise verticale plus compacte |
 
 ### Règles techniques d’export PDF
 
@@ -71,7 +71,34 @@ Pensez chaque carrousel comme une histoire unique, claire et rythmée :
 
 ---
 
-## 3. Rédiger le post d’accompagnement (la règle des 210 caractères)
+## 3. Guide complet des fonctionnalités du Studio
+
+Le [Créateur de Slides PDF LinkedIn](/fr/ai-studio/linkedin-slides) fonctionne 100 % côté navigateur sans abonnement ni serveur externe :
+
+- **Bibliothèque multi-carrousels (IndexedDB) & 4 modèles de départ** : démarrez depuis 4 gabarits bilingues (*Playbook Architecture*, *5 Leçons de Production*, *Mythe vs Réalité*, *Micro-Carrousel Rapide*), dupliquez vos présentations et sauvegardez/restaurez en **JSON versionné** (`schemaVersion: 1`).
+- **8 gabarits, sélecteur visuel & 5 thèmes éditoriaux contrastés** : combinez `Couverture`, `Points clés`, `Étapes numérotées`, `Chiffre / Preuve`, `Avant / Après`, `Code / Schéma`, `Image / Visuel` et `Appel à l’action` sur 5 palettes vérifiées (*Éditorial Clair*, *Ardoise Nuit*, *Bleu Exécutif*, *Studio Émeraude*, *Minimal Chaud*), et ajoutez sur n’importe quelle slide une **Image** (import, glisser-déposer, `Ctrl/Cmd+V` ou visuels intégrés) ou un **QR code** (avec raccourci *Utiliser le lien du 1er com.*).
+- **Gestion des slides & identité globale** : ajoutez, dupliquez, réordonnez ou supprimez des slides ; personnalisez compteur (`01 / 06`), repère `Swipe →` et signature (`Nom · Identifiant · Rôle`).
+- **Lecteur de présentation & capture vidéo en 3 modes** :
+  - **Lecteur fenêtre** pour la relecture ciblée
+  - **Mode Flottant (PiP)** déplaçable (format `S` / `L`) pour voir les changements en direct pendant l’édition
+  - **Plein écran** avec **lecture automatique (2s / 3s / 5s / 8s)**, boucle, **Mode épuré (`H`)** et raccourcis clavier (`←` / `→`, `Espace`, `F`, `H`, `Échap`)
+- **Audit de lisibilité & Compagnon de post** : vérifiez en direct la coupure **210 caractères (`...voir plus`)**, le compteur 3 000 caractères, le champ **1er commentaire** et les alertes (titres > 12 mots, slides > 55 mots, lien sortant dans le post).
+- **Double export natif** : téléchargez l’ensemble du carrousel en **PDF multi-pages** (`Télécharger PDF LinkedIn`) ou la slide active en **PNG haute netteté** (`Exporter PNG`).
+
+---
+
+## 4. Bonnes pratiques pour les visuels, captures et QR codes
+
+Pour intégrer efficacement des captures d’écran, schémas ou QR codes dans vos slides :
+
+- **Privilégiez les visuels utiles aux images décoratives** : une capture d’interface recadrée, un schéma d’architecture ou un graphique en mode `Contain` apporte une vraie valeur enregistrable sans couper d’information.
+- **Imposez une zone calme blanche autour de tout QR code** : même sur les thèmes sombres (*Ardoise Nuit*, *Bleu Exécutif*), placez toujours les modules sombres sur une carte `#FFFFFF` avec une marge blanche d’au moins 4 modules tout autour — les QR codes inversés échouent sur de nombreux lecteurs photo.
+- **Utilisez des URL courtes** : les URL très longues avec paramètres de suivi produisent des grilles trop denses qui bavent après compression dans le fil LinkedIn. Restez sous ~100–120 caractères avec une correction d’erreur `M` ou `Q`.
+- **Doublez toujours le QR code avec le 1er commentaire** : un lecteur sur ordinateur peut scanner la slide avec son téléphone, mais un lecteur sur smartphone ne peut pas scanner son propre écran — laissez toujours le lien cliquable dans le **1er commentaire**.
+
+---
+
+## 5. Rédiger le post d’accompagnement (la règle des 210 caractères)
 
 Un excellent carrousel perd la moitié de son potentiel si les deux premières lignes du post ne déclenchent pas le clic sur « ...voir plus ».
 
@@ -92,7 +119,7 @@ Sur LinkedIn, seuls les **~210 premiers caractères** s’affichent avant le bou
 
 ---
 
-## 4. Installer une cadence hebdomadaire durable
+## 6. Installer une cadence hebdomadaire durable
 
 La régularité l’emporte toujours sur les coups d’éclat isolés. Alternez quatre formats simples sur le mois :
 
@@ -113,12 +140,12 @@ La régularité l’emporte toujours sur les coups d’éclat isolés. Alternez 
 
 ---
 
-## 5. Checklist de contrôle avant publication
+## 7. Checklist de contrôle avant publication
 
 - [ ] **Format portrait 4:5** (`1080 × 1350`) sélectionné pour maximiser la visibilité mobile.
 - [ ] **Titre de couverture ≤ 10 mots** avec promesse claire et immédiate.
 - [ ] **Chaque slide intérieure** reste sous 45–55 mots avec marges généreuses.
-- [ ] **Contraste net** entre fond, cartes et blocs de code.
+- [ ] **Contraste net** entre fond, cartes et blocs de code (et zone blanche autour d’un éventuel QR code).
 - [ ] **Accroche ≤ 210 caractères** percutante avant « ...voir plus ».
 - [ ] **Aucun lien externe** dans le texte principal (placé en 1er commentaire).
 - [ ] **Question finale explicite** sur la dernière slide et en fin de post.

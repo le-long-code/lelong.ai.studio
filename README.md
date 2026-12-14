@@ -7,9 +7,10 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 ## Features
 
 - **Bilingual Experience (`EN` / `FR`)**: Dedicated localized routes with synchronized SEO metadata (`alternates.languages`), language switching (`getAlternateLocalePath`), and aligned content collections.
+- **AI Studio Interactive WebApps**: Browser-native tools under `/ai-studio` and `/fr/ai-studio`, including the **Agenda & Sprint Planner** (`/ai-studio/agenda`), **ATS CV & Cover Letter Studio** (`/cv`), and **LinkedIn Slides PDF Builder** (`/ai-studio/linkedin-slides`) with multi-deck IndexedDB storage, 8 carousel layouts, unified Image (upload, `Ctrl+V` paste, local presets) & QR code visual picker, 5 themes, 3-mode Deck Player (Window, Floating, Full-Screen), 210-char hook preview, and zero-dependency multi-page PDF 1.4 / PNG export.
 - **Engineering Case Studies & Animated SVGs**: Filterable project showcase with photorealistic domain photography (`public/images/`), theme-aware animated SVG architecture diagrams (`components/AnimatedProjectDiagram.tsx`), key technical decisions, and metrics.
 - **Multi-Domain Color & Gradient System**: 60-30-10 neutral canvas paired with domain-coded accent hues and subtle gradient hairlines (`lib/theme-accents.ts`) across AI & Vision, Distributed Architecture, Web & Mobile, and 24x7 Aviation eras.
-- **Documentation & Tutorials Hub**: Built-in bilingual guides covering [Google AI Studio Best Practices & Agile Workflow](docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md), [Design System & Rebuild Spec](docs/DESIGN_SYSTEM_AND_ASSETS.md), and [Gmail SMTP & App Password Setup](docs/GMAIL_SMTP_SETUP.md).
+- **Documentation & Tutorials Hub**: Built-in bilingual guides covering [Google AI Studio Best Practices & Agile Workflow](docs/GOOGLE_AI_STUDIO_BEST_PRACTICES.md), [LinkedIn Slides PDF Builder & Best Practices](docs/LINKEDIN_SLIDES_PDF_BUILDER_AND_BEST_PRACTICES.md), [AI Studio Agenda App Guide](docs/AI_STUDIO_AGENDA_APP_GUIDE.md), [HTML CV PDF Export](docs/HTML_CV_PDF_EXPORT.md), [Design System & Rebuild Spec](docs/DESIGN_SYSTEM_AND_ASSETS.md), and [Gmail SMTP & App Password Setup](docs/GMAIL_SMTP_SETUP.md).
 - **Server-Side Contact Delivery**: Validated contact form routed through `/api/contact` using `nodemailer` over Gmail SMTP (`smtp.gmail.com`), with CRLF header injection protection and HTML escaping.
 - **Theme Support**: Light and dark mode toggle with persisted preference and no-flash initialization.
 - **Automated Engineering Guardrails**: Built-in `node:test` suites (`lib/*.test.ts`) enforcing i18n parity, domain accent tokens, SMTP security, `.env.example` coverage, and zero `NEXT_PUBLIC_` secret exposure.
@@ -32,8 +33,12 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 | Area | English Route | French Route |
 | :--- | :--- | :--- |
 | Home / Portfolio | `/` | `/fr` |
+| AI Studio Hub | `/ai-studio` | `/fr/ai-studio` |
+| LinkedIn Slides PDF Builder | `/ai-studio/linkedin-slides` | `/fr/ai-studio/linkedin-slides` |
+| Agenda & Sprint Planner | `/ai-studio/agenda` | `/fr/ai-studio/agenda` |
 | Case Studies | `/projects/[slug]` | `/fr/projets/[slug]` |
 | Tutorials Index | `/tutorials` | `/tutoriels` |
+| LinkedIn Carousel Playbook | `/tutorials/linkedin-carousel-best-practices` | `/tutoriels/bonnes-pratiques-carrousel-linkedin` |
 | Google AI Studio Playbook | `/tutorials/google-ai-studio-best-practices` | `/tutoriels/google-ai-studio-best-practices` |
 | Gmail SMTP Guide | `/tutorials/gmail-smtp` | `/tutoriels/gmail-smtp` |
 | Contact API | `/api/contact` | `/api/contact` |
@@ -45,20 +50,25 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 ```text
 ├── AGENTS.md                         # Engineering contract & agile role checklists
 ├── app/                              # Next.js App Router pages, metadata & API routes
+│   ├── ai-studio/                    # AI Studio WebApps (/agenda, /linkedin-slides)
 │   ├── api/contact/                  # Server-side contact form endpoint
 │   ├── docs/                         # Legacy redirects to /tutorials/*
-│   ├── fr/                           # French portfolio & project case studies
+│   ├── fr/                           # French portfolio, AI Studio & project case studies
 │   ├── projects/[slug]/              # English project case studies
 │   ├── tutorials/                    # English tutorials & guides
 │   └── tutoriels/                    # French tutorials & guides
 ├── components/                       # Modular UI views & client leaf components
 │   ├── AnimatedProjectDiagram.tsx    # Theme-aware animated SVG topology & case-study diagrams
+│   ├── linkedin-slides/              # Slide builder workspace, Canvas/PDF exporter & Deck Player
 │   └── ...
 ├── docs/                             # Repository markdown documentation
+│   ├── AI_STUDIO_AGENDA_APP_GUIDE.md
 │   ├── CMS_ENVIRONMENT_AND_DEPLOYMENT_SETUP.md
 │   ├── DESIGN_SYSTEM_AND_ASSETS.md   # Visual tokens, image prompts & Google AI Studio rebuild blueprint
 │   ├── GMAIL_SMTP_SETUP.md
 │   ├── GOOGLE_AI_STUDIO_BEST_PRACTICES.md
+│   ├── HTML_CV_PDF_EXPORT.md
+│   ├── LINKEDIN_SLIDES_PDF_BUILDER_AND_BEST_PRACTICES.md
 │   ├── MARKDOWN_CMS_ARCHITECTURE_AND_PLAN.md
 │   └── STACK_CHOICE_AND_MDX_EVALUATION.md
 ├── hooks/                            # Reusable React hooks

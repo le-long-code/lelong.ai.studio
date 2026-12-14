@@ -6,10 +6,10 @@ alternateSlug: bonnes-pratiques-carrousel-linkedin
 title: LinkedIn PDF Carousel Best Practices & Publishing Playbook
 description: >-
   Complete guide to publishing regular LinkedIn PDF carousels: slide dimensions
-  (4:5 vs 1:1), swipe retention, 210-character hook copywriting, weekly content
-  cadence, and using the AI Studio LinkedIn Slides PDF Builder.
+  (4:5 vs 1:1), swipe retention, visual & QR code guidelines, 210-character hook
+  copywriting, and using every feature of the AI Studio LinkedIn Slides PDF Builder.
 category: Content & Publishing
-readTime: 10 min read
+readTime: 12 min read
 updatedAt: December 2026
 published: true
 tags:
@@ -39,7 +39,7 @@ Choosing the right page geometry determines how much vertical real estate your p
 | :--- | :--- | :--- | :--- |
 | **4:5 Portrait** (Recommended) | `1080 × 1350 px` (`540 × 675 pt`) | Weekly frameworks, lists, lessons, comparisons | Tallest mobile card without clipping |
 | **1:1 Square** | `1080 × 1080 px` (`540 × 540 pt`) | Compact checklists and balanced two-column grids | Medium height, clean on desktop & mobile |
-| **16:9 Landscape** | `1920 × 1080 px` (`720 × 405 pt`) | Wide architecture schematics or longer code blocks | Shortest vertical footprint in feed |
+| **16:9 Landscape** | `1920 × 1080 px` (`720 × 405 pt`) | Wide architecture schematics, longer code blocks, or live decks | Shortest vertical footprint in feed |
 
 ### Technical Export Rules LinkedIn Expects
 
@@ -59,7 +59,7 @@ Treat every carousel as a single focused story rather than a dumped blog article
    - Pair a bold headline with a short 1-line subtitle and an explicit `Swipe →` visual cue.
    - Avoid vague titles like *"Thoughts on AI"*; use specific framing like *"How to Ship Weekly LinkedIn PDF Carousels in 45 Minutes"*.
 2. **Slide 2 — Context or Tension**
-   - State why the old approach breaks or wastes time (`Metric` or `Comparison` layout works well here).
+   - State why the old approach breaks or wastes time (`Metric Proof` or `Before / After` layout works well here).
 3. **Slides 3 to N-1 — One Idea Per Slide (30–50 words max)**
    - Alternate layouts (`Numbered Steps`, `Key Takeaways`, `Code / Pattern`, `Metric Proof`) so every swipe feels fresh.
    - Limit lists to **3–4 bullets** per slide; if an explanation needs 80 words, split it across two slides.
@@ -71,7 +71,34 @@ Treat every carousel as a single focused story rather than a dumped blog article
 
 ---
 
-## 3. Writing the Companion LinkedIn Post (The 210-Character Fold)
+## 3. Studio Feature Guide: Everything Built Into the Workspace
+
+The [LinkedIn Slides PDF Builder](/ai-studio/linkedin-slides) runs 100% client-side with zero external SaaS lock-in:
+
+- **Multi-Deck IndexedDB Library & Starter Templates**: Start from **4 bilingual weekly templates** (*Architecture Playbook*, *5 Production Lessons*, *Myth vs. Reality*, *Quick Micro-Carousel*), duplicate or switch between decks anytime, and back up or restore decks via **JSON Import/Export** (`schemaVersion: 1`).
+- **8 Layout Archetypes, Visual Picker & 5 Editorial Themes**: Mix `Cover`, `Key Takeaways`, `Numbered Steps`, `Metric Proof`, `Before / After`, `Code / Pattern`, `Image / Visual`, and `CTA` across five contrast-verified palettes (*Editorial Light*, *Midnight Slate*, *Executive Navy*, *Emerald Studio*, *Warm Minimal*), and attach an **Image** (upload, drag-and-drop, `Ctrl/Cmd+V` paste, or built-in studio/portfolio presets) or **QR Code** (with 1-click *Use 1st comment URL*) to any slide.
+- **Slide Controls & Live Branding**: Reorder, duplicate, or insert slides inline; toggle slide numbers (`01 / 06`), `Swipe →` hints, and author attribution (`Name · Handle · Role`) across the entire deck.
+- **3-Mode Presentation & Recording Player**:
+  - **Window (Theater)** for distraction-free review
+  - **Floating (PiP)** draggable window (`S` / `L` size toggle) that stays live while you edit copy
+  - **Full-Screen** mode with **2s / 3s / 5s / 8s auto-play**, loop toggle, **Clean Recording HUD (`H`)**, and keyboard shortcuts (`←` / `→`, `Space`, `F`, `H`, `Esc`)
+- **Built-In Readability Audit & Post Companion**: Inspect the **210-character `...see more` fold**, track the 3,000-char limit, draft your **First Comment**, and catch long headlines (>12 words), dense slides (>55 words), or reach-hurting caption URLs before exporting.
+- **Dual Export**: Download either the **multi-page LinkedIn PDF** (`Download LinkedIn PDF`) or any individual slide as a **lossless PNG** (`Export PNG`) for single-image posts or thumbnails.
+
+---
+
+## 4. Visuals, Screenshots & QR Codes Best Practices
+
+When adding screenshots, architecture diagrams, or QR codes to carousel slides:
+
+- **Favor high-signal visuals over stock photos**: Use cropped product UI screenshots, concise before/after diagrams, or benchmark charts with `Contain` framing so nothing important gets clipped.
+- **Force a light quiet-zone around QR codes**: Even on dark themes (`Midnight Slate`, `Executive Navy`), always place dark QR modules on a solid `#FFFFFF` card with at least 4 modules of white margin—inverted (light-on-dark) QR codes fail on many mobile cameras.
+- **Keep QR URLs short**: Long URLs with UTM parameters produce dense QR grids that smear under LinkedIn feed compression. Use short canonical URLs (≤ 100–120 characters) with Error Correction Level `M` or `Q`.
+- **Pair every slide QR with a First Comment link**: Desktop readers can scan a slide QR code directly with their phone, whereas mobile readers are already viewing the carousel on their phone—always keep the clickable URL in your **First Comment** as well.
+
+---
+
+## 5. Writing the Companion LinkedIn Post (The 210-Character Fold)
 
 Even the best PDF carousel underperforms if the text post above it fails to earn the click or swipe.
 
@@ -92,7 +119,7 @@ On desktop and mobile, LinkedIn truncates document post captions after roughly *
 
 ---
 
-## 4. Building a Sustainable Weekly Publishing Rhythm
+## 6. Building a Sustainable Weekly Publishing Rhythm
 
 Publishing regularly beats publishing viral once a quarter. Use a repeatable 4-pillar rotation so you never stare at a blank screen:
 
@@ -113,12 +140,12 @@ Publishing regularly beats publishing viral once a quarter. Use a repeatable 4-p
 
 ---
 
-## 5. Pre-Publish Quality Checklist
+## 7. Pre-Publish Quality Checklist
 
 - [ ] **4:5 portrait ratio** selected for maximum mobile feed footprint (`1080 × 1350`).
 - [ ] **Slide 1 cover headline** is ≤ 10 words and communicates a clear benefit.
 - [ ] **Every body slide** stays under ~45–55 words with clean visual margins.
-- [ ] **High contrast** maintained across backgrounds, cards, and code blocks.
+- [ ] **High contrast** maintained across backgrounds, cards, and code blocks (and white quiet zone around any QR code).
 - [ ] **210-character hook** creates curiosity before `...see more`.
 - [ ] **Zero external URLs** inside the main post caption (moved to first comment).
 - [ ] **Clear closing question** on the final slide and at the end of the post caption.
