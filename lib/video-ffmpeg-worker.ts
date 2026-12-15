@@ -234,9 +234,10 @@ export async function exportProjectWithFfmpegWorker(
   try {
     emit('loading-clips', 0.05);
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const base = (coreBaseUrl ?? `${origin}/ffmpeg`).replace(/\/+$/, '');
+    const base = (coreBaseUrl ?? `${origin}/api/ffmpeg`).replace(/\/+$/, '');
     await ffmpeg.load(
       {
+        classWorkerURL: `${base}/worker.js`,
         coreURL: `${base}/ffmpeg-core.js`,
         wasmURL: `${base}/ffmpeg-core.wasm`,
       },
@@ -307,7 +308,8 @@ export async function exportProjectWithFfmpegWorker(
     };
   } catch (error) {
     if (signal?.aborted || isAbortError(error)) throw createAbortError();
-    throw error;
+    if (error instanceof Error) throw error;
+    throw new Error(typeof error === 'string' && error.trim() ? error : 'FFmpeg worker error');
   } finally {
     signal?.removeEventListener('abort', handleAbort);
     for (const file of writtenFiles) {

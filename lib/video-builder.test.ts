@@ -1,9 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  assessFastCopyEligibility,
   buildClipFrameExtractionPlan,
-  buildFfmpegExportPlan,
   clampClipTrims,
   formatChapterTimestamp,
   formatYouTubeMetadataText,
@@ -108,59 +106,4 @@ test('buildClipFrameExtractionPlan plans first and last frame PNG extraction', (
   assert.equal(firstPlan.suggestedFilename, 'hook-scene-01-first-frame.png');
   assert.equal(lastPlan.timestampSec, 9.46);
   assert.equal(rawLastPlan.timestampSec, 9.96);
-});
-
-test('assessFastCopyEligibility validates 16:9 and 9:16 fast-copy rules', () => {
-  assert.deepEqual(assessFastCopyEligibility(makeProject()), { eligible: true, reasons: [] });
-  const readyShorts = makeProject({
-    aspectRatio: '9:16',
-    resolution: '720p',
-    clips: [makeClip({ id: 's1', width: 720, height: 1280 }), makeClip({ id: 's2', width: 720, height: 1280 })],
-  });
-  assert.equal(assessFastCopyEligibility(readyShorts).eligible, true);
-
-  const ineligible = makeProject({
-    crossfadeEnabled: true,
-    clips: [
-      makeClip({ id: 'c1', width: 1280, height: 720, trimStart: 0.5, muted: true, fps: 24 }),
-      makeClip({ id: 'c2', width: 1920, height: 1080, fps: 30 }),
-    ],
-    audioTrack: { blobId: 'aud-1', label: 'Voiceover', duration: 20, volume: 0.8, clipVolume: 0.3, fadeOutSec: 1.5, loop: false },
-  });
-  assert.deepEqual(assessFastCopyEligibility(ineligible), {
-    eligible: false,
-    reasons: ['dimension-mismatch', 'active-trim', 'clip-muted', 'crossfade-enabled', 'audio-overlay-active', 'fps-mismatch'],
-  });
-});
-
-test('buildFfmpegExportPlan emits fast-copy concat or normalized 9:16 filter_complex', () => {
-  const fastPlan = buildFfmpegExportPlan(makeProject());
-  assert.equal(fastPlan.mode, 'fast-copy');
-  assert.equal(fastPlan.wasmTarget, 'single-threaded-core');
-  assert.equal(fastPlan.requiresCrossOriginIsolation, false);
-  assert.ok(fastPlan.concatManifest?.includes("file 'clip_0.mp4'"));
-  assert.ok(fastPlan.args.includes('copy'));
-
-  const shortsProject = makeProject({
-    aspectRatio: '9:16',
-    resolution: '1080p',
-    crossfadeEnabled: true,
-    crossfadeDurationSec: 0.3,
-    clips: [
-      makeClip({ id: 'c1', trimStart: 1, trimEnd: 9, muted: true, width: 1920, height: 1080 }),
-      makeClip({ id: 'c2', trimStart: 0, trimEnd: 10, muted: false, width: 1080, height: 1920 }),
-    ],
-    audioTrack: { blobId: 'bgm', label: 'Synth Bed', duration: 12, volume: 0.7, clipVolume: 0.5, fadeOutSec: 1, loop: true, fileExtension: 'mp3' },
-  });
-  const encodePlan = buildFfmpegExportPlan(shortsProject);
-  assert.equal(encodePlan.mode, 'normalized-encode');
-  assert.deepEqual(encodePlan.targetDimensions, { width: 1080, height: 1920 });
-  assert.equal(encodePlan.estimatedDurationSec, 17.7);
-  assert.ok(encodePlan.filterComplex?.includes('scale=1080:1920:force_original_aspect_ratio=decrease'));
-  assert.ok(encodePlan.filterComplex?.includes('anullsrc=channel_layout=stereo:sample_rate=44100'));
-  assert.ok(encodePlan.filterComplex?.includes('xfade=transition=fade:duration=0.3:offset=7.7'));
-  assert.ok(encodePlan.filterComplex?.includes('acrossfade=d=0.3:c1=tri:c2=tri'));
-  assert.ok(encodePlan.filterComplex?.includes('amix=inputs=2:duration=first:dropout_transition=2:normalize=0'));
-  assert.ok(encodePlan.inputFiles.includes('audio_overlay.mp3'));
-  assert.throws(() => buildFfmpegExportPlan(makeProject({ clips: [] })));
 });

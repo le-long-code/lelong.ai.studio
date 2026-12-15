@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import {
-  assessFastCopyEligibility,
   formatYouTubeMetadataText,
   generateYouTubeChapters,
   getProjectTotalDuration,
@@ -47,7 +46,7 @@ import {
   computeOverlayAudioGain,
   formatStorageBytes,
   formatTimelineClock,
-  MOBILE_WASM_WARNING_BYTES,
+  LARGE_MEDIA_WARNING_BYTES,
   resolveTimelinePlaybackPosition,
 } from '@/lib/video-builder-timeline';
 import {
@@ -57,7 +56,6 @@ import {
 } from '@/lib/video-frame-utils';
 import AudioTrackPanel from './AudioTrackPanel';
 import ClipCard from './ClipCard';
-import YouTubeExportModal from './YouTubeExportModal';
 
 interface VideoTimelineWorkbenchProps {
   locale: Locale;
@@ -85,7 +83,6 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
   const [isPlaying, setIsPlaying] = useState(false);
   const [playheadSec, setPlayheadSec] = useState(0);
   const [copiedMeta, setCopiedMeta] = useState(false);
-  const [exportModalOpen, setExportModalOpen] = useState(false);
 
   const refreshQuota = useCallback(async () => {
     setQuota(await estimateStorageQuota());
@@ -174,10 +171,6 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
   );
   const chapters = useMemo(
     () => (activeProject ? generateYouTubeChapters(activeProject) : []),
-    [activeProject]
-  );
-  const fastCopyCheck = useMemo(
-    () => (activeProject ? assessFastCopyEligibility(activeProject) : null),
     [activeProject]
   );
   const youtubeMetaText = useMemo(
@@ -610,7 +603,7 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
           </p>
         )}
 
-        {projectMediaBytes > MOBILE_WASM_WARNING_BYTES && (
+        {projectMediaBytes > LARGE_MEDIA_WARNING_BYTES && (
           <div
             role="status"
             className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/30 dark:text-amber-200"
@@ -884,39 +877,16 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
             className="rounded-xl border border-zinc-200 bg-white p-5 space-y-4 dark:border-zinc-800 dark:bg-[#111114]"
           >
             <div>
-              <p className="font-mono text-[11px] font-semibold text-blue-600 dark:text-cyan-400">
-                {copy.exportKit.readyBadge}
-              </p>
               <h2
                 id="export-kit-heading"
-                className="mt-1 font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+                className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
               >
                 {copy.exportKit.heading}
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                {copy.exportKit.readyNote}
+                {copy.exportKit.subtitle}
               </p>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setIsPlaying(false);
-                setExportModalOpen(true);
-              }}
-              className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
-            >
-              <Film className="h-3.5 w-3.5" aria-hidden="true" />
-              {copy.exportKit.exportBtn}
-            </button>
-
-            {fastCopyCheck && activeProject.clips.length > 0 && (
-              <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                {fastCopyCheck.eligible
-                  ? copy.exportKit.modeFastCopy
-                  : copy.exportKit.modeNormalized}
-              </p>
-            )}
 
             <div className="border-t border-zinc-200/70 pt-3 dark:border-zinc-800">
               <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
@@ -967,14 +937,6 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
           </section>
         </aside>
       </div>
-
-      <YouTubeExportModal
-        open={exportModalOpen}
-        project={activeProject}
-        copy={copy}
-        onClose={() => setExportModalOpen(false)}
-        onUpdateProject={updateActiveProject}
-      />
     </div>
   );
 }

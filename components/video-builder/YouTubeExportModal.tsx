@@ -128,7 +128,10 @@ export default function YouTubeExportModal({
       setResult(exported);
     } catch (err) {
       if (isAbortError(err)) setAbortedNote(copy.exportKit.abortedNote);
-      else setExportError(`${copy.exportKit.renderErrorPrefix} ${err instanceof Error ? err.message : 'Unknown error'}`);
+      else {
+        const msg = err instanceof Error ? err.message : typeof err === 'string' && err.trim() ? err : 'Unknown error';
+        setExportError(`${copy.exportKit.renderErrorPrefix} ${msg}`);
+      }
     } finally {
       abortRef.current = null;
       setExporting(false);

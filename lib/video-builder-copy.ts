@@ -88,53 +88,12 @@ export interface VideoBuilderCopy {
   };
   exportKit: {
     heading: string;
-    readyBadge: string;
-    exportBtn: string;
-    readyNote: string;
-    modeFastCopy: string;
-    modeNormalized: string;
+    subtitle: string;
     chaptersHeading: string;
     noChaptersHint: string;
     metadataHeading: string;
     copyMetadataBtn: string;
     copiedLabel: string;
-    modalTitle: string;
-    modalSubtitle: string;
-    closeModalAria: string;
-    emptyClipsNotice: string;
-    summaryHeading: string;
-    aspectSummaryLabel: string;
-    resolutionSummaryLabel: string;
-    durationSummaryLabel: string;
-    modeLabel: string;
-    modeBadgeFast: string;
-    modeBadgeNormalized: string;
-    forceNormalizeLabel: string;
-    mobile1080pWarning: string;
-    startRenderBtn: string;
-    reRenderBtn: string;
-    abortRenderBtn: string;
-    downloadMp4Btn: string;
-    renderSuccessNote: string;
-    abortedNote: string;
-    renderErrorPrefix: string;
-    phases: {
-      'loading-clips': string;
-      normalizing: string;
-      'muxing-audio': string;
-      finalizing: string;
-    };
-    thumbnailsHeading: string;
-    downloadFirstThumbBtn: string;
-    downloadLastThumbBtn: string;
-    extractingThumbBtn: string;
-    thumbReadyNote: string;
-    thumbErrorNote: string;
-    youtubeTitleLabel: string;
-    youtubeDescLabel: string;
-    youtubeTagsLabel: string;
-    youtubeTagsPlaceholder: string;
-    youtubeDescPlaceholder: string;
   };
 }
 
@@ -169,7 +128,7 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       purgeResultPrefix: 'Freed',
       purgeNothing: 'No orphaned blobs found.',
       mobileRamWarning:
-        'Combined clip media exceeds 250 MB. On mobile browsers, prefer 720p export or desktop assembly to avoid WASM memory limits.',
+        'Combined clip media exceeds 250 MB. On mobile browsers, consider purging unused blobs to keep playback responsive.',
     },
     importer: {
       heading: 'Import 10s Video Clips',
@@ -230,57 +189,14 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       loopLabel: 'Loop overlay to match video length',
     },
     exportKit: {
-      heading: 'YouTube Export Kit & MP4 Render',
-      readyBadge: 'Single-Threaded FFmpeg WASM · Local Worker',
-      exportBtn: 'Export MP4',
-      readyNote:
-        'Stitch clips locally via single-threaded FFmpeg WASM in a Web Worker, download keyframe PNG thumbnails, and copy formatted YouTube chapters.',
-      modeFastCopy: 'Export plan: Fast stream copy (-c copy)',
-      modeNormalized: 'Export plan: Normalized re-encode (trims / aspect / audio mix)',
+      heading: 'YouTube Chapters & Metadata Kit',
+      subtitle:
+        'Auto-calculated timestamps and copy-ready YouTube metadata from your timeline clips and project title.',
       chaptersHeading: 'Auto-Calculated YouTube Chapters',
       noChaptersHint: 'Add clips to generate 00:00 chapter timestamps.',
       metadataHeading: 'Copy-Ready YouTube Metadata',
       copyMetadataBtn: 'Copy YouTube Kit',
       copiedLabel: 'Copied',
-      modalTitle: 'Export MP4 & YouTube Export Kit',
-      modalSubtitle:
-        'Runs locally inside a single-threaded FFmpeg WASM Web Worker. No clips are uploaded.',
-      closeModalAria: 'Close export modal',
-      emptyClipsNotice: 'Add at least one video clip to the timeline before rendering an MP4.',
-      summaryHeading: 'Export Configuration',
-      aspectSummaryLabel: 'Aspect ratio',
-      resolutionSummaryLabel: 'Resolution',
-      durationSummaryLabel: 'Estimated duration',
-      modeLabel: 'Pipeline',
-      modeBadgeFast: 'Fast Stream Copy (-c copy)',
-      modeBadgeNormalized: 'Normalized Re-encode (H.264 / AAC)',
-      forceNormalizeLabel: 'Force normalized H.264 re-encode (for mixed clip formats)',
-      mobile1080pWarning:
-        '1080p export on a mobile browser may hit WASM memory limits. Consider switching to 720p.',
-      startRenderBtn: 'Render MP4',
-      reRenderBtn: 'Render MP4 again',
-      abortRenderBtn: 'Cancel / Abort',
-      downloadMp4Btn: 'Download MP4',
-      renderSuccessNote: 'MP4 render complete and ready for download',
-      abortedNote: 'Export aborted and Web Worker terminated cleanly.',
-      renderErrorPrefix: 'Export failed:',
-      phases: {
-        'loading-clips': 'Loading clips',
-        normalizing: 'Normalizing',
-        'muxing-audio': 'Muxing audio',
-        finalizing: 'Finalizing MP4',
-      },
-      thumbnailsHeading: 'Thumbnail Keyframe PNGs',
-      downloadFirstThumbBtn: 'First Frame PNG',
-      downloadLastThumbBtn: 'Last Frame PNG',
-      extractingThumbBtn: 'Extracting PNG...',
-      thumbReadyNote: 'Downloaded PNG thumbnail',
-      thumbErrorNote: 'Could not extract PNG thumbnail from clip.',
-      youtubeTitleLabel: 'YouTube Title',
-      youtubeDescLabel: 'Description',
-      youtubeTagsLabel: 'Tags (comma-separated)',
-      youtubeTagsPlaceholder: 'AI, Workflow, Demo',
-      youtubeDescPlaceholder: 'Summarize your video and key highlights...',
     },
   },
   fr: {
@@ -313,7 +229,7 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       purgeResultPrefix: 'Libéré',
       purgeNothing: 'Aucun blob orphelin détecté.',
       mobileRamWarning:
-        'Le volume cumulé dépasse 250 Mo. Sur mobile, privilégiez un export 720p ou un ordinateur pour éviter les limites mémoire WASM.',
+        'Le volume cumulé dépasse 250 Mo. Sur navigateur mobile, purgez les blobs inutilisés pour préserver la fluidité de lecture.',
     },
     importer: {
       heading: 'Importer des clips vidéo (10s)',
@@ -374,57 +290,14 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       loopLabel: 'Boucler la piste sur toute la vidéo',
     },
     exportKit: {
-      heading: 'Kit Export YouTube & Rendu MP4',
-      readyBadge: 'FFmpeg WASM Mono-Thread · Web Worker Local',
-      exportBtn: 'Exporter en MP4',
-      readyNote:
-        'Assemblez vos clips localement via un Web Worker FFmpeg WASM mono-thread, téléchargez vos miniatures PNG et copiez vos chapitres YouTube.',
-      modeFastCopy: 'Plan d’export : Copie directe rapide (-c copy)',
-      modeNormalized: 'Plan d’export : Ré-encodage normalisé (découpes / format / mix audio)',
+      heading: 'Kit Chapitres & Métadonnées YouTube',
+      subtitle:
+        'Horodatages calculés automatiquement et métadonnées YouTube prêtes à copier depuis vos clips et le titre du projet.',
       chaptersHeading: 'Chapitres YouTube calculés',
       noChaptersHint: 'Ajoutez des clips pour générer les horodatages 00:00.',
       metadataHeading: 'Métadonnées YouTube prêtes à copier',
       copyMetadataBtn: 'Copier le kit YouTube',
       copiedLabel: 'Copié',
-      modalTitle: 'Exporter le MP4 & Kit YouTube',
-      modalSubtitle:
-        'Exécuté localement dans un Web Worker FFmpeg WASM mono-thread. Aucun clip n’est envoyé en ligne.',
-      closeModalAria: 'Fermer la fenêtre d’export',
-      emptyClipsNotice: 'Ajoutez au moins un clip vidéo à la timeline avant de lancer le rendu MP4.',
-      summaryHeading: 'Configuration d’export',
-      aspectSummaryLabel: 'Format',
-      resolutionSummaryLabel: 'Résolution',
-      durationSummaryLabel: 'Durée estimée',
-      modeLabel: 'Pipeline',
-      modeBadgeFast: 'Copie directe rapide (-c copy)',
-      modeBadgeNormalized: 'Ré-encodage normalisé (H.264 / AAC)',
-      forceNormalizeLabel: 'Forcer le ré-encodage H.264 normalisé (codecs mixtes)',
-      mobile1080pWarning:
-        'L’export 1080p sur navigateur mobile peut saturer la mémoire WASM. Privilégiez le 720p.',
-      startRenderBtn: 'Générer le MP4',
-      reRenderBtn: 'Regénérer le MP4',
-      abortRenderBtn: 'Annuler / Interrompre',
-      downloadMp4Btn: 'Télécharger le MP4',
-      renderSuccessNote: 'Rendu MP4 terminé et prêt au téléchargement',
-      abortedNote: 'Export annulé et Web Worker arrêté proprement.',
-      renderErrorPrefix: 'Échec de l’export :',
-      phases: {
-        'loading-clips': 'Chargement des clips',
-        normalizing: 'Normalisation',
-        'muxing-audio': 'Mixage audio',
-        finalizing: 'Finalisation MP4',
-      },
-      thumbnailsHeading: 'Miniatures PNG clés',
-      downloadFirstThumbBtn: '1re image PNG',
-      downloadLastThumbBtn: 'Dernière image PNG',
-      extractingThumbBtn: 'Extraction PNG...',
-      thumbReadyNote: 'Miniature PNG téléchargée',
-      thumbErrorNote: 'Impossible d’extraire la miniature PNG de ce clip.',
-      youtubeTitleLabel: 'Titre YouTube',
-      youtubeDescLabel: 'Description',
-      youtubeTagsLabel: 'Tags (séparés par des virgules)',
-      youtubeTagsPlaceholder: 'IA, Tutoriel, Workflow',
-      youtubeDescPlaceholder: 'Résumez votre vidéo et ses points clés...',
     },
   },
 };

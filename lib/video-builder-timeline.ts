@@ -7,7 +7,7 @@ import {
   type VideoProject,
 } from './video-builder';
 
-export const MOBILE_WASM_WARNING_BYTES = 250 * 1024 * 1024;
+export const LARGE_MEDIA_WARNING_BYTES = 250 * 1024 * 1024;
 export const SUPPORTED_AUDIO_EXTENSIONS = ['.mp3', '.wav', '.m4a', '.ogg'] as const;
 export const SUPPORTED_AUDIO_MIME_TYPES = [
   'audio/mpeg',

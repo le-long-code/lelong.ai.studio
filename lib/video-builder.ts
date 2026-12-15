@@ -1,7 +1,6 @@
 export type AspectRatioPreset = '16:9' | '9:16';
 export type ExportResolution = '720p' | '1080p';
 export type FrameExtractTarget = 'first' | 'last';
-export type FfmpegWasmTarget = 'single-threaded-core';
 
 export interface VideoDimensions {
   width: number;
@@ -65,34 +64,6 @@ export interface FrameExtractionPlan {
   useTrimmedBounds: boolean;
 }
 
-export type FastCopyIneligibilityReason =
-  | 'no-clips'
-  | 'dimension-mismatch'
-  | 'active-trim'
-  | 'clip-muted'
-  | 'crossfade-enabled'
-  | 'audio-overlay-active'
-  | 'fps-mismatch';
-
-export interface FastCopyAssessment {
-  eligible: boolean;
-  reasons: FastCopyIneligibilityReason[];
-}
-
-export interface FfmpegExportPlan {
-  mode: 'fast-copy' | 'normalized-encode';
-  wasmTarget: FfmpegWasmTarget;
-  requiresCrossOriginIsolation: false;
-  targetDimensions: VideoDimensions;
-  outputFilename: string;
-  inputFiles: string[];
-  concatManifest: string | null;
-  filterComplex: string | null;
-  args: string[];
-  estimatedDurationSec: number;
-}
-
-export const FFMPEG_WASM_TARGET: FfmpegWasmTarget = 'single-threaded-core';
 export const DEFAULT_MIN_CLIP_DURATION_SEC = 0.2;
 export const DEFAULT_CROSSFADE_SEC = 0.3;
 const LAST_FRAME_EPSILON_SEC = 0.04;
@@ -202,31 +173,6 @@ export function buildClipFrameExtractionPlan(
   };
 }
 
-export function assessFastCopyEligibility(project: VideoProject): FastCopyAssessment {
-  if (project.clips.length === 0) return { eligible: false, reasons: ['no-clips'] };
-  const reasons: FastCopyIneligibilityReason[] = [];
-  const target = getTargetDimensions(project.aspectRatio, project.resolution);
-
-  if (project.clips.some((c) => c.width !== target.width || c.height !== target.height)) {
-    reasons.push('dimension-mismatch');
-  }
-  if (
-    project.clips.some((c) => {
-      const clamped = clampClipTrims(c.duration, c.trimStart, c.trimEnd);
-      return clamped.trimStart > 0.01 || clamped.trimEnd < c.duration - 0.01;
-    })
-  ) {
-    reasons.push('active-trim');
-  }
-  if (project.clips.some((c) => c.muted)) reasons.push('clip-muted');
-  if (project.crossfadeEnabled && project.clips.length >= 2) reasons.push('crossfade-enabled');
-  if (project.audioTrack) reasons.push('audio-overlay-active');
-
-  const fpsSet = new Set(project.clips.map((c) => c.fps).filter((f): f is number => typeof f === 'number' && f > 0));
-  if (fpsSet.size > 1) reasons.push('fps-mismatch');
-  return { eligible: reasons.length === 0, reasons };
-}
-
 export function formatChapterTimestamp(seconds: number): string {
   const total = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
   const hrs = Math.floor(total / 3600);
@@ -264,112 +210,4 @@ export function formatYouTubeMetadataText(project: VideoProject): string {
   ]
     .filter((section): section is string => Boolean(section))
     .join('\n\n');
-}
-
-export function buildFfmpegExportPlan(
-  project: VideoProject,
-  options: { forceReencode?: boolean; targetFps?: number } = {}
-): FfmpegExportPlan {
-  if (project.clips.length === 0) throw new Error('Cannot build FFmpeg export plan for an empty project.');
-  const targetDimensions = getTargetDimensions(project.aspectRatio, project.resolution);
-  const ratioTag = project.aspectRatio === '9:16' ? 'shorts-9x16' : 'youtube-16x9';
-  const outputFilename = `${slugifySegment(project.title)}-${ratioTag}-${project.resolution}.mp4`;
-  const estimatedDurationSec = getProjectTotalDuration(project);
-  const inputFiles = project.clips.map((_, idx) => `clip_${idx}.mp4`);
-
-  if (assessFastCopyEligibility(project).eligible && !options.forceReencode) {
-    return {
-      mode: 'fast-copy',
-      wasmTarget: FFMPEG_WASM_TARGET,
-      requiresCrossOriginIsolation: false,
-      targetDimensions,
-      outputFilename,
-      inputFiles,
-      concatManifest: inputFiles.map((file) => `file '${file}'`).join('\n'),
-      filterComplex: null,
-      args: ['-f', 'concat', '-safe', '0', '-i', 'concat.txt', '-c', 'copy', '-movflags', '+faststart', outputFilename],
-      estimatedDurationSec,
-    };
-  }
-
-  const fps = options.targetFps ?? 30;
-  const { width, height } = targetDimensions;
-  const fade = getEffectiveCrossfadeDuration(project);
-  const filterParts: string[] = [];
-  const clipAudioVol = project.audioTrack ? clampNumber(project.audioTrack.clipVolume, 0, 2) : 1;
-
-  project.clips.forEach((clip, idx) => {
-    const { trimStart, trimEnd } = clampClipTrims(clip.duration, clip.trimStart, clip.trimEnd);
-    const clipDur = roundSec(trimEnd - trimStart);
-    filterParts.push(
-      `[${idx}:v]trim=start=${trimStart}:end=${trimEnd},setpts=PTS-STARTPTS,scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=${fps},format=yuv420p[v${idx}]`
-    );
-    filterParts.push(
-      clip.muted || clip.hasAudio === false
-        ? `anullsrc=channel_layout=stereo:sample_rate=44100,atrim=duration=${clipDur},asetpts=PTS-STARTPTS[a${idx}]`
-        : `[${idx}:a]atrim=start=${trimStart}:end=${trimEnd},asetpts=PTS-STARTPTS,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo${clipAudioVol !== 1 ? `,volume=${roundSec(clipAudioVol)}` : ''}[a${idx}]`
-    );
-  });
-
-  const clipCount = project.clips.length;
-  let videoOutLabel = 'v0';
-  let clipAudioLabel = 'a0';
-  if (clipCount >= 2 && fade > 0) {
-    let runningDur = getEffectiveClipDuration(project.clips[0]);
-    let prevV = 'v0';
-    let prevA = 'a0';
-    for (let i = 1; i < clipCount; i += 1) {
-      const offset = roundSec(Math.max(0, runningDur - fade));
-      const nextV = i === clipCount - 1 ? 'vout' : `vx${i}`;
-      const nextA = i === clipCount - 1 ? 'aclip' : `ax${i}`;
-      filterParts.push(`[${prevV}][v${i}]xfade=transition=fade:duration=${fade}:offset=${offset}[${nextV}]`);
-      filterParts.push(`[${prevA}][a${i}]acrossfade=d=${fade}:c1=tri:c2=tri[${nextA}]`);
-      runningDur += getEffectiveClipDuration(project.clips[i]) - fade;
-      prevV = nextV;
-      prevA = nextA;
-    }
-    videoOutLabel = 'vout';
-    clipAudioLabel = 'aclip';
-  } else if (clipCount >= 2) {
-    filterParts.push(`${project.clips.map((_, i) => `[v${i}]`).join('')}concat=n=${clipCount}:v=1:a=0[vout]`);
-    filterParts.push(`${project.clips.map((_, i) => `[a${i}]`).join('')}concat=n=${clipCount}:v=0:a=1[aclip]`);
-    videoOutLabel = 'vout';
-    clipAudioLabel = 'aclip';
-  }
-
-  let finalAudioLabel = clipAudioLabel;
-  if (project.audioTrack) {
-    const track = project.audioTrack;
-    const audioIdx = inputFiles.length;
-    inputFiles.push(`audio_overlay.${track.fileExtension ?? 'mp3'}`);
-    const fadeOut = clampNumber(track.fadeOutSec, 0, Math.max(0, estimatedDurationSec / 2));
-    const fadeStart = roundSec(Math.max(0, estimatedDurationSec - fadeOut));
-    const fadeClause = fadeOut > 0 ? `,afade=t=out:st=${fadeStart}:d=${roundSec(fadeOut)}` : '';
-    const loopClause = track.loop ? ',aloop=loop=-1:size=2147483647' : '';
-    filterParts.push(
-      `[${audioIdx}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo${loopClause},atrim=duration=${estimatedDurationSec},asetpts=PTS-STARTPTS,volume=${roundSec(clampNumber(track.volume, 0, 2))}${fadeClause}[aoverlay]`
-    );
-    filterParts.push(`[${clipAudioLabel}][aoverlay]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]`);
-    finalAudioLabel = 'aout';
-  }
-
-  const filterComplex = filterParts.join(';');
-  return {
-    mode: 'normalized-encode',
-    wasmTarget: FFMPEG_WASM_TARGET,
-    requiresCrossOriginIsolation: false,
-    targetDimensions,
-    outputFilename,
-    inputFiles,
-    concatManifest: null,
-    filterComplex,
-    args: [
-      ...inputFiles.flatMap((file) => ['-i', file]),
-      '-filter_complex', filterComplex,
-      '-map', `[${videoOutLabel}]`, '-map', `[${finalAudioLabel}]`,
-      '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p',
-      '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', outputFilename,
-    ],
-    estimatedDurationSec,
-  };
 }
