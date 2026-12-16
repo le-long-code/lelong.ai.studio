@@ -584,7 +584,7 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
                 value={activeProject.title}
                 placeholder={copy.toolbar.projectTitlePlaceholder}
                 onChange={(e) => updateActiveProject({ title: e.target.value })}
-                className="mt-1 min-h-10 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-sm text-zinc-950 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
+                className="mt-1 min-h-10 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-sm text-zinc-950 placeholder:text-zinc-500 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-400 dark:focus:border-blue-500 dark:focus:bg-zinc-900 dark:focus:text-zinc-50"
               />
             </div>
 
