@@ -386,7 +386,9 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       description:
         'Assemble 10s clips generated with the Gemini Android app or Google Flow into 1+ minute videos using IndexedDB storage, virtual HTML5 timeline preview, first/last-frame PNG extraction, and YouTube chapters.',
       href: '/ai-studio/video-builder',
-      storageBadge: 'IndexedDB · HTML5 Timeline · YouTube Kit',
+      tutorialHref: '/tutorials/video-formats-and-streaming',
+      tutorialLabel: 'Formats & Streaming Guide',
+      storageBadge: 'IndexedDB · MP4 / HLS / WebM',
       accentKey: 'ai-vision',
       blueprint: {
         problem:
@@ -679,7 +681,9 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       description:
         'Assemblez des séquences de 10s générées via l’app Gemini Android ou Google Flow en vidéos d’une minute ou plus grâce à IndexedDB, un aperçu timeline HTML5, l’extraction de première/dernière image PNG et les chapitres YouTube.',
       href: '/fr/ai-studio/video-builder',
-      storageBadge: 'IndexedDB · Timeline HTML5 · Kit YouTube',
+      tutorialHref: '/tutoriels/formats-video-et-streaming',
+      tutorialLabel: 'Guide Formats & Streaming',
+      storageBadge: 'IndexedDB · MP4 / HLS / WebM',
       accentKey: 'ai-vision',
       blueprint: {
         problem:

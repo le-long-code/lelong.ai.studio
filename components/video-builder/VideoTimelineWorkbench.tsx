@@ -1,9 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
+  BookOpen,
   Check,
+  ChevronDown,
   Copy,
   Download,
   Film,
@@ -13,11 +16,12 @@ import {
   Play,
   Plus,
   RotateCcw,
+  SlidersHorizontal,
   Trash2,
   Upload,
   X,
 } from 'lucide-react';
-import type { Locale } from '@/lib/i18n';
+import { getTutorialHref, type Locale } from '@/lib/i18n';
 import {
   formatYouTubeMetadataText,
   generateYouTubeChapters,
@@ -59,8 +63,15 @@ import {
 } from '@/lib/video-frame-utils';
 import {
   canUseStreamCopy,
-  exportProjectToMp4,
+  DEFAULT_VIDEO_EXPORT_OPTIONS,
+  exportProjectVideo,
+  type AudioExportBitrate,
+  type HlsSegmentDurationSec,
+  type VideoCrfQuality,
+  type VideoEncoderPreset,
+  type VideoExportFormat,
   type VideoExportMode,
+  type VideoExportOptions,
   type VideoExportProgress,
 } from '@/lib/video-ffmpeg-export';
 import AudioTrackPanel from './AudioTrackPanel';
@@ -101,7 +112,12 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
     filename: string;
     sizeBytes: number;
     mode: VideoExportMode;
+    format: VideoExportFormat;
   } | null>(null);
+  const [showAdvancedExport, setShowAdvancedExport] = useState(false);
+  const [exportOptions, setExportOptions] = useState<VideoExportOptions>(
+    DEFAULT_VIDEO_EXPORT_OPTIONS
+  );
 
   const refreshQuota = useCallback(async () => {
     setQuota(await estimateStorageQuota());
@@ -443,9 +459,13 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
   }
 
   const streamCopyEligible = useMemo(
-    () => (activeProject ? canUseStreamCopy(activeProject) : false),
-    [activeProject]
+    () => (activeProject ? canUseStreamCopy(activeProject, undefined, exportOptions) : false),
+    [activeProject, exportOptions]
   );
+
+  const tutorialSlug =
+    locale === 'fr' ? 'formats-video-et-streaming' : 'video-formats-and-streaming';
+  const formatsTutorialHref = getTutorialHref(tutorialSlug, locale);
 
   function triggerBlobDownload(url: string, filename: string) {
     const anchor = document.createElement('a');
@@ -456,7 +476,7 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
     document.body.removeChild(anchor);
   }
 
-  async function handleExportMp4() {
+  async function handleExportVideo() {
     if (!activeProject || activeProject.clips.length === 0 || exporting) return;
     setIsPlaying(false);
     setExportError(null);
@@ -471,9 +491,10 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
     exportAbortRef.current = controller;
 
     try {
-      const result = await exportProjectToMp4({
+      const result = await exportProjectVideo({
         project: activeProject,
         loadBlob: loadMediaBlob,
+        exportOptions,
         onProgress: (prog) => setExportProgress(prog),
         signal: controller.signal,
       });
@@ -483,6 +504,7 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
         filename: result.filename,
         sizeBytes: result.sizeBytes,
         mode: result.mode,
+        format: result.format,
       });
       triggerBlobDownload(url, result.filename);
     } catch (err) {
@@ -984,10 +1006,14 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
                 {copy.videoExport.emptyHint}
               </p>
             ) : (
-              <p className="rounded-lg border border-zinc-200/80 bg-zinc-50 px-3 py-2 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
-                {streamCopyEligible
-                  ? copy.videoExport.streamCopyHint
-                  : copy.videoExport.transcodeHint}
+              <p className="rounded-lg bg-zinc-50 px-3 py-2 text-xs text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300">
+                {exportOptions.format === 'hls-zip'
+                  ? copy.videoExport.hlsHint
+                  : exportOptions.format === 'webm-vp9'
+                    ? copy.videoExport.webmHint
+                    : streamCopyEligible
+                      ? copy.videoExport.streamCopyHint
+                      : copy.videoExport.transcodeHint}
               </p>
             )}
 
@@ -995,7 +1021,7 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
               <button
                 type="button"
                 disabled={activeProject.clips.length === 0 || exporting}
-                onClick={() => void handleExportMp4()}
+                onClick={() => void handleExportVideo()}
                 className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
               >
                 {exporting ? (
@@ -1003,7 +1029,13 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
                 ) : (
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                {exporting ? copy.videoExport.exportingBtn : copy.videoExport.exportBtn}
+                {exporting
+                  ? copy.videoExport.exportingBtn
+                  : exportOptions.format === 'hls-zip'
+                    ? copy.videoExport.exportHlsBtn
+                    : exportOptions.format === 'webm-vp9'
+                      ? copy.videoExport.exportWebmBtn
+                      : copy.videoExport.exportMp4Btn}
               </button>
 
               {exporting && (
@@ -1015,6 +1047,254 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                   {copy.videoExport.cancelBtn}
                 </button>
+              )}
+            </div>
+
+            <div className="border-t border-zinc-200/70 pt-3 dark:border-zinc-800">
+              <button
+                type="button"
+                aria-expanded={showAdvancedExport}
+                aria-controls="vb-advanced-export-panel"
+                onClick={() => setShowAdvancedExport((prev) => !prev)}
+                className="flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-1 py-1.5 text-xs font-semibold text-zinc-800 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-blue-600 dark:text-zinc-200 dark:hover:text-cyan-400"
+              >
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {copy.videoExport.advancedToggleLabel}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
+                    showAdvancedExport ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {showAdvancedExport && (
+                <div
+                  id="vb-advanced-export-panel"
+                  className="mt-3 space-y-3.5 border-t border-zinc-200/70 pt-3 text-xs dark:border-zinc-800"
+                >
+                  <div>
+                    <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+                      {copy.videoExport.formatLabel}
+                    </span>
+                    <div
+                      role="group"
+                      aria-label={copy.videoExport.formatLabel}
+                      className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-900"
+                    >
+                      {(
+                        [
+                          { id: 'mp4-h264', label: copy.videoExport.formatMp4Label },
+                          { id: 'hls-zip', label: copy.videoExport.formatHlsLabel },
+                          { id: 'webm-vp9', label: copy.videoExport.formatWebmLabel },
+                        ] as { id: VideoExportFormat; label: string }[]
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          disabled={exporting}
+                          aria-pressed={exportOptions.format === opt.id}
+                          onClick={() =>
+                            setExportOptions((prev) => ({ ...prev, format: opt.id }))
+                          }
+                          className={`min-h-8 rounded-md px-2 text-[11px] font-semibold whitespace-nowrap transition-colors disabled:opacity-50 ${
+                            exportOptions.format === opt.id
+                              ? 'bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-zinc-50'
+                              : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+                      {copy.videoExport.crfLabel}
+                    </span>
+                    <div
+                      role="group"
+                      aria-label={copy.videoExport.crfLabel}
+                      className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-900"
+                    >
+                      {(
+                        [
+                          { value: 20, label: copy.videoExport.crfHigh },
+                          { value: 23, label: copy.videoExport.crfBalanced },
+                          { value: 28, label: copy.videoExport.crfCompact },
+                        ] as { value: VideoCrfQuality; label: string }[]
+                      ).map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          disabled={exporting}
+                          aria-pressed={exportOptions.crf === opt.value}
+                          onClick={() =>
+                            setExportOptions((prev) => ({ ...prev, crf: opt.value }))
+                          }
+                          className={`min-h-8 rounded-md px-2 text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors disabled:opacity-50 ${
+                            exportOptions.crf === opt.value
+                              ? 'bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-zinc-50'
+                              : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {exportOptions.format !== 'webm-vp9' && (
+                    <div>
+                      <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+                        {copy.videoExport.presetLabel}
+                      </span>
+                      <div
+                        role="group"
+                        aria-label={copy.videoExport.presetLabel}
+                        className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-900"
+                      >
+                        {(
+                          [
+                            { id: 'ultrafast', label: copy.videoExport.presetUltrafast },
+                            { id: 'superfast', label: copy.videoExport.presetSuperfast },
+                            { id: 'veryfast', label: copy.videoExport.presetVeryfast },
+                          ] as { id: VideoEncoderPreset; label: string }[]
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            disabled={exporting}
+                            aria-pressed={exportOptions.preset === opt.id}
+                            onClick={() =>
+                              setExportOptions((prev) => ({ ...prev, preset: opt.id }))
+                            }
+                            className={`min-h-8 rounded-md px-2 text-[11px] font-semibold whitespace-nowrap transition-colors disabled:opacity-50 ${
+                              exportOptions.preset === opt.id
+                                ? 'bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-zinc-50'
+                                : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div>
+                    <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+                      {copy.videoExport.audioBitrateLabel}
+                    </span>
+                    <div
+                      role="group"
+                      aria-label={copy.videoExport.audioBitrateLabel}
+                      className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-900"
+                    >
+                      {(['96k', '128k', '192k'] as AudioExportBitrate[]).map((bitrate) => (
+                        <button
+                          key={bitrate}
+                          type="button"
+                          disabled={exporting}
+                          aria-pressed={exportOptions.audioBitrate === bitrate}
+                          onClick={() =>
+                            setExportOptions((prev) => ({ ...prev, audioBitrate: bitrate }))
+                          }
+                          className={`min-h-8 rounded-md px-2 font-mono text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors disabled:opacity-50 ${
+                            exportOptions.audioBitrate === bitrate
+                              ? 'bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-zinc-50'
+                              : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                          }`}
+                        >
+                          {bitrate}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {exportOptions.format === 'hls-zip' && (
+                    <div>
+                      <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+                        {copy.videoExport.hlsSegmentLabel}
+                      </span>
+                      <div
+                        role="group"
+                        aria-label={copy.videoExport.hlsSegmentLabel}
+                        className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-900"
+                      >
+                        {([4, 6, 10] as HlsSegmentDurationSec[]).map((sec) => (
+                          <button
+                            key={sec}
+                            type="button"
+                            disabled={exporting}
+                            aria-pressed={exportOptions.hlsSegmentSec === sec}
+                            onClick={() =>
+                              setExportOptions((prev) => ({ ...prev, hlsSegmentSec: sec }))
+                            }
+                            className={`min-h-8 rounded-md px-2 font-mono text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors disabled:opacity-50 ${
+                              exportOptions.hlsSegmentSec === sec
+                                ? 'bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-zinc-50'
+                                : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                            }`}
+                          >
+                            {sec}s
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {exportOptions.format === 'mp4-h264' && (
+                    <div className="space-y-2 pt-0.5">
+                      <label className="flex cursor-pointer items-start gap-2 text-zinc-700 dark:text-zinc-300">
+                        <input
+                          type="checkbox"
+                          disabled={exporting}
+                          checked={exportOptions.faststart}
+                          onChange={(e) =>
+                            setExportOptions((prev) => ({
+                              ...prev,
+                              faststart: e.target.checked,
+                            }))
+                          }
+                          className="mt-0.5 h-4 w-4 rounded border-zinc-300 accent-blue-600 dark:border-zinc-700"
+                        />
+                        <span className="leading-snug">{copy.videoExport.faststartLabel}</span>
+                      </label>
+
+                      <label className="flex cursor-pointer items-start gap-2 text-zinc-700 dark:text-zinc-300">
+                        <input
+                          type="checkbox"
+                          disabled={exporting}
+                          checked={exportOptions.forceTranscode}
+                          onChange={(e) =>
+                            setExportOptions((prev) => ({
+                              ...prev,
+                              forceTranscode: e.target.checked,
+                            }))
+                          }
+                          className="mt-0.5 h-4 w-4 rounded border-zinc-300 accent-blue-600 dark:border-zinc-700"
+                        />
+                        <span className="leading-snug">
+                          {copy.videoExport.forceTranscodeLabel}
+                        </span>
+                      </label>
+                    </div>
+                  )}
+
+                  <div className="pt-1">
+                    <Link
+                      href={formatsTutorialHref}
+                      className="inline-flex items-center gap-1.5 font-medium text-blue-600 transition-colors hover:text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-blue-600 dark:text-cyan-400 dark:hover:text-cyan-300"
+                    >
+                      <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{copy.videoExport.formatsGuideLinkLabel}</span>
+                    </Link>
+                  </div>
+                </div>
               )}
             </div>
 
@@ -1053,8 +1333,9 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
                   <p className="truncate font-semibold text-emerald-900 dark:text-emerald-200">
                     {copy.videoExport.readyPrefix}: {exportedVideo.filename}
                   </p>
-                  <p className="font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
-                    {formatStorageBytes(exportedVideo.sizeBytes)} · {exportedVideo.mode}
+                  <p className="font-mono text-[11px] tabular-nums text-emerald-700 dark:text-emerald-300">
+                    {formatStorageBytes(exportedVideo.sizeBytes)} · {exportedVideo.mode} ·{' '}
+                    {exportedVideo.format}
                   </p>
                 </div>
                 <button

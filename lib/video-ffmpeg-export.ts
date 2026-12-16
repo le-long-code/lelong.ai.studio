@@ -1,3 +1,4 @@
+import { strToU8, zipSync } from 'fflate';
 import {
   clampClipTrims,
   getEffectiveClipDuration,
@@ -8,6 +9,32 @@ import {
 } from './video-builder';
 
 export type VideoExportMode = 'stream-copy' | 'transcode';
+
+export type VideoExportFormat = 'mp4-h264' | 'hls-zip' | 'webm-vp9';
+export type VideoEncoderPreset = 'ultrafast' | 'superfast' | 'veryfast';
+export type VideoCrfQuality = 20 | 23 | 28;
+export type AudioExportBitrate = '96k' | '128k' | '192k';
+export type HlsSegmentDurationSec = 4 | 6 | 10;
+
+export interface VideoExportOptions {
+  format: VideoExportFormat;
+  preset: VideoEncoderPreset;
+  crf: VideoCrfQuality;
+  audioBitrate: AudioExportBitrate;
+  faststart: boolean;
+  hlsSegmentSec: HlsSegmentDurationSec;
+  forceTranscode: boolean;
+}
+
+export const DEFAULT_VIDEO_EXPORT_OPTIONS: VideoExportOptions = {
+  format: 'mp4-h264',
+  preset: 'ultrafast',
+  crf: 23,
+  audioBitrate: '128k',
+  faststart: true,
+  hlsSegmentSec: 6,
+  forceTranscode: false,
+};
 
 export type VideoExportPhase =
   | 'loading-core'
@@ -29,7 +56,9 @@ export interface FfmpegClipInputSpec {
 
 export interface FfmpegExportPlan {
   mode: VideoExportMode;
+  format: VideoExportFormat;
   outputFilename: string;
+  virtualOutputPath: string;
   clipInputs: FfmpegClipInputSpec[];
   audioInputFilename: string | null;
   concatListText: string | null;
@@ -41,6 +70,7 @@ export interface VideoExportResult {
   blob: Blob;
   filename: string;
   mode: VideoExportMode;
+  format: VideoExportFormat;
   sizeBytes: number;
 }
 
@@ -52,7 +82,55 @@ const FFMPEG_CORE_ASSETS = {
 
 const round3 = (n: number): number => Math.round(n * 1000) / 1000;
 
-export function buildExportVideoFilename(project: Pick<VideoProject, 'title' | 'resolution'>): string {
+export function normalizeVideoExportOptions(
+  input?: Partial<VideoExportOptions>
+): VideoExportOptions {
+  const format: VideoExportFormat =
+    input?.format === 'hls-zip' || input?.format === 'webm-vp9'
+      ? input.format
+      : 'mp4-h264';
+  const preset: VideoEncoderPreset =
+    input?.preset === 'superfast' || input?.preset === 'veryfast'
+      ? input.preset
+      : 'ultrafast';
+  const crf: VideoCrfQuality =
+    input?.crf === 20 || input?.crf === 28 ? input.crf : 23;
+  const audioBitrate: AudioExportBitrate =
+    input?.audioBitrate === '96k' || input?.audioBitrate === '192k'
+      ? input.audioBitrate
+      : '128k';
+  const hlsSegmentSec: HlsSegmentDurationSec =
+    input?.hlsSegmentSec === 4 || input?.hlsSegmentSec === 10
+      ? input.hlsSegmentSec
+      : 6;
+
+  return {
+    format,
+    preset,
+    crf,
+    audioBitrate,
+    faststart: input?.faststart !== false,
+    hlsSegmentSec,
+    forceTranscode: input?.forceTranscode === true,
+  };
+}
+
+export function mapVp9Crf(crf: VideoCrfQuality): number {
+  switch (crf) {
+    case 20:
+      return 28;
+    case 28:
+      return 38;
+    case 23:
+    default:
+      return 32;
+  }
+}
+
+export function buildExportVideoFilename(
+  project: Pick<VideoProject, 'title' | 'resolution'>,
+  format: VideoExportFormat = 'mp4-h264'
+): string {
   const slug = project.title
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -61,6 +139,8 @@ export function buildExportVideoFilename(project: Pick<VideoProject, 'title' | '
     .replace(/^-+|-+$/g, '')
     .slice(0, 48);
   const safeBase = slug || 'ai-studio-video';
+  if (format === 'hls-zip') return `${safeBase}-${project.resolution}-hls.zip`;
+  if (format === 'webm-vp9') return `${safeBase}-${project.resolution}.webm`;
   return `${safeBase}-${project.resolution}.mp4`;
 }
 
@@ -73,8 +153,11 @@ export function detectVideoBlobExtension(mimeOrName?: string): 'mp4' | 'webm' | 
 
 export function canUseStreamCopy(
   project: VideoProject,
-  clipExtensions?: readonly ('mp4' | 'webm' | 'mov')[]
+  clipExtensions?: readonly ('mp4' | 'webm' | 'mov')[],
+  exportOptions?: Partial<VideoExportOptions>
 ): boolean {
+  const opts = normalizeVideoExportOptions(exportOptions);
+  if (opts.format !== 'mp4-h264' || opts.forceTranscode) return false;
   if (project.clips.length === 0) return false;
   if (project.audioTrack !== null) return false;
   if (project.crossfadeEnabled && project.clips.length >= 2) return false;
@@ -105,18 +188,111 @@ export function canUseStreamCopy(
   return true;
 }
 
+export function parseHlsSegmentFilenames(m3u8Text: string): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const rawLine of m3u8Text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    // Allow only safe simple segment filenames in the virtual root
+    if (!/^[a-zA-Z0-9._-]+$/.test(line) || line.includes('..')) continue;
+    if (!seen.has(line)) {
+      seen.add(line);
+      result.push(line);
+    }
+  }
+
+  return result;
+}
+
+function escapeHtmlText(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function buildHlsPlayerHtml(
+  projectTitle: string,
+  playlistFilename = 'playlist.m3u8'
+): string {
+  const safeTitle = escapeHtmlText(projectTitle.trim() || 'HLS Stream Preview');
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${safeTitle}</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #09090b; color: #f4f4f5; font-family: system-ui, sans-serif; padding: 24px; }
+    main { width: 100%; max-width: 960px; }
+    h1 { font-size: 1.125rem; margin: 0 0 12px; }
+    video { width: 100%; border-radius: 12px; background: #000; }
+    p { font-size: 0.875rem; color: #a1a1aa; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>${safeTitle}</h1>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <p>Static HLS VOD bundle (${playlistFilename}). Host all files in the same directory on any Apache or Nginx shared hosting.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  <script>
+    const video = document.getElementById('video');
+    const source = '${playlistFilename}';
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = source;
+    } else if (window.Hls && window.Hls.isSupported()) {
+      const hls = new window.Hls();
+      hls.loadSource(source);
+      hls.attachMedia(video);
+    }
+  </script>
+</body>
+</html>
+`;
+}
+
+export function buildHlsZipArchive(params: {
+  playlistText: string;
+  segments: Record<string, Uint8Array>;
+  projectTitle: string;
+  playlistFilename?: string;
+}): Uint8Array {
+  const playlistFilename = params.playlistFilename ?? 'playlist.m3u8';
+  const entries: Record<string, Uint8Array> = {
+    [playlistFilename]: strToU8(params.playlistText),
+    'index.html': strToU8(buildHlsPlayerHtml(params.projectTitle, playlistFilename)),
+  };
+
+  for (const name of Object.keys(params.segments).sort()) {
+    entries[name] = params.segments[name];
+  }
+
+  return zipSync(entries, { level: 0 });
+}
+
 export function buildFfmpegExportPlan(
   project: VideoProject,
   options: {
     clipExtensions?: readonly ('mp4' | 'webm' | 'mov')[];
     forceTranscode?: boolean;
+    exportOptions?: Partial<VideoExportOptions>;
   } = {}
 ): FfmpegExportPlan {
   if (project.clips.length === 0) {
     throw new Error('Cannot build FFmpeg export plan without at least one clip.');
   }
 
-  const outputFilename = buildExportVideoFilename(project);
+  const opts = normalizeVideoExportOptions({
+    ...options.exportOptions,
+    ...(options.forceTranscode ? { forceTranscode: true } : {}),
+  });
+
+  const outputFilename = buildExportVideoFilename(project, opts.format);
   const totalDurationSec = getProjectTotalDuration(project);
   const clipInputs: FfmpegClipInputSpec[] = project.clips.map((clip, idx) => {
     const ext = options.clipExtensions?.[idx] ?? 'mp4';
@@ -130,14 +306,14 @@ export function buildFfmpegExportPlan(
   const audioExt = project.audioTrack?.fileExtension ?? 'mp3';
   const audioInputFilename = project.audioTrack ? `overlay.${audioExt}` : null;
 
-  const useCopy =
-    !options.forceTranscode && canUseStreamCopy(project, options.clipExtensions);
+  const useCopy = canUseStreamCopy(project, options.clipExtensions, opts);
 
   if (useCopy) {
     const concatListText = clipInputs.map((c) => `file '${c.filename}'`).join('\n');
+    const faststartArgs = opts.faststart ? ['-movflags', '+faststart'] : [];
     const args =
       clipInputs.length === 1
-        ? ['-i', clipInputs[0].filename, '-c', 'copy', '-movflags', '+faststart', 'output.mp4']
+        ? ['-i', clipInputs[0].filename, '-c', 'copy', ...faststartArgs, 'output.mp4']
         : [
             '-f',
             'concat',
@@ -147,14 +323,15 @@ export function buildFfmpegExportPlan(
             'concat.txt',
             '-c',
             'copy',
-            '-movflags',
-            '+faststart',
+            ...faststartArgs,
             'output.mp4',
           ];
 
     return {
       mode: 'stream-copy',
+      format: 'mp4-h264',
       outputFilename,
+      virtualOutputPath: 'output.mp4',
       clipInputs,
       audioInputFilename: null,
       concatListText: clipInputs.length === 1 ? null : concatListText,
@@ -270,29 +447,96 @@ export function buildFfmpegExportPlan(
     '-map',
     `[${videoOutLabel}]`,
     '-map',
-    `[${audioOutLabel}]`,
-    '-c:v',
-    'libx264',
-    '-preset',
-    'ultrafast',
-    '-crf',
-    '23',
-    '-pix_fmt',
-    'yuv420p',
-    '-c:a',
-    'aac',
-    '-b:a',
-    '128k',
-    '-threads',
-    '1',
-    '-movflags',
-    '+faststart',
-    'output.mp4'
+    `[${audioOutLabel}]`
   );
+
+  let virtualOutputPath = 'output.mp4';
+
+  if (opts.format === 'webm-vp9') {
+    virtualOutputPath = 'output.webm';
+    args.push(
+      '-c:v',
+      'libvpx-vp9',
+      '-b:v',
+      '0',
+      '-crf',
+      String(mapVp9Crf(opts.crf)),
+      '-deadline',
+      'realtime',
+      '-cpu-used',
+      '5',
+      '-pix_fmt',
+      'yuv420p',
+      '-c:a',
+      'libopus',
+      '-b:a',
+      opts.audioBitrate,
+      '-threads',
+      '1',
+      virtualOutputPath
+    );
+  } else if (opts.format === 'hls-zip') {
+    virtualOutputPath = 'playlist.m3u8';
+    args.push(
+      '-c:v',
+      'libx264',
+      '-preset',
+      opts.preset,
+      '-crf',
+      String(opts.crf),
+      '-pix_fmt',
+      'yuv420p',
+      '-g',
+      '60',
+      '-keyint_min',
+      '60',
+      '-sc_threshold',
+      '0',
+      '-c:a',
+      'aac',
+      '-b:a',
+      opts.audioBitrate,
+      '-threads',
+      '1',
+      '-f',
+      'hls',
+      '-hls_time',
+      String(opts.hlsSegmentSec),
+      '-hls_playlist_type',
+      'vod',
+      '-hls_flags',
+      'independent_segments',
+      '-hls_segment_filename',
+      'seg_%03d.ts',
+      virtualOutputPath
+    );
+  } else {
+    virtualOutputPath = 'output.mp4';
+    args.push(
+      '-c:v',
+      'libx264',
+      '-preset',
+      opts.preset,
+      '-crf',
+      String(opts.crf),
+      '-pix_fmt',
+      'yuv420p',
+      '-c:a',
+      'aac',
+      '-b:a',
+      opts.audioBitrate,
+      '-threads',
+      '1',
+      ...(opts.faststart ? ['-movflags', '+faststart'] : []),
+      virtualOutputPath
+    );
+  }
 
   return {
     mode: 'transcode',
+    format: opts.format,
     outputFilename,
+    virtualOutputPath,
     clipInputs,
     audioInputFilename,
     concatListText: null,
@@ -492,9 +736,10 @@ export function resetSharedFfmpegInstance(): void {
   }
 }
 
-export async function exportProjectToMp4(options: {
+export async function exportProjectVideo(options: {
   project: VideoProject;
   loadBlob: (blobId: string) => Promise<Blob | null>;
+  exportOptions?: Partial<VideoExportOptions>;
   onProgress?: (progress: VideoExportProgress) => void;
   signal?: AbortSignal;
 }): Promise<VideoExportResult> {
@@ -503,6 +748,8 @@ export async function exportProjectToMp4(options: {
   }
 
   const { project, loadBlob, onProgress, signal } = options;
+  const normalizedOptions = normalizeVideoExportOptions(options.exportOptions);
+
   if (project.clips.length === 0) {
     throw new Error('Add at least one clip before exporting.');
   }
@@ -528,7 +775,10 @@ export async function exportProjectToMp4(options: {
     throw new Error(`Missing audio blob for "${project.audioTrack.label}".`);
   }
 
-  const initialPlan = buildFfmpegExportPlan(project, { clipExtensions });
+  const initialPlan = buildFfmpegExportPlan(project, {
+    clipExtensions,
+    exportOptions: normalizedOptions,
+  });
   onProgress?.({ phase: 'loading-core', progress: 0.05, mode: initialPlan.mode });
 
   if (!sharedFfmpeg) {
@@ -627,20 +877,24 @@ export async function exportProjectToMp4(options: {
       }
     };
 
-    let activePlan = buildFfmpegExportPlan(resolvedProject, { clipExtensions });
+    let activePlan = buildFfmpegExportPlan(resolvedProject, {
+      clipExtensions,
+      exportOptions: normalizedOptions,
+    });
     await ensureConcatFile(activePlan);
     let exitCode = await runExec(activePlan);
 
     // Fallback to full transcode if stream-copy failed due to mixed clip codecs/timebases
     if (exitCode !== 0 && activePlan.mode === 'stream-copy') {
       try {
-        await ffmpeg.deleteFile('output.mp4');
+        await ffmpeg.deleteFile(activePlan.virtualOutputPath);
       } catch {
-        // Ignore if output.mp4 wasn't written
+        // Ignore if output wasn't written
       }
       activePlan = buildFfmpegExportPlan(resolvedProject, {
         clipExtensions,
         forceTranscode: true,
+        exportOptions: normalizedOptions,
       });
       await ensureConcatFile(activePlan);
       exitCode = await runExec(activePlan);
@@ -652,21 +906,55 @@ export async function exportProjectToMp4(options: {
     }
 
     onProgress?.({ phase: 'finalizing', progress: 0.95, mode: activePlan.mode });
-    const rawOutput = await ffmpeg.readFile('output.mp4', 'binary', signal);
-    createdFiles.push('output.mp4');
 
-    const outputBytes =
-      rawOutput instanceof Uint8Array
-        ? new Uint8Array(rawOutput)
-        : new TextEncoder().encode(String(rawOutput));
+    let outputBlob: Blob;
 
-    const outputBlob = new Blob([outputBytes], { type: 'video/mp4' });
+    if (activePlan.format === 'hls-zip') {
+      const rawPlaylist = await ffmpeg.readFile(activePlan.virtualOutputPath, 'utf8', signal);
+      createdFiles.push(activePlan.virtualOutputPath);
+      const playlistText =
+        typeof rawPlaylist === 'string'
+          ? rawPlaylist
+          : new TextDecoder().decode(rawPlaylist);
+      const segmentNames = parseHlsSegmentFilenames(playlistText);
+      const segments: Record<string, Uint8Array> = {};
+
+      for (const segName of segmentNames) {
+        const rawSeg = await ffmpeg.readFile(segName, 'binary', signal);
+        createdFiles.push(segName);
+        segments[segName] =
+          rawSeg instanceof Uint8Array
+            ? new Uint8Array(rawSeg)
+            : new TextEncoder().encode(String(rawSeg));
+      }
+
+      const zipBytes = buildHlsZipArchive({
+        playlistText,
+        segments,
+        projectTitle: project.title,
+        playlistFilename: activePlan.virtualOutputPath,
+      });
+      outputBlob = new Blob([new Uint8Array(zipBytes)], { type: 'application/zip' });
+    } else {
+      const rawOutput = await ffmpeg.readFile(activePlan.virtualOutputPath, 'binary', signal);
+      createdFiles.push(activePlan.virtualOutputPath);
+
+      const outputBytes =
+        rawOutput instanceof Uint8Array
+          ? new Uint8Array(rawOutput)
+          : new TextEncoder().encode(String(rawOutput));
+
+      const mimeType = activePlan.format === 'webm-vp9' ? 'video/webm' : 'video/mp4';
+      outputBlob = new Blob([outputBytes], { type: mimeType });
+    }
+
     onProgress?.({ phase: 'finalizing', progress: 1, mode: activePlan.mode });
 
     return {
       blob: outputBlob,
       filename: activePlan.outputFilename,
       mode: activePlan.mode,
+      format: activePlan.format,
       sizeBytes: outputBlob.size,
     };
   } finally {
@@ -681,4 +969,13 @@ export async function exportProjectToMp4(options: {
       }
     }
   }
+}
+
+export async function exportProjectToMp4(options: {
+  project: VideoProject;
+  loadBlob: (blobId: string) => Promise<Blob | null>;
+  onProgress?: (progress: VideoExportProgress) => void;
+  signal?: AbortSignal;
+}): Promise<VideoExportResult> {
+  return exportProjectVideo(options);
 }

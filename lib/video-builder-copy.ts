@@ -5,6 +5,7 @@ export interface VideoBuilderCopy {
   title: string;
   subtitle: string;
   backToStudio: string;
+  readFormatsGuideCta: string;
   toolbar: {
     projectLabel: string;
     newProjectBtn: string;
@@ -98,13 +99,35 @@ export interface VideoBuilderCopy {
   videoExport: {
     heading: string;
     subtitle: string;
-    exportBtn: string;
+    exportMp4Btn: string;
+    exportHlsBtn: string;
+    exportWebmBtn: string;
     exportingBtn: string;
     cancelBtn: string;
     downloadAgainBtn: string;
     emptyHint: string;
     streamCopyHint: string;
     transcodeHint: string;
+    hlsHint: string;
+    webmHint: string;
+    advancedToggleLabel: string;
+    formatLabel: string;
+    formatMp4Label: string;
+    formatHlsLabel: string;
+    formatWebmLabel: string;
+    presetLabel: string;
+    presetUltrafast: string;
+    presetSuperfast: string;
+    presetVeryfast: string;
+    crfLabel: string;
+    crfHigh: string;
+    crfBalanced: string;
+    crfCompact: string;
+    audioBitrateLabel: string;
+    hlsSegmentLabel: string;
+    faststartLabel: string;
+    forceTranscodeLabel: string;
+    formatsGuideLinkLabel: string;
     phaseLoadingCore: string;
     phaseWritingInputs: string;
     phaseEncoding: string;
@@ -122,6 +145,7 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
     subtitle:
       'Import 10-second clips from the Gemini app or Google Flow, trim and reorder on an instant HTML5 virtual timeline, extract first/last frame PNGs for visual continuity, and prepare your YouTube chapters—100% in your browser.',
     backToStudio: 'Back to AI Studio',
+    readFormatsGuideCta: 'Video Formats & Streaming Guide',
     toolbar: {
       projectLabel: 'Saved projects',
       newProjectBtn: 'New project',
@@ -217,23 +241,47 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       copiedLabel: 'Copied',
     },
     videoExport: {
-      heading: 'Export MP4 Video (FFmpeg WASM)',
+      heading: 'Export Video (FFmpeg WASM)',
       subtitle:
-        'Assemble and download a single MP4 locally in your browser using single-threaded FFmpeg WebAssembly—zero server upload.',
-      exportBtn: 'Export MP4 Video',
-      exportingBtn: 'Exporting MP4...',
+        'Assemble and download a streaming-ready video locally in your browser using single-threaded FFmpeg WebAssembly—zero server upload.',
+      exportMp4Btn: 'Export MP4 Video',
+      exportHlsBtn: 'Export HLS Bundle (.zip)',
+      exportWebmBtn: 'Export WebM Video',
+      exportingBtn: 'Exporting...',
       cancelBtn: 'Cancel',
-      downloadAgainBtn: 'Download MP4',
-      emptyHint: 'Add at least one clip to enable local MP4 rendering.',
+      downloadAgainBtn: 'Download again',
+      emptyHint: 'Add at least one clip to enable local video rendering.',
       streamCopyHint: 'Fast stream-copy concat eligible (no re-encode needed).',
       transcodeHint: 'Filtergraph encode active (trims, audio mix, fades, or target scaling).',
+      hlsHint:
+        'Static HLS VOD (.m3u8 + .ts segments + index.html) ready to unzip onto any shared hosting.',
+      webmHint:
+        'VP9 + Opus progressive stream (~25–40% smaller). Encodes slower in single-threaded WASM.',
+      advancedToggleLabel: 'Advanced export options',
+      formatLabel: 'Container & streaming format',
+      formatMp4Label: 'MP4 · H.264',
+      formatHlsLabel: 'HLS · .zip',
+      formatWebmLabel: 'WebM · VP9',
+      presetLabel: 'Encoder speed / density',
+      presetUltrafast: 'Ultrafast',
+      presetSuperfast: 'Superfast',
+      presetVeryfast: 'Veryfast',
+      crfLabel: 'Quality target (CRF)',
+      crfHigh: 'High · 20',
+      crfBalanced: 'Balanced · 23',
+      crfCompact: 'Compact · 28',
+      audioBitrateLabel: 'Audio bitrate',
+      hlsSegmentLabel: 'HLS segment length',
+      faststartLabel: 'Faststart (+faststart moov atom for HTTP streaming)',
+      forceTranscodeLabel: 'Force re-encode (apply CRF & preset even when stream-copy matches)',
+      formatsGuideLinkLabel: 'Compare MP4, HLS & WebM for shared hosting',
       phaseLoadingCore: 'Loading FFmpeg WASM core (31 MB)...',
       phaseWritingInputs: 'Loading timeline clips into worker...',
-      phaseEncoding: 'Rendering MP4...',
-      phaseFinalizing: 'Finalizing MP4 download...',
+      phaseEncoding: 'Rendering export...',
+      phaseFinalizing: 'Packaging download...',
       readyPrefix: 'Exported',
-      cancelledMsg: 'MP4 export cancelled.',
-      failedError: 'Unable to export MP4 in this browser.',
+      cancelledMsg: 'Video export cancelled.',
+      failedError: 'Unable to export video in this browser.',
     },
   },
   fr: {
@@ -242,6 +290,7 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
     subtitle:
       'Importez vos séquences de 10 secondes depuis l’application Gemini ou Google Flow, découpez et réordonnez sur une timeline HTML5 instantanée, extrayez la première/dernière image PNG pour la continuité et préparez vos chapitres YouTube — 100 % dans votre navigateur.',
     backToStudio: 'Retour à AI Studio',
+    readFormatsGuideCta: 'Guide Formats Vidéo & Streaming',
     toolbar: {
       projectLabel: 'Projets enregistrés',
       newProjectBtn: 'Nouveau projet',
@@ -337,23 +386,47 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       copiedLabel: 'Copié',
     },
     videoExport: {
-      heading: 'Export Vidéo MP4 (FFmpeg WASM)',
+      heading: 'Export Vidéo (FFmpeg WASM)',
       subtitle:
-        'Assemblez et téléchargez un MP4 unique localement via FFmpeg WebAssembly mono-thread — aucun envoi serveur.',
-      exportBtn: 'Exporter la vidéo MP4',
-      exportingBtn: 'Export MP4 en cours...',
+        'Assemblez et téléchargez une vidéo prête pour le streaming localement via FFmpeg WebAssembly mono-thread — aucun envoi serveur.',
+      exportMp4Btn: 'Exporter la vidéo MP4',
+      exportHlsBtn: 'Exporter le pack HLS (.zip)',
+      exportWebmBtn: 'Exporter la vidéo WebM',
+      exportingBtn: 'Export en cours...',
       cancelBtn: 'Annuler',
-      downloadAgainBtn: 'Télécharger le MP4',
-      emptyHint: 'Ajoutez au moins un clip pour activer l’export MP4 local.',
+      downloadAgainBtn: 'Télécharger',
+      emptyHint: 'Ajoutez au moins un clip pour activer l’export vidéo local.',
       streamCopyHint: 'Concaténation rapide sans ré-encodage (stream-copy) disponible.',
       transcodeHint: 'Encodage filtergraph actif (découpes, mix audio, fondus ou format cible).',
+      hlsHint:
+        'Pack HLS VOD statique (.m3u8 + segments .ts + index.html) prêt à décompresser sur tout hébergement mutualisé.',
+      webmHint:
+        'Flux progressif VP9 + Opus (~25–40 % plus léger). Encodage plus lent en WASM mono-thread.',
+      advancedToggleLabel: 'Options d’export avancées',
+      formatLabel: 'Conteneur & format de streaming',
+      formatMp4Label: 'MP4 · H.264',
+      formatHlsLabel: 'HLS · .zip',
+      formatWebmLabel: 'WebM · VP9',
+      presetLabel: 'Vitesse / compression encodeur',
+      presetUltrafast: 'Ultrafast',
+      presetSuperfast: 'Superfast',
+      presetVeryfast: 'Veryfast',
+      crfLabel: 'Qualité cible (CRF)',
+      crfHigh: 'Haute · 20',
+      crfBalanced: 'Équilibrée · 23',
+      crfCompact: 'Compacte · 28',
+      audioBitrateLabel: 'Débit audio',
+      hlsSegmentLabel: 'Durée des segments HLS',
+      faststartLabel: 'Faststart (atome moov en tête pour streaming HTTP)',
+      forceTranscodeLabel: 'Forcer le ré-encodage (appliquer CRF et preset même si stream-copy est possible)',
+      formatsGuideLinkLabel: 'Comparer MP4, HLS et WebM sur hébergement mutualisé',
       phaseLoadingCore: 'Chargement du cœur FFmpeg WASM (31 Mo)...',
       phaseWritingInputs: 'Transfert des clips vers le worker...',
-      phaseEncoding: 'Rendu MP4 en cours...',
-      phaseFinalizing: 'Finalisation du fichier MP4...',
+      phaseEncoding: 'Rendu vidéo en cours...',
+      phaseFinalizing: 'Finalisation du téléchargement...',
       readyPrefix: 'Exporté',
-      cancelledMsg: 'Export MP4 annulé.',
-      failedError: 'Impossible d’exporter le MP4 dans ce navigateur.',
+      cancelledMsg: 'Export vidéo annulé.',
+      failedError: 'Impossible d’exporter la vidéo dans ce navigateur.',
     },
   },
 };

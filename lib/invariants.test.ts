@@ -175,6 +175,17 @@ test('Markdown tutorials parse cleanly and include paired EN/FR Docker deploymen
   assert.ok(frServant, 'Expected French SERVANT & Coolify tutorial');
   assert.equal(enServant.frontmatter.alternateSlug, frServant.frontmatter.slug);
   assert.equal(frServant.frontmatter.alternateSlug, enServant.frontmatter.slug);
+
+  const enVideoFormats = enMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'video-formats-and-streaming'
+  );
+  const frVideoFormats = frMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'formats-video-et-streaming'
+  );
+  assert.ok(enVideoFormats, 'Expected English video formats & streaming tutorial');
+  assert.ok(frVideoFormats, 'Expected French video formats & streaming tutorial');
+  assert.equal(enVideoFormats.frontmatter.alternateSlug, frVideoFormats.frontmatter.slug);
+  assert.equal(frVideoFormats.frontmatter.alternateSlug, enVideoFormats.frontmatter.slug);
 });
 
 test('every bespoke and Markdown tutorial includes bilingual Useful Links with official websites, docs, and GitHub repos', () => {

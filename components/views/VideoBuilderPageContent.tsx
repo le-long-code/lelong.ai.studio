@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BookOpen } from 'lucide-react';
 import Footer from '@/components/Footer';
 import LocaleHtmlLang from '@/components/LocaleHtmlLang';
 import Navbar from '@/components/Navbar';
@@ -7,6 +7,7 @@ import VideoTimelineWorkbench from '@/components/video-builder/VideoTimelineWork
 import {
   getAiStudioHref,
   getHomeHref,
+  getTutorialHref,
   getVideoBuilderHref,
   type Locale,
 } from '@/lib/i18n';
@@ -25,6 +26,9 @@ export default function VideoBuilderPageContent({
   const studioHref = getAiStudioHref(locale);
   const appHref = getVideoBuilderHref(locale);
   const alternateHref = getVideoBuilderHref(locale === 'fr' ? 'en' : 'fr');
+  const tutorialSlug =
+    locale === 'fr' ? 'formats-video-et-streaming' : 'video-formats-and-streaming';
+  const tutorialHref = getTutorialHref(tutorialSlug, locale);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -67,37 +71,47 @@ export default function VideoBuilderPageContent({
         />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              href={studioHref}
-              className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-zinc-50"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              {copy.backToStudio}
-            </Link>
-
-            <nav
-              aria-label={locale === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}
-              className="hidden sm:flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"
-            >
-              <Link
-                href={homeHref}
-                className="hover:text-zinc-950 dark:hover:text-zinc-100"
-              >
-                {locale === 'fr' ? 'Accueil' : 'Home'}
-              </Link>
-              <span aria-hidden="true">/</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-4">
               <Link
                 href={studioHref}
-                className="hover:text-zinc-950 dark:hover:text-zinc-100"
+                className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-zinc-50"
               >
-                AI Studio
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                {copy.backToStudio}
               </Link>
-              <span aria-hidden="true">/</span>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">
-                {copy.title}
-              </span>
-            </nav>
+
+              <nav
+                aria-label={locale === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}
+                className="hidden sm:flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"
+              >
+                <Link
+                  href={homeHref}
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100"
+                >
+                  {locale === 'fr' ? 'Accueil' : 'Home'}
+                </Link>
+                <span aria-hidden="true">/</span>
+                <Link
+                  href={studioHref}
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100"
+                >
+                  AI Studio
+                </Link>
+                <span aria-hidden="true">/</span>
+                <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                  {copy.title}
+                </span>
+              </nav>
+            </div>
+
+            <Link
+              href={tutorialHref}
+              className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              {copy.readFormatsGuideCta}
+            </Link>
           </div>
 
           <header className="mt-4 mb-6 border-b border-zinc-200 pb-5 dark:border-zinc-800">
