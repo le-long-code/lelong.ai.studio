@@ -3,6 +3,8 @@ import {
   isSafeSlideImageSrc,
   isValidQrUrl,
   SLIDE_THEMES,
+  type LinkedInDeck,
+  type LinkedInSlide,
   type SlideImageFit,
   type SlideLayoutType,
   type SlideThemeId,
@@ -1040,4 +1042,158 @@ export function parseTutoProjectImportJson(
         : 'Invalid or malformed JSON file.',
     };
   }
+}
+
+export interface ImportLinkedInDeckOptions {
+  locale?: Locale;
+  aspectRatio?: TutoVideoAspectRatio;
+  resolution?: TutoVideoResolution;
+  defaultSlideDurationSec?: number;
+  defaultTransition?: TutoSlideTransitionType;
+  defaultTransitionDurationSec?: number;
+  title?: string;
+  description?: string;
+  tags?: string[];
+  nowIso?: string;
+}
+
+function extractHashtagsFromCaption(caption: string): string[] {
+  const matches = caption.match(/#[a-zA-Z0-9_\u00C0-\u024F-]+/g) ?? [];
+  const seen = new Set<string>();
+  const tags: string[] = [];
+  for (const raw of matches) {
+    const clean = raw.replace(/^#+/, '').trim().slice(0, 40);
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tags.push(clean);
+    if (tags.length >= 15) break;
+  }
+  return tags;
+}
+
+function convertLinkedInSlideToTutoScene(
+  slide: LinkedInSlide,
+  index: number,
+  locale: Locale,
+  durationSec: number,
+  transition: TutoSlideTransitionType,
+  transitionDurationSec: number
+): TutoSlideScene {
+  const chapterFallback =
+    index === 0
+      ? locale === 'fr'
+        ? 'Introduction'
+        : 'Intro'
+      : `Slide ${index + 1}`;
+  const chapterTitle =
+    (typeof slide.headline === 'string' && slide.headline.trim()) ||
+    (typeof slide.eyebrow === 'string' && slide.eyebrow.trim()) ||
+    chapterFallback;
+
+  return sanitizeTutoSlideScene(
+    {
+      id: createTutoSceneId('tscene'),
+      layout: slide.layout,
+      eyebrow: slide.eyebrow ?? '',
+      headline: slide.headline ?? '',
+      body: slide.body ?? '',
+      items: Array.isArray(slide.items) ? [...slide.items] : [],
+      metricValue: slide.metricValue ?? '',
+      metricLabel: slide.metricLabel ?? '',
+      leftTitle: slide.leftTitle ?? '',
+      leftItems: Array.isArray(slide.leftItems) ? [...slide.leftItems] : [],
+      rightTitle: slide.rightTitle ?? '',
+      rightItems: Array.isArray(slide.rightItems) ? [...slide.rightItems] : [],
+      codeSnippet: slide.codeSnippet ?? '',
+      codeCaption: slide.codeCaption ?? '',
+      ctaLabel: slide.ctaLabel ?? '',
+      chapterTitle: chapterTitle.slice(0, 120),
+      durationSec,
+      transition,
+      transitionDurationSec,
+      media: slide.visual ? sanitizeTutoSlideMedia(slide.visual) : { kind: 'none' },
+      voiceover: null,
+    },
+    locale
+  );
+}
+
+export function importLinkedInDeckToTutoVideo(
+  deck: LinkedInDeck,
+  options: ImportLinkedInDeckOptions = {}
+): TutoVideoProject {
+  const locale: Locale = options.locale ?? 'en';
+  const aspectRatio: TutoVideoAspectRatio =
+    options.aspectRatio && VALID_ASPECT_RATIOS.has(options.aspectRatio)
+      ? options.aspectRatio
+      : '16:9';
+  const resolution: TutoVideoResolution =
+    options.resolution && VALID_RESOLUTIONS.has(options.resolution)
+      ? options.resolution
+      : '1080p';
+  const defaultSlideDurationSec = clampSlideDurationSec(
+    options.defaultSlideDurationSec ?? DEFAULT_SLIDE_DURATION_SEC
+  );
+  const defaultTransition: TutoSlideTransitionType =
+    options.defaultTransition && VALID_TRANSITIONS.has(options.defaultTransition)
+      ? options.defaultTransition
+      : 'fade';
+  const defaultTransitionDurationSec =
+    defaultTransition === 'none'
+      ? 0
+      : clampTransitionDurationSec(
+          options.defaultTransitionDurationSec ?? DEFAULT_TRANSITION_DURATION_SEC
+        );
+
+  const rawSlides = Array.isArray(deck.slides) ? deck.slides.slice(0, MAX_TUTO_SLIDES) : [];
+  const convertedSlides =
+    rawSlides.length > 0
+      ? rawSlides.map((slide, idx) =>
+          convertLinkedInSlideToTutoScene(
+            slide,
+            idx,
+            locale,
+            defaultSlideDurationSec,
+            defaultTransition,
+            defaultTransitionDurationSec
+          )
+        )
+      : buildSeedTutoVideoProject(locale).slides;
+
+  const caption = typeof deck.postCaption === 'string' ? deck.postCaption.trim() : '';
+  const description =
+    typeof options.description === 'string'
+      ? options.description
+      : caption || (typeof deck.title === 'string' ? deck.title.trim() : '');
+  const tags = Array.isArray(options.tags)
+    ? options.tags
+    : extractHashtagsFromCaption(caption);
+
+  return sanitizeTutoVideoProject(
+    {
+      id: createTutoProjectId('imported-deck'),
+      title:
+        (typeof options.title === 'string' && options.title.trim()) ||
+        (typeof deck.title === 'string' && deck.title.trim()) ||
+        buildSeedTutoVideoProject(locale).title,
+      description,
+      tags,
+      aspectRatio,
+      resolution,
+      themeId: deck.themeId,
+      authorName: deck.authorName,
+      authorHandle: deck.authorHandle,
+      authorRole: deck.authorRole,
+      showSlideNumbers: deck.showSlideNumbers,
+      defaultSlideDurationSec,
+      defaultTransition,
+      defaultTransitionDurationSec,
+      slides: convertedSlides,
+      backgroundAudio: null,
+      updatedAt: options.nowIso ?? new Date().toISOString(),
+    },
+    locale
+  );
 }

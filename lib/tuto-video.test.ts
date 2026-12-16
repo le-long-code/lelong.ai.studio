@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { buildArchitectureSeedDeck } from './linkedin-slides';
 import {
   buildSeedTutoVideoProject,
   clampSlideDurationSec,
@@ -15,6 +16,7 @@ import {
   getEffectiveSlideTransitionSec,
   getTutoProjectTotalDurationSec,
   getTutoVideoTargetDimensions,
+  importLinkedInDeckToTutoVideo,
   parseTutoProjectImportJson,
   reorderTutoSlides,
   sanitizeTutoVideoProject,
@@ -352,4 +354,91 @@ test('JSON bundle serialization, validation, and sanitization protect bounds and
 
   const fallbackProj = sanitizeTutoVideoProject(null, 'fr');
   assert.equal(fallbackProj.id, 'seed-tuto-video-fr');
+});
+
+test('importLinkedInDeckToTutoVideo converts deck slides, themes, visuals, chapters, and strips unsafe URLs', () => {
+  const seedDeck = buildArchitectureSeedDeck('en', '2026-12-16T09:00:00.000Z');
+  seedDeck.themeId = 'executive-navy';
+  seedDeck.postCaption = `${seedDeck.postCaption}\n\n#NextJS #TypeScript #nextjs`;
+  seedDeck.slides[1].visual = {
+    kind: 'image',
+    src: '/images/projects/servant-ai-studio-live.png',
+    alt: 'Studio preview',
+    fit: 'contain',
+    caption: 'Local asset',
+  };
+  seedDeck.slides[2].visual = {
+    kind: 'qr',
+    url: 'https://lelong.ai.studio/ai-studio/linkedin-slides',
+    label: 'Try builder',
+  };
+  seedDeck.slides[3].visual = {
+    kind: 'image',
+    src: 'https://external.example.com/tainted-canvas.jpg',
+    alt: 'Unsafe external',
+    fit: 'cover',
+  };
+
+  const imported = importLinkedInDeckToTutoVideo(seedDeck, {
+    locale: 'en',
+    aspectRatio: '9:16',
+    resolution: '720p',
+    defaultSlideDurationSec: 8,
+    defaultTransition: 'wipeleft',
+    defaultTransitionDurationSec: 0.5,
+    nowIso: '2026-12-16T12:00:00.000Z',
+  });
+
+  assert.ok(imported.id.startsWith('imported-deck-'));
+  assert.equal(imported.title, seedDeck.title);
+  assert.equal(imported.themeId, 'executive-navy');
+  assert.equal(imported.aspectRatio, '9:16');
+  assert.equal(imported.resolution, '720p');
+  assert.equal(imported.authorName, seedDeck.authorName);
+  assert.equal(imported.slides.length, seedDeck.slides.length);
+  assert.deepEqual(imported.tags, ['NextJS', 'TypeScript']);
+  assert.equal(imported.slides[0].durationSec, 8);
+  assert.equal(imported.slides[0].transition, 'wipeleft');
+  assert.equal(imported.slides[0].transitionDurationSec, 0.5);
+  assert.equal(imported.slides[0].chapterTitle, seedDeck.slides[0].headline);
+
+  // Safe local image preserved
+  assert.deepEqual(imported.slides[1].media, {
+    kind: 'image',
+    src: '/images/projects/servant-ai-studio-live.png',
+    alt: 'Studio preview',
+    fit: 'contain',
+    caption: 'Local asset',
+  });
+  // QR preserved
+  assert.deepEqual(imported.slides[2].media, {
+    kind: 'qr',
+    url: 'https://lelong.ai.studio/ai-studio/linkedin-slides',
+    label: 'Try builder',
+  });
+  // External HTTP image stripped to none to prevent canvas tainting
+  assert.deepEqual(imported.slides[3].media, { kind: 'none' });
+
+  // Mutating imported arrays does not mutate source LinkedIn deck
+  imported.slides[0].items.push('mutated');
+  assert.equal(seedDeck.slides[0].items.length, 0);
+
+  // Chapters start at 00:00 and cover every slide
+  const chapters = generateTutoYouTubeChapters(imported);
+  assert.equal(chapters.length, seedDeck.slides.length);
+  assert.equal(chapters[0].timestamp, '00:00');
+});
+
+test('importLinkedInDeckToTutoVideo defaults to 16:9 1080p and handles empty slides safely in FR', () => {
+  const frDeck = buildArchitectureSeedDeck('fr', '2026-12-16T09:00:00.000Z');
+  frDeck.slides = [];
+  const imported = importLinkedInDeckToTutoVideo(frDeck, {
+    locale: 'fr',
+    defaultTransition: 'none',
+  });
+  assert.equal(imported.aspectRatio, '16:9');
+  assert.equal(imported.resolution, '1080p');
+  assert.equal(imported.defaultTransition, 'none');
+  assert.equal(imported.defaultTransitionDurationSec, 0);
+  assert.ok(imported.slides.length > 0);
 });
