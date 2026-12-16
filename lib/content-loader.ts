@@ -57,17 +57,19 @@ export function loadCmsDocumentsFromDir(
 ): CmsLoadResult {
   const rawFiles: Record<string, string> = {};
 
-  if (!fs.existsSync(contentRoot)) {
+  if (!fs.existsSync(/*turbopackIgnore: true*/ contentRoot)) {
     return parseCmsDocumentsFromFiles(rawFiles);
   }
 
   const discoveredPaths: string[] = [];
 
   function walk(currentDir: string) {
-    const entries = fs.readdirSync(currentDir, { withFileTypes: true });
+    const entries = fs.readdirSync(/*turbopackIgnore: true*/ currentDir, {
+      withFileTypes: true,
+    });
     for (const entry of entries) {
       if (entry.name.startsWith('.')) continue;
-      const fullPath = path.join(currentDir, entry.name);
+      const fullPath = path.join(/*turbopackIgnore: true*/ currentDir, entry.name);
       if (entry.isDirectory()) {
         walk(fullPath);
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
@@ -85,9 +87,15 @@ export function loadCmsDocumentsFromDir(
 
   for (const cmsPath of discoveredPaths) {
     const relativeInsideContent = cmsPath.slice('content/'.length);
-    const fullPath = path.join(contentRoot, ...relativeInsideContent.split('/'));
-    if (fs.existsSync(fullPath)) {
-      rawFiles[cmsPath] = fs.readFileSync(fullPath, 'utf8');
+    const fullPath = path.join(
+      /*turbopackIgnore: true*/ contentRoot,
+      ...relativeInsideContent.split('/')
+    );
+    if (fs.existsSync(/*turbopackIgnore: true*/ fullPath)) {
+      rawFiles[cmsPath] = fs.readFileSync(
+        /*turbopackIgnore: true*/ fullPath,
+        'utf8'
+      );
     }
   }
 

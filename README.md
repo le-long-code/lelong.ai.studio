@@ -63,6 +63,7 @@ Bilingual (**English / French**) portfolio, engineering case studies, and techni
 │   └── ...
 ├── docs/                             # Repository markdown documentation
 │   ├── AI_STUDIO_AGENDA_APP_GUIDE.md
+│   ├── BUILD_TYPECHECK_LINT_PERFORMANCE.md
 │   ├── CMS_ENVIRONMENT_AND_DEPLOYMENT_SETUP.md
 │   ├── DESIGN_SYSTEM_AND_ASSETS.md   # Visual tokens, image prompts & Google AI Studio rebuild blueprint
 │   ├── GMAIL_SMTP_SETUP.md
@@ -168,6 +169,7 @@ For VPS deployments using **Coolify** (Docker Compose build pack), point Coolify
 Engineering standards, bilingual routing rules, and the lean 4-role agile sprint checklist (`Architect`, `Frontend & A11y`, `Security & Backend`, `QA & Verification`) are documented in:
 
 - [AGENTS.md](AGENTS.md)
+- [docs/BUILD_TYPECHECK_LINT_PERFORMANCE.md](docs/BUILD_TYPECHECK_LINT_PERFORMANCE.md)
 - [docs/DOCKER_AND_COOLIFY_DEPLOYMENT.md](docs/DOCKER_AND_COOLIFY_DEPLOYMENT.md)
 - [docs/STACK_CHOICE_AND_MDX_EVALUATION.md](docs/STACK_CHOICE_AND_MDX_EVALUATION.md)
 - [docs/MARKDOWN_CMS_ARCHITECTURE_AND_PLAN.md](docs/MARKDOWN_CMS_ARCHITECTURE_AND_PLAN.md)

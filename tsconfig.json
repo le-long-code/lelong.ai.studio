@@ -40,8 +40,6 @@
     "hooks/**/*.tsx",
     "lib/**/*.ts",
     "lib/**/*.tsx",
-    "src/**/*.ts",
-    "src/**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "next-env.d.ts",
@@ -53,9 +51,14 @@
     ".next/cache",
     ".next/server",
     ".next/static",
+    ".next/standalone",
     ".next-dev/cache",
     ".next-dev/server",
     ".next-dev/static",
-    ".playwright-cli"
+    ".next-dev/standalone",
+    ".playwright-cli",
+    "public",
+    "content",
+    "docs"
   ]
 }

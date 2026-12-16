@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "NODE_ENV=production next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint --cache .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test lib/*.test.ts",
     "verify": "npm run test && npm run typecheck && npm run lint && npm run build",

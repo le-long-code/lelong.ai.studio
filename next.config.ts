@@ -44,6 +44,12 @@ export default function createNextConfig(phase: string): NextConfig {
       ],
     },
     output: 'standalone',
+    outputFileTracingIncludes: {
+      '/*': ['./content/**/*.md'],
+    },
+    outputFileTracingExcludes: {
+      '/*': ['./src/**/*', './.next-dev/**/*', './.playwright-cli/**/*'],
+    },
     transpilePackages: ['motion'],
     webpack: (config, { dev }) => {
       if (dev && process.env.DISABLE_HMR === 'true') {
