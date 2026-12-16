@@ -30,21 +30,21 @@ When choosing an export format in a web video builder, it helps to separate the 
 
 Because browsers and shared web servers negotiate playback on *both* container MIME types and codec support, picking the right pair determines startup latency, bandwidth cost, and mobile compatibility.
 
-## Understanding Bitrate & File Size (Why 1080p Can Be ~1 MB/min)
+## Understanding Bitrate & File Size (Why 1080p Runs ~1 MB/sec)
 
-A common surprise with AI-generated clips or slide-driven 1920×1080 videos is seeing file sizes around **1 MB per minute**. Calculating the average bitrate explains why:
+Seeing **~1 MB per second** (~60 MB per minute) on a 1920×1080 AI-generated or motion-rich MP4 export is completely normal—in fact, it aligns directly with industry streaming masters:
 
 ```text
-1 MB/min = (1,048,576 bytes × 8 bits) / 60 seconds ≈ 139.8 kbps
+1 MB/sec = 1,048,576 bytes/s × 8 bits ≈ 8.39 Mbps (60 MB/min)
 ```
 
-With **Constant Rate Factor (`CRF`)** encoding (such as `libx264 -crf 23`), the encoder allocates bits based on *motion and visual complexity*, not resolution alone:
+For reference, YouTube's official upload recommendation for standard 1080p (30 fps) video is **8 Mbps** (~1 MB/sec), and 1080p 60 fps is **12 Mbps** (~1.5 MB/sec). Three technical factors explain why browser-exported 1080p AI clips land right around **1 MB/sec**:
 
-- **Low-motion scenes** (static slides, UI walkthroughs, slow AI camera pans) share nearly identical macroblocks across frames, so inter-frame compression achieves crisp 1080p at **120–300 kbps** (~1–2.2 MB/min).
-- **High-motion scenes** (fast cuts, particle effects, handheld video) require **3–8 Mbps** (~22–60 MB/min) at the same `CRF 23`.
-- **Audio overhead:** A `128 kbps` AAC stereo track alone consumes `~0.96 MB/min`. If your clips are silent (`anullsrc`) or already low-bitrate, total size stays near `1 MB/min`.
+- **AI clip frame complexity:** AI-generated scenes (camera pans, lighting gradients, synthetic textures, fine film grain) change substantially from frame to frame, so **Constant Rate Factor (`CRF`)** encoding (`libx264 -crf 23`) allocates **5–10 Mbps** (~0.6–1.25 MB/sec) to preserve crisp detail. Static slide recordings sit far lower (**0.3–1 Mbps**), while fast-cut action can peak higher.
+- **`ultrafast` WASM speed vs. density:** Single-threaded FFmpeg WASM defaults to `-preset ultrafast` so browser exports finish quickly. Because `ultrafast` skips B-frames and CABAC entropy optimization, output files are roughly **25–50% larger** than `-preset veryfast` or `medium` at the exact same visual quality.
+- **Audio stream budget:** A `128 kbps` stereo AAC audio track adds only `~0.96 MB/min` (~16 KB/sec), so >98% of a 1 MB/sec file comes from the 1080p video stream.
 
-> **Key takeaway:** At ~1 MB/min (~140 kbps), a 1080p MP4 already streams faster than almost any mobile or broadband connection—meaning buffering bottlenecks usually come from metadata placement (`moov` atom) or server `Range` headers, not raw bitrate.
+> **Key takeaway:** At **~1 MB/sec (~8.4 Mbps)**, a 3-minute 1080p MP4 weighs **~180 MB**. On shared hosting, that bitrate requires **>10 Mbps** sustained mobile/broadband throughput to stream smoothly without stalls—which is exactly why enabling `+faststart`, switching to **HLS (`.m3u8` + 6s `.ts` chunks)**, or tightening encoding (`Veryfast`, `CRF 28`, or **WebM VP9**) makes a measurable difference.
 
 ## Video Format Comparison Matrix
 
@@ -74,7 +74,7 @@ Enabling `-movflags +faststart` relocates the `moov` atom to byte `0`:
 
 1. The browser fetches the first few kilobytes (`moov` atom) and immediately learns duration, dimensions, and keyframe offsets.
 2. As the user plays or scrubs, the browser sends HTTP `Range: bytes=...` requests, and the shared host replies with `206 Partial Content`.
-3. For 1–5 minute videos at 1–10 MB/min, progressive faststart MP4 is the simplest, zero-dependency choice.
+3. For short clips under 30–60 seconds (or lower-bitrate ~2–4 Mbps encodes), progressive faststart MP4 is simple and dependency-free—whereas at ~8 Mbps (1 MB/sec) over multi-minute videos, static HLS prevents excessive pre-buffering waste.
 
 ### Option B: Static HLS Bundle (`.m3u8` + `.ts` Segments)
 
@@ -96,7 +96,7 @@ seg_001.ts
 Why HLS shines on shared hosting:
 
 - **Zero media server required:** Upload `playlist.m3u8` and `seg_*.ts` into a regular folder via FTP, SFTP, or file manager.
-- **Bandwidth protection:** If a visitor watches 12 seconds of a 10-minute video and closes the tab, the server only transfers two 6-second segments instead of buffering ahead aggressively.
+- **Bandwidth protection:** At ~1 MB/sec, if a visitor watches 12 seconds of a 5-minute (~300 MB) video and closes the tab, the server only transfers two 6-second chunks (~12 MB total) instead of buffering dozens of megabytes ahead.
 - **Predictable seeking:** Because each segment starts on an **IDR keyframe** (`-g 60 -keyint_min 60 -sc_threshold 0 -hls_flags independent_segments`), jumping to any timestamp downloads only the target segment.
 
 To play HLS across all desktop and mobile browsers, use native playback on Safari and `hls.js` everywhere else:
