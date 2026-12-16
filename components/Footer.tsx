@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, ExternalLink, FileText, Github, LayoutGrid, Linkedin, Mail, MessageSquare, Scale, ShieldCheck } from 'lucide-react';
+import { BookOpen, Briefcase, ExternalLink, FileText, GitBranch, LayoutGrid, Mail, MessageSquare, Scale, ShieldCheck } from 'lucide-react';
 import { getProfile } from '@/lib/portfolio';
 import { getDictionary, getHomeHref, type Locale } from '@/lib/i18n';
 
@@ -35,7 +35,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-zinc-50"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
+              <GitBranch className="h-4 w-4" aria-hidden="true" />
               GitHub
             </a>
             <a
@@ -44,7 +44,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-zinc-400 dark:hover:text-zinc-50"
             >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              <Briefcase className="h-4 w-4" aria-hidden="true" />
               LinkedIn
             </a>
             <a

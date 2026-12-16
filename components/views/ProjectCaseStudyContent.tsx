@@ -3,7 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ExternalLink,
-  Github,
+  GitBranch,
   MessageSquare,
 } from 'lucide-react';
 import CaseStudyMediaViewer from '@/components/CaseStudyMediaViewer';
@@ -207,7 +207,7 @@ export default function ProjectCaseStudyContent({
                   rel="noopener noreferrer"
                   className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-900 whitespace-nowrap shrink-0 transition-colors hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
                 >
-                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <GitBranch className="h-4 w-4" aria-hidden="true" />
                   {dict.projects.githubCta}
                 </a>
               )}

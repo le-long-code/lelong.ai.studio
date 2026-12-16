@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, ExternalLink, Github, Linkedin, Send, ShieldCheck } from 'lucide-react';
+import { Briefcase, CheckCircle2, ExternalLink, GitBranch, Send, ShieldCheck } from 'lucide-react';
 import ResilientImage from '@/components/ResilientImage';
 import { getProfile, validateContactInput, type ContactInput } from '@/lib/portfolio';
 import { getDictionary, getPrivacyHref, type Locale } from '@/lib/i18n';
@@ -155,7 +155,7 @@ export default function ContactForm({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
                   >
-                    <Linkedin className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    <Briefcase className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                     LinkedIn
                   </a>
                   <a
@@ -164,7 +164,7 @@ export default function ContactForm({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-medium text-zinc-900 transition-colors hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
                   >
-                    <Github className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    <GitBranch className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                     GitHub
                   </a>
                   <a
