@@ -150,12 +150,37 @@ async function seekVideoTo(video: HTMLVideoElement, timestampSec: number): Promi
 }
 
 export async function probeVideoMetadata(fileOrBlob: Blob): Promise<VideoMetadataProbeResult> {
-  return withOffscreenVideo(fileOrBlob, 'loadedmetadata', async (video) => ({
-    duration: Number.isFinite(video.duration) && video.duration > 0 ? Math.round(video.duration * 1000) / 1000 : 0,
-    width: video.videoWidth > 0 ? video.videoWidth : 0,
-    height: video.videoHeight > 0 ? video.videoHeight : 0,
-    hasAudio: detectVideoElementHasAudio(video as unknown as VideoAudioProbeTarget),
-  }));
+  return withOffscreenVideo(fileOrBlob, 'loadedmetadata', async (video) => {
+    if (video.duration === Infinity) {
+      await new Promise<void>((resolve) => {
+        const timer = setTimeout(resolve, 1500);
+        const done = () => {
+          clearTimeout(timer);
+          video.removeEventListener('durationchange', done);
+          video.removeEventListener('timeupdate', done);
+          video.removeEventListener('seeked', done);
+          resolve();
+        };
+        video.addEventListener('durationchange', done, { once: true });
+        video.addEventListener('timeupdate', done, { once: true });
+        video.addEventListener('seeked', done, { once: true });
+        try {
+          video.currentTime = 1e101;
+        } catch {
+          done();
+        }
+      });
+    }
+    return {
+      duration:
+        Number.isFinite(video.duration) && video.duration > 0
+          ? Math.round(video.duration * 1000) / 1000
+          : 0,
+      width: video.videoWidth > 0 ? video.videoWidth : 0,
+      height: video.videoHeight > 0 ? video.videoHeight : 0,
+      hasAudio: detectVideoElementHasAudio(video as unknown as VideoAudioProbeTarget),
+    };
+  });
 }
 
 export async function captureVideoThumbnail(fileOrBlob: Blob, options: ThumbnailCaptureOptions = {}): Promise<string> {

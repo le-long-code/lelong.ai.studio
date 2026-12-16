@@ -109,3 +109,31 @@ TIMING=1 npx eslint . --quiet
 # Inspect standalone bundle footprint after next build
 du -sh .next/standalone .next/standalone/*
 ```
+
+---
+
+## 5. Re-integrating Browser-Side FFmpeg WASM Without Blocking Builds
+
+### How FFmpeg Interacted With the Earlier Bottleneck
+
+1. **Indirect ESLint & Standalone Tracing Impact:** Leftover `public/ffmpeg/ffmpeg-core.js` (110 KB minified Emscripten JS) was parsed by ESLint before `public/**` was added to `eslint.config.mjs` `ignores`, and `public/ffmpeg/ffmpeg-core.wasm` (31 MB) was unnecessarily copied into `.next/standalone/public/ffmpeg/` due to whole-project tracing in `lib/content-loader.ts`.
+2. **Dynamic `node_modules` Route Tracing Risk:** `app/api/ffmpeg/[asset]/route.ts` previously called `path.join(process.cwd(), 'node_modules', ...spec.pkgDir, 'dist', 'esm', asset)` without `/*turbopackIgnore: true*/`, which risks whole-project tracing and missing files in `output: 'standalone'` / Docker builds.
+3. **Not the Cause of `tsc` Blocking:** `@ffmpeg/ffmpeg` types are minimal and do not trigger TypeScript stalls when kept behind a lazy dynamic `import('@ffmpeg/ffmpeg')`.
+
+### Non-Blocking Architecture Used for Re-implementation
+
+1. **Static Serving from `public/ffmpeg/` (Ignored by ESLint & TypeScript):**
+   - `worker.js`, `const.js`, `errors.js`, `ffmpeg-core.js`, and `ffmpeg-core.wasm` live in `public/ffmpeg/` and are served directly as static files (`/ffmpeg/...`).
+   - `public/**` is ignored in `eslint.config.mjs` and excluded in `tsconfig.json`, so adding or updating FFmpeg core binaries adds **0 ms** to `npm run lint` and `npm run typecheck`.
+   - `app/api/ffmpeg/[asset]/route.ts` prefers `public/ffmpeg/` and annotates both dynamic `path.join` calls with `/*turbopackIgnore: true*/`.
+2. **Direct Typed Web Worker Client & Pure Unit-Tested Command Builder:**
+   - Pure timeline-to-FFmpeg planning (`buildFfmpegExportPlan`, `canUseStreamCopy`, `buildExportVideoFilename`) lives in `lib/video-ffmpeg-export.ts` and runs under `node:test` (`lib/video-ffmpeg-export.test.ts`) in `< 1s` without loading WebAssembly.
+   - Instead of importing `@ffmpeg/ffmpeg/dist/esm/classes.js` in the Turbopack client bundle (which fails Next.js 16 Turbopack builds with `Module not found: Can't resolve (<dynamic> | 'undefined')` on `new URL(classWorkerURL, import.meta.url)`), `lib/video-ffmpeg-export.ts` uses a lightweight typed `FfmpegWorkerClient` that spawns `new Worker('/ffmpeg/worker.js', { type: 'module' })` directly on demand.
+3. **Single-Threaded Core (`@ffmpeg/core`, Not `@ffmpeg/core-mt`):**
+   - Uses single-threaded `@ffmpeg/core` inside a dedicated Web Worker, avoiding `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` headers (`SharedArrayBuffer`) that would break embedded AI Studio preview iframes.
+4. **Fast Stream-Copy First, Filtergraph Transcode Fallback:**
+   - Untrimmed, unmuted matching `.mp4` clips without crossfades or audio overlays use `-c copy` (`concat`), completing in `< 1s`; trimmed, scaled, crossfaded, or audio-mixed timelines use `-filter_complex` + `-threads 1` with automatic `AbortController` cancellation and virtual FS cleanup.
+5. **Browser Media & Silent-Clip Edge-Case Hardening:**
+   - `probeVideoMetadata` (`lib/video-frame-utils.ts`) resolves `Infinity` durations emitted by browser `MediaRecorder` `.webm` streams via seek-to-end (`video.currentTime = 1e101`) + `durationchange` listeners.
+   - `exportProjectToMp4` (`lib/video-ffmpeg-export.ts`) runs `ffprobe` (`hasAudioStream`) on loaded inputs in the WASM virtual FS before compiling `-filter_complex`, automatically routing video-only `.mp4`/`.webm` clips through `anullsrc` so `[i:a]` never fails with `matches no streams`.
+

@@ -15,7 +15,11 @@ Instead of burning paid developer API credits on multi-minute raw video generati
    * Import 10s `.mp4`, `.webm`, or `.mov` clips via drag-and-drop or file picker in **16:9** (YouTube) or **9:16** (YouTube Shorts) projects.
    * Reorder, trim start/end bounds, toggle clip audio (mute), enable optional crossfades, and overlay a continuous voiceover or background `.mp3`/`.wav`/`.m4a`/`.ogg` track.
    * Preview seamlessly in-browser with gapless HTML5 preloading and instant scrubbing.
-3. **Prepare YouTube Chapters & Metadata:**
+3. **Export MP4 Locally via Browser FFmpeg WASM (`@ffmpeg/ffmpeg` + `@ffmpeg/core`):**
+   * **Fast Stream-Copy Concat (`-c copy`)** when untrimmed, unmuted `.mp4` clips match the target resolution with no crossfades or audio overlay.
+   * **Filtergraph Transcode** (`libx264` + `aac`) whenever clips are trimmed, muted, crossfaded (`xfade` / `acrossfade`), scaled/padded to `16:9` or `9:16`, or mixed with a continuous audio overlay (`amix` + fade-out).
+   * Single-threaded `@ffmpeg/core` runs inside a Web Worker using static assets under `/ffmpeg/`—no `SharedArrayBuffer` / COOP-COEP headers required and zero server video upload.
+4. **Prepare YouTube Chapters & Metadata:**
    * Generate a **YouTube Kit** with extracted first/last-frame `.png` images, auto-calculated `00:00` / `00:10` chapter timestamps, title, description, and tags/hashtags.
 
 ---
@@ -41,7 +45,10 @@ Instead of burning paid developer API credits on multi-minute raw video generati
 | `lib/video-builder-store.ts` | IndexedDB persistence (`lelong-video-builder-db`: `projects` + `mediaBlobs` object stores) with `ObjectUrlRegistry` lifecycle helpers and orphan blob purge |
 | `lib/video-builder-timeline.ts` | Virtual timeline spans, playback position resolution, audio fade-out gain envelope, and formatting utilities |
 | `lib/video-frame-utils.ts` | Offscreen `<video>` metadata probing, `320×180` JPEG thumbnail capture, and full-resolution First/Last Frame PNG extraction |
-| `components/video-builder/VideoTimelineWorkbench.tsx` | Top-level `'use client'` workspace orchestrating project switcher, `16:9`/`9:16` aspect toggle, clip list, sequential preview player, and YouTube metadata kit |
+| `lib/video-ffmpeg-export.ts` | Pure FFmpeg command/filtergraph planner (`stream-copy` vs `transcode`) + typed `FfmpegWorkerClient` spawning static `/ffmpeg/worker.js` cleanly in Turbopack |
+| `lib/video-ffmpeg-export.test.ts` | `node:test` unit suite for stream-copy eligibility, filtergraph generation, and error paths |
+| `public/ffmpeg/*` & `app/api/ffmpeg/[asset]/route.ts` | Static single-threaded FFmpeg WASM & Web Worker assets (`ffmpeg-core.js`, `ffmpeg-core.wasm`, `worker.js`, `const.js`, `errors.js`) excluded from ESLint/TS |
+| `components/video-builder/VideoTimelineWorkbench.tsx` | Top-level `'use client'` workspace orchestrating project switcher, `16:9`/`9:16` aspect toggle, clip list, sequential preview player, MP4 export progress/download, and YouTube metadata kit |
 | `components/video-builder/ClipCard.tsx` | Clip thumbnail, trim sliders (`in`/`out`), mute toggle, reorder controls, and **"Extract First / Last Frame PNG"** actions |
 | `components/video-builder/AudioTrackPanel.tsx` | Optional continuous voiceover / background music loader, volume balance, and fade controls |
 | `app/ai-studio/video-builder/page.tsx` & `app/fr/ai-studio/video-builder/page.tsx` | Thin Server Component pages with SEO `alternates.languages` metadata |
@@ -50,8 +57,8 @@ Instead of burning paid developer API credits on multi-minute raw video generati
 
 ## 4. Performance & UX Considerations
 
-* **Zero native media binaries in Docker or Node:** Everything runs via standard browser HTML5 `<video>`, `<audio>`, `<canvas>`, and IndexedDB—avoiding native `ffmpeg` binaries or heavy WASM bundles in `package.json` or `Dockerfile`.
+* **Zero native server binaries & non-blocking builds:** FFmpeg runs 100% client-side in WebAssembly. Static assets live in `public/ffmpeg/` (excluded from ESLint and `tsconfig.json`), `FfmpegWorkerClient` spawns `/ffmpeg/worker.js` directly without pulling `@ffmpeg/ffmpeg/dist/esm/classes.js` through Turbopack's static worker analyzer, and `app/api/ffmpeg/[asset]/route.ts` uses `/*turbopackIgnore: true*/` so `next build` never traces `node_modules/@ffmpeg` across `.next/standalone`.
 * **IndexedDB Blobs, never `localStorage` or Base64:** Raw `File` / `Blob` objects live in the `mediaBlobs` IndexedDB store, keyed by `blobId`, separate from lightweight JSON project metadata (`projects` store).
-* **Deterministic Object URL cleanup:** `ObjectUrlRegistry` tracks created `blob:` URLs and calls `URL.revokeObjectURL(url)` whenever clips are removed, projects change, or the workbench unmounts.
-* **Lightweight thumbnails on import:** Capturing `320×180` JPEG thumbnails upon import prevents instantiating simultaneous `<video>` decoders across all clip cards.
+* **Deterministic Object URL cleanup:** `ObjectUrlRegistry` tracks created `blob:` URLs and calls `URL.revokeObjectURL(url)` whenever clips are removed, projects change, or the workbench unmounts; exported MP4 object URLs are also revoked on replacement or unmount.
+* **Lightweight thumbnails & WebM/silent-clip hardening:** Capturing `320×180` JPEG thumbnails upon import avoids simultaneous `<video>` decoders across all clip cards, `probeVideoMetadata` resolves `MediaRecorder` `.webm` `Infinity` durations cleanly, and `exportProjectToMp4` runs `ffprobe` in WASM FS so video-only clips safely fall back to `anullsrc`.
 * **Gapless Sequential HTML5 Preview:** Preloads Clip *N+1* in a hidden `<video>` while Clip *N* plays, honoring per-clip `trimStart`/`trimEnd`, `muted` state, and synced `<audio>` overlay gain.

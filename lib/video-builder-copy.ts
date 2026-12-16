@@ -95,6 +95,24 @@ export interface VideoBuilderCopy {
     copyMetadataBtn: string;
     copiedLabel: string;
   };
+  videoExport: {
+    heading: string;
+    subtitle: string;
+    exportBtn: string;
+    exportingBtn: string;
+    cancelBtn: string;
+    downloadAgainBtn: string;
+    emptyHint: string;
+    streamCopyHint: string;
+    transcodeHint: string;
+    phaseLoadingCore: string;
+    phaseWritingInputs: string;
+    phaseEncoding: string;
+    phaseFinalizing: string;
+    readyPrefix: string;
+    cancelledMsg: string;
+    failedError: string;
+  };
 }
 
 export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
@@ -198,6 +216,25 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       copyMetadataBtn: 'Copy YouTube Kit',
       copiedLabel: 'Copied',
     },
+    videoExport: {
+      heading: 'Export MP4 Video (FFmpeg WASM)',
+      subtitle:
+        'Assemble and download a single MP4 locally in your browser using single-threaded FFmpeg WebAssembly—zero server upload.',
+      exportBtn: 'Export MP4 Video',
+      exportingBtn: 'Exporting MP4...',
+      cancelBtn: 'Cancel',
+      downloadAgainBtn: 'Download MP4',
+      emptyHint: 'Add at least one clip to enable local MP4 rendering.',
+      streamCopyHint: 'Fast stream-copy concat eligible (no re-encode needed).',
+      transcodeHint: 'Filtergraph encode active (trims, audio mix, fades, or target scaling).',
+      phaseLoadingCore: 'Loading FFmpeg WASM core (31 MB)...',
+      phaseWritingInputs: 'Loading timeline clips into worker...',
+      phaseEncoding: 'Rendering MP4...',
+      phaseFinalizing: 'Finalizing MP4 download...',
+      readyPrefix: 'Exported',
+      cancelledMsg: 'MP4 export cancelled.',
+      failedError: 'Unable to export MP4 in this browser.',
+    },
   },
   fr: {
     eyebrow: 'AI Studio · Atelier Vidéo Local-First',
@@ -298,6 +335,25 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       metadataHeading: 'Métadonnées YouTube prêtes à copier',
       copyMetadataBtn: 'Copier le kit YouTube',
       copiedLabel: 'Copié',
+    },
+    videoExport: {
+      heading: 'Export Vidéo MP4 (FFmpeg WASM)',
+      subtitle:
+        'Assemblez et téléchargez un MP4 unique localement via FFmpeg WebAssembly mono-thread — aucun envoi serveur.',
+      exportBtn: 'Exporter la vidéo MP4',
+      exportingBtn: 'Export MP4 en cours...',
+      cancelBtn: 'Annuler',
+      downloadAgainBtn: 'Télécharger le MP4',
+      emptyHint: 'Ajoutez au moins un clip pour activer l’export MP4 local.',
+      streamCopyHint: 'Concaténation rapide sans ré-encodage (stream-copy) disponible.',
+      transcodeHint: 'Encodage filtergraph actif (découpes, mix audio, fondus ou format cible).',
+      phaseLoadingCore: 'Chargement du cœur FFmpeg WASM (31 Mo)...',
+      phaseWritingInputs: 'Transfert des clips vers le worker...',
+      phaseEncoding: 'Rendu MP4 en cours...',
+      phaseFinalizing: 'Finalisation du fichier MP4...',
+      readyPrefix: 'Exporté',
+      cancelledMsg: 'Export MP4 annulé.',
+      failedError: 'Impossible d’exporter le MP4 dans ce navigateur.',
     },
   },
 };

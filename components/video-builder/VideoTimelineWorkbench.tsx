@@ -5,14 +5,17 @@ import {
   AlertTriangle,
   Check,
   Copy,
+  Download,
   Film,
   HardDrive,
+  Loader2,
   Pause,
   Play,
   Plus,
   RotateCcw,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import {
@@ -54,6 +57,12 @@ import {
   isSupportedVideoFile,
   probeVideoMetadata,
 } from '@/lib/video-frame-utils';
+import {
+  canUseStreamCopy,
+  exportProjectToMp4,
+  type VideoExportMode,
+  type VideoExportProgress,
+} from '@/lib/video-ffmpeg-export';
 import AudioTrackPanel from './AudioTrackPanel';
 import ClipCard from './ClipCard';
 
@@ -83,6 +92,16 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
   const [isPlaying, setIsPlaying] = useState(false);
   const [playheadSec, setPlayheadSec] = useState(0);
   const [copiedMeta, setCopiedMeta] = useState(false);
+  const exportAbortRef = useRef<AbortController | null>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportProgress, setExportProgress] = useState<VideoExportProgress | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [exportedVideo, setExportedVideo] = useState<{
+    url: string;
+    filename: string;
+    sizeBytes: number;
+    mode: VideoExportMode;
+  } | null>(null);
 
   const refreshQuota = useCallback(async () => {
     setQuota(await estimateStorageQuota());
@@ -115,9 +134,17 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
   useEffect(() => {
     const registry = urlRegistryRef.current;
     return () => {
+      exportAbortRef.current?.abort();
       registry.revokeAll();
     };
   }, []);
+
+  useEffect(() => {
+    const url = exportedVideo?.url;
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [exportedVideo?.url]);
 
   const activeProject = useMemo(
     () => projects.find((p) => p.id === activeProjectId) ?? projects[0],
@@ -413,6 +440,78 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
       setCopiedMeta(true);
       setTimeout(() => setCopiedMeta(false), 1800);
     });
+  }
+
+  const streamCopyEligible = useMemo(
+    () => (activeProject ? canUseStreamCopy(activeProject) : false),
+    [activeProject]
+  );
+
+  function triggerBlobDownload(url: string, filename: string) {
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  }
+
+  async function handleExportMp4() {
+    if (!activeProject || activeProject.clips.length === 0 || exporting) return;
+    setIsPlaying(false);
+    setExportError(null);
+    setExporting(true);
+    setExportProgress({
+      phase: 'loading-core',
+      progress: 0.02,
+      mode: streamCopyEligible ? 'stream-copy' : 'transcode',
+    });
+
+    const controller = new AbortController();
+    exportAbortRef.current = controller;
+
+    try {
+      const result = await exportProjectToMp4({
+        project: activeProject,
+        loadBlob: loadMediaBlob,
+        onProgress: (prog) => setExportProgress(prog),
+        signal: controller.signal,
+      });
+      const url = URL.createObjectURL(result.blob);
+      setExportedVideo({
+        url,
+        filename: result.filename,
+        sizeBytes: result.sizeBytes,
+        mode: result.mode,
+      });
+      triggerBlobDownload(url, result.filename);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setExportError(copy.videoExport.cancelledMsg);
+      } else {
+        setExportError(copy.videoExport.failedError);
+      }
+    } finally {
+      exportAbortRef.current = null;
+      setExporting(false);
+    }
+  }
+
+  function handleCancelExport() {
+    exportAbortRef.current?.abort();
+  }
+
+  function renderExportPhaseLabel(prog: VideoExportProgress): string {
+    switch (prog.phase) {
+      case 'loading-core':
+        return copy.videoExport.phaseLoadingCore;
+      case 'writing-inputs':
+        return copy.videoExport.phaseWritingInputs;
+      case 'encoding':
+        return copy.videoExport.phaseEncoding;
+      case 'finalizing':
+        return copy.videoExport.phaseFinalizing;
+    }
   }
 
   const isPortrait = activeProject.aspectRatio === '9:16';
@@ -862,8 +961,114 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
           </section>
         </div>
 
-        {/* Sidebar: Audio Track + YouTube Export Kit Preview */}
+        {/* Sidebar: MP4 Export + Audio Track + YouTube Export Kit Preview */}
         <aside className="space-y-6 lg:col-span-4">
+          <section
+            aria-labelledby="mp4-export-heading"
+            className="rounded-xl border border-zinc-200 bg-white p-5 space-y-4 dark:border-zinc-800 dark:bg-[#111114]"
+          >
+            <div>
+              <h2
+                id="mp4-export-heading"
+                className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+              >
+                {copy.videoExport.heading}
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {copy.videoExport.subtitle}
+              </p>
+            </div>
+
+            {activeProject.clips.length === 0 ? (
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                {copy.videoExport.emptyHint}
+              </p>
+            ) : (
+              <p className="rounded-lg border border-zinc-200/80 bg-zinc-50 px-3 py-2 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+                {streamCopyEligible
+                  ? copy.videoExport.streamCopyHint
+                  : copy.videoExport.transcodeHint}
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={activeProject.clips.length === 0 || exporting}
+                onClick={() => void handleExportMp4()}
+                className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
+              >
+                {exporting ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {exporting ? copy.videoExport.exportingBtn : copy.videoExport.exportBtn}
+              </button>
+
+              {exporting && (
+                <button
+                  type="button"
+                  onClick={handleCancelExport}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-800 whitespace-nowrap transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  {copy.videoExport.cancelBtn}
+                </button>
+              )}
+            </div>
+
+            {exporting && exportProgress && (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+                  <span>{renderExportPhaseLabel(exportProgress)}</span>
+                  <span className="font-mono tabular-nums">
+                    {Math.round(exportProgress.progress * 100)}%
+                  </span>
+                </div>
+                <div
+                  role="progressbar"
+                  aria-valuenow={Math.round(exportProgress.progress * 100)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
+                >
+                  <div
+                    className="h-full bg-blue-600 transition-all duration-200 dark:bg-cyan-400"
+                    style={{ width: `${Math.max(4, Math.round(exportProgress.progress * 100))}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {exportError && (
+              <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
+                {exportError}
+              </p>
+            )}
+
+            {exportedVideo && !exporting && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2.5 text-xs dark:border-emerald-500/30 dark:bg-emerald-950/20">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold text-emerald-900 dark:text-emerald-200">
+                    {copy.videoExport.readyPrefix}: {exportedVideo.filename}
+                  </p>
+                  <p className="font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
+                    {formatStorageBytes(exportedVideo.sizeBytes)} · {exportedVideo.mode}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => triggerBlobDownload(exportedVideo.url, exportedVideo.filename)}
+                  className="inline-flex min-h-8 items-center gap-1 rounded-md border border-emerald-300 bg-white px-2.5 text-xs font-semibold text-emerald-800 whitespace-nowrap hover:bg-emerald-50 dark:border-emerald-600/50 dark:bg-zinc-900 dark:text-emerald-200"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  {copy.videoExport.downloadAgainBtn}
+                </button>
+              </div>
+            )}
+          </section>
+
           <AudioTrackPanel
             audioTrack={activeProject.audioTrack}
             copy={copy.audio}
