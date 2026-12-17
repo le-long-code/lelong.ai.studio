@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { useRouter } from 'next/navigation';
 import {
+  Clapperboard,
   Copy,
   Download,
   FileJson,
@@ -31,7 +33,12 @@ import {
   loadLinkedInSlidesWorkspace,
   persistLinkedInSlidesWorkspace,
 } from '@/lib/linkedin-slides-store';
-import type { Locale } from '@/lib/i18n';
+import { getTutoVideoHref, type Locale } from '@/lib/i18n';
+import { importLinkedInDeckToTutoVideo } from '@/lib/tuto-video';
+import {
+  loadTutoVideoWorkspace,
+  persistTutoVideoWorkspace,
+} from '@/lib/tuto-video-store';
 import SlidePreviewCard from './SlidePreviewCard';
 import SlideEditorPanel from './SlideEditorPanel';
 import DeckBrandingPanel from './DeckBrandingPanel';
@@ -55,6 +62,7 @@ type EditorTab = 'slides' | 'branding' | 'companion';
 export default function LinkedInSlidesWorkspace({
   locale,
 }: LinkedInSlidesWorkspaceProps) {
+  const router = useRouter();
   const copy = getLinkedInSlidesCopy(locale);
   const [hydrated, setHydrated] = useState(false);
   const [decks, setDecks] = useState<LinkedInDeck[]>(() => [
@@ -69,6 +77,7 @@ export default function LinkedInSlidesWorkspace({
   const [jsonModalOpen, setJsonModalOpen] = useState(false);
   const [playerMode, setPlayerMode] = useState<PlayerMode>('closed');
   const [exportBusy, setExportBusy] = useState(false);
+  const [handoffBusy, setHandoffBusy] = useState(false);
   const [exportStatus, setExportStatus] = useState<string | null>(null);
   const playerRootRef = useRef<HTMLDivElement | null>(null);
 
@@ -264,6 +273,30 @@ export default function LinkedInSlidesWorkspace({
     }
   }
 
+  async function handleExportInTutoVideo() {
+    if (!activeDeck || handoffBusy) return;
+    setHandoffBusy(true);
+    setExportStatus(null);
+    try {
+      await persistLinkedInSlidesWorkspace(decks, activeDeck.id, true);
+      const imported = importLinkedInDeckToTutoVideo(activeDeck, { locale });
+      const snap = await loadTutoVideoWorkspace(locale);
+      await persistTutoVideoWorkspace(
+        [imported, ...snap.projects],
+        imported.id,
+        true
+      );
+      router.push(getTutoVideoHref(locale));
+    } catch {
+      setExportStatus(
+        locale === 'fr'
+          ? 'Impossible d’ouvrir dans TutoVideo.'
+          : 'Could not hand off deck to TutoVideo.'
+      );
+      setHandoffBusy(false);
+    }
+  }
+
   return (
     <div
       data-testid="linkedin-slides-workspace"
@@ -362,6 +395,19 @@ export default function LinkedInSlidesWorkspace({
               >
                 <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 {copy.toolbar.exportPngBtn}
+              </button>
+
+              <button
+                type="button"
+                data-testid="linkedin-handoff-tuto-video-btn"
+                onClick={() => void handleExportInTutoVideo()}
+                disabled={handoffBusy}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-2 text-xs font-semibold text-blue-700 whitespace-nowrap shrink-0 transition-colors hover:bg-blue-100 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-cyan-500/30 dark:bg-cyan-950/30 dark:text-cyan-300 dark:hover:bg-cyan-950/50"
+              >
+                <Clapperboard className="h-3.5 w-3.5" aria-hidden="true" />
+                {handoffBusy
+                  ? copy.toolbar.exportingTutoVideoBtn
+                  : copy.toolbar.exportTutoVideoBtn}
               </button>
 
               <button

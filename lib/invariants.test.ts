@@ -62,6 +62,11 @@ test('repository engineering contract and best-practices docs exist', () => {
       path.join(ROOT_DIR, 'docs', 'LINKEDIN_SLIDES_PDF_BUILDER_AND_BEST_PRACTICES.md')
     )
   );
+  assert.ok(
+    fs.existsSync(
+      path.join(ROOT_DIR, 'docs', 'TUTOVIDEO_BUILDER_BEST_PRACTICES.md')
+    )
+  );
 });
 
 test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', () => {
@@ -76,6 +81,8 @@ test('bilingual CV, agenda, legal routes and SEO sitemap/robots routes exist', (
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'linkedin-slides', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'ai-studio', 'video-builder', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'video-builder', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'ai-studio', 'tuto-video', 'page.tsx'),
+    path.join(ROOT_DIR, 'app', 'fr', 'ai-studio', 'tuto-video', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'fr', 'cv', 'page.tsx'),
     path.join(ROOT_DIR, 'app', 'cv-1page', 'page.tsx'),

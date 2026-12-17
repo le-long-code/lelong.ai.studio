@@ -46,6 +46,14 @@ test('AI Studio catalog keeps EN and FR apps aligned in IDs, order, and live rou
   assert.equal(enVideo.href, '/ai-studio/video-builder');
   assert.equal(frVideo.href, '/fr/ai-studio/video-builder');
 
+  const enTuto = enApps.find((a) => a.id === 'tuto-video');
+  const frTuto = frApps.find((a) => a.id === 'tuto-video');
+  assert.ok(enTuto);
+  assert.ok(frTuto);
+  assert.equal(enTuto.status, 'live');
+  assert.equal(enTuto.href, '/ai-studio/tuto-video');
+  assert.equal(frTuto.href, '/fr/ai-studio/tuto-video');
+
   for (const app of [...enApps, ...frApps]) {
     if (app.status === 'live') {
       assert.ok(app.href?.startsWith('/'), `Live app "${app.id}" must have internal href`);
@@ -58,11 +66,11 @@ test('filterStudioApps filters deterministically by status, category, and search
   const apps = getStudioApps('en');
 
   const liveOnly = filterStudioApps(apps, 'live', 'all', '');
-  assert.equal(liveOnly.length, 4);
+  assert.equal(liveOnly.length, 5);
   assert.ok(liveOnly.every((a) => a.status === 'live'));
 
   const proposedOnly = filterStudioApps(apps, 'proposed', 'all', '');
-  assert.equal(proposedOnly.length, apps.length - 4);
+  assert.equal(proposedOnly.length, apps.length - 5);
   assert.ok(proposedOnly.every((a) => a.status === 'proposed'));
 
   const productivity = filterStudioApps(apps, 'all', 'productivity', '');

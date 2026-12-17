@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Calendar,
+  Clapperboard,
   FileText,
   Film,
   Layers,
@@ -41,6 +42,8 @@ function getAppIcon(id: string) {
       return Presentation;
     case 'video-builder-assembler':
       return Film;
+    case 'tuto-video':
+      return Clapperboard;
     default:
       return Layers;
   }

@@ -1,5 +1,13 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Calendar, FileText, Presentation } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  Clapperboard,
+  FileText,
+  Film,
+  Presentation,
+} from 'lucide-react';
 import MotionReveal from '@/components/MotionReveal';
 import { getAiStudioCopy, getStudioApps } from '@/lib/ai-studio-apps';
 import { getAiStudioHref, type Locale } from '@/lib/i18n';
@@ -52,7 +60,11 @@ export default function AiStudioSection({ locale = 'en' }: AiStudioSectionProps)
                 ? Calendar
                 : app.id === 'linkedin-slides'
                   ? Presentation
-                  : FileText;
+                  : app.id === 'video-builder-assembler'
+                    ? Film
+                    : app.id === 'tuto-video'
+                      ? Clapperboard
+                      : FileText;
 
             return (
               <MotionReveal key={app.id} inView delay={idx * 0.05}>

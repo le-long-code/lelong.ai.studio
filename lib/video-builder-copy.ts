@@ -136,6 +136,11 @@ export interface VideoBuilderCopy {
     cancelledMsg: string;
     failedError: string;
   };
+  tutoVideoHandoff: {
+    title: string;
+    description: string;
+    cta: string;
+  };
 }
 
 export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
@@ -283,6 +288,12 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       cancelledMsg: 'Video export cancelled.',
       failedError: 'Unable to export video in this browser.',
     },
+    tutoVideoHandoff: {
+      title: 'Need intro, code, or callout slides around your 10s clips?',
+      description:
+        'Embed trimmed MP4/WebM clips directly inside structured tutorial slides with voiceover and auto YouTube chapters.',
+      cta: 'Open TutoVideo Builder',
+    },
   },
   fr: {
     eyebrow: 'AI Studio · Atelier Vidéo Local-First',
@@ -427,6 +438,12 @@ export const VIDEO_BUILDER_COPY: Record<Locale, VideoBuilderCopy> = {
       readyPrefix: 'Exporté',
       cancelledMsg: 'Export vidéo annulé.',
       failedError: 'Impossible d’exporter la vidéo dans ce navigateur.',
+    },
+    tutoVideoHandoff: {
+      title: 'Besoin de slides d’intro, de code ou de schémas autour de vos clips de 10s ?',
+      description:
+        'Incrustez vos clips MP4/WebM découpés dans des diapositives structurées avec voix off et chapitres YouTube automatiques.',
+      cta: 'Ouvrir TutoVideo Builder',
     },
   },
 };

@@ -15,6 +15,8 @@ export interface LinkedInSlidesCopy {
     exportPdfBtn: string;
     exportingPdfBtn: string;
     exportPngBtn: string;
+    exportTutoVideoBtn: string;
+    exportingTutoVideoBtn: string;
     importExportJsonBtn: string;
     savedLocallyLabel: string;
   };
@@ -168,6 +170,8 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       exportPdfBtn: 'Download LinkedIn PDF',
       exportingPdfBtn: 'Building PDF...',
       exportPngBtn: 'Slide PNG',
+      exportTutoVideoBtn: 'Export as YouTube Video in TutoVideo',
+      exportingTutoVideoBtn: 'Opening TutoVideo...',
       importExportJsonBtn: 'JSON Backup',
       savedLocallyLabel: 'Saved locally',
     },
@@ -337,6 +341,8 @@ export const LINKEDIN_SLIDES_COPY: Record<Locale, LinkedInSlidesCopy> = {
       exportPdfBtn: 'Télécharger PDF LinkedIn',
       exportingPdfBtn: 'Génération PDF...',
       exportPngBtn: 'Slide PNG',
+      exportTutoVideoBtn: 'Exporter en vidéo YouTube dans TutoVideo',
+      exportingTutoVideoBtn: 'Ouverture TutoVideo...',
       importExportJsonBtn: 'Sauvegarde JSON',
       savedLocallyLabel: 'Sauvegardé en local',
     },

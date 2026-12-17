@@ -4,9 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
+  ArrowUpRight,
   BookOpen,
   Check,
   ChevronDown,
+  Clapperboard,
   Copy,
   Download,
   Film,
@@ -21,7 +23,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { getTutorialHref, type Locale } from '@/lib/i18n';
+import { getTutorialHref, getTutoVideoHref, type Locale } from '@/lib/i18n';
 import {
   formatYouTubeMetadataText,
   generateYouTubeChapters,
@@ -734,6 +736,32 @@ export default function VideoTimelineWorkbench({ locale }: VideoTimelineWorkbenc
           </div>
         )}
       </section>
+
+      {/* Cross-App Handoff Tip to TutoVideo Builder */}
+      <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex items-start gap-3 min-w-0">
+          <Clapperboard
+            className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-cyan-400"
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              {copy.tutoVideoHandoff.title}
+            </p>
+            <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+              {copy.tutoVideoHandoff.description}
+            </p>
+          </div>
+        </div>
+        <Link
+          href={getTutoVideoHref(locale)}
+          data-testid="video-builder-tuto-video-link"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 self-start rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-600 whitespace-nowrap transition-colors hover:border-blue-300 hover:bg-blue-50/60 focus-visible:outline-2 focus-visible:outline-blue-600 sm:self-center dark:border-zinc-700 dark:bg-zinc-900 dark:text-cyan-400 dark:hover:bg-zinc-800"
+        >
+          {copy.tutoVideoHandoff.cta}
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      </div>
 
       {/* Main Grid: Virtual Player + Clips on Left, Audio + Export Kit on Right */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

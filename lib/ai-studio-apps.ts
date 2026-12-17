@@ -405,6 +405,37 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         contactTopic: 'Proposed WebApp: 10s Clip Video Builder & YouTube Assembler',
       },
     },
+    {
+      id: 'tuto-video',
+      status: 'live',
+      statusLabel: 'Live WebApp',
+      category: 'documents',
+      categoryLabel: 'Documents & Dev',
+      index: '11',
+      title: 'TutoVideo Builder',
+      subtitle: 'Hybrid tutorial slides + embedded video clips with local MP4 export',
+      description:
+        'Combine structured tutorial slides with trimmed screen recordings or 10s AI clips inside any slide, mix per-slide voiceover + ducked background music, and export 16:9 or 9:16 YouTube MP4s via FFmpeg WASM.',
+      href: '/ai-studio/tuto-video',
+      tutorialHref: '/tutorials/google-ai-studio-best-practices',
+      tutorialLabel: 'AI Studio Playbook',
+      storageBadge: 'IndexedDB · Canvas + FFmpeg WASM',
+      accentKey: 'ai-studio-network',
+      blueprint: {
+        problem:
+          'Technical tutorials need both crisp structured slides (code, metrics, comparisons) and live trimmed demo clips—without juggling separate slide tools and heavy cloud video editors.',
+        capabilities: [
+          '16:9 YouTube and 9:16 Shorts projects with 1-click import from LinkedIn Slides decks',
+          'Embedded .mp4/.webm/.mov clips inside slide slots or full-bleed background loops with trim & sync modes',
+          'Per-slide voiceover upload, continuous ducked background audio, and gapless Hybrid Slide Player (HUD H)',
+          'Client-side FFmpeg WASM MP4 export with transparent video cutouts, Slide 1 thumbnail PNG, and 00:00 YouTube chapters',
+        ],
+        architecture:
+          'Pure timeline & FFmpeg filtergraph planner in lib/tuto-video.ts & lib/tuto-video-export.ts + shared Canvas cutout renderer + IndexedDB lelong-tuto-video-db.',
+        storageOrModel: '100% Browser Storage (IndexedDB) + FFmpeg WASM',
+        contactTopic: 'TutoVideo Builder WebApp',
+      },
+    },
   ],
   fr: [
     {
@@ -698,6 +729,37 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
           'Moteur pur dans lib/video-builder.ts + store IndexedDB mediaBlobs + extraction d’images HTML5 vidéo/canvas hors-écran.',
         storageOrModel: '100 % navigateur (IndexedDB) + Média HTML5',
         contactTopic: 'WebApp proposée : Assembleur Vidéo 10s & Export YouTube',
+      },
+    },
+    {
+      id: 'tuto-video',
+      status: 'live',
+      statusLabel: 'WebApp active',
+      category: 'documents',
+      categoryLabel: 'Documents & Dev',
+      index: '11',
+      title: 'TutoVideo Builder',
+      subtitle: 'Slides de tutoriel hybrides + clips vidéo intégrés avec export MP4 local',
+      description:
+        'Associez des diapositives techniques structurées et des clips vidéo découpés dans n’importe quelle scène, mixez voix off par slide + musique atténuée, et exportez en MP4 YouTube 16:9 ou 9:16 via FFmpeg WASM.',
+      href: '/fr/ai-studio/tuto-video',
+      tutorialHref: '/tutoriels/google-ai-studio-best-practices',
+      tutorialLabel: 'Bonnes pratiques AI Studio',
+      storageBadge: 'IndexedDB · Canvas + FFmpeg WASM',
+      accentKey: 'ai-studio-network',
+      blueprint: {
+        problem:
+          'Produire des tutoriels techniques exige souvent de jongler entre un outil de slides (code, schémas, chiffres) et un monteur vidéo lourd pour incruster des démos.',
+        capabilities: [
+          'Projets 16:9 YouTube et 9:16 Shorts avec import en 1 clic depuis LinkedIn Slides',
+          'Incrustation de clips .mp4/.webm/.mov dans une slide ou en boucle plein cadre avec découpe et modes de synchro',
+          'Voix off par scène, musique de fond avec atténuation automatique et lecteur hybride fluide (HUD H)',
+          'Export MP4 FFmpeg WASM côté client avec découpe canvas transparente, miniature PNG et chapitres YouTube 00:00',
+        ],
+        architecture:
+          'Moteur pur et planificateur FFmpeg dans lib/tuto-video.ts & lib/tuto-video-export.ts + moteur canvas partagé + IndexedDB lelong-tuto-video-db.',
+        storageOrModel: '100 % navigateur (IndexedDB) + FFmpeg WASM',
+        contactTopic: 'WebApp TutoVideo Builder',
       },
     },
   ],
