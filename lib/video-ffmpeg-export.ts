@@ -551,7 +551,7 @@ interface WorkerMessageResponse {
   data: unknown;
 }
 
-class FfmpegWorkerClient {
+export class FfmpegWorkerClient {
   private worker: Worker | null = null;
   private nextMessageId = 0;
   private resolves = new Map<number, (value: unknown) => void>();
@@ -724,6 +724,13 @@ class FfmpegWorkerClient {
 }
 
 let sharedFfmpeg: FfmpegWorkerClient | null = null;
+
+export function getSharedFfmpegInstance(): FfmpegWorkerClient {
+  if (!sharedFfmpeg) {
+    sharedFfmpeg = new FfmpegWorkerClient();
+  }
+  return sharedFfmpeg;
+}
 
 export function resetSharedFfmpegInstance(): void {
   if (sharedFfmpeg) {

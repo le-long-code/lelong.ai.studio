@@ -17,6 +17,7 @@ export interface TutoVideoCopy {
     jsonBackupBtn: string;
     playPresentationBtn: string;
     fullscreenBtn: string;
+    exportYoutubeBtn: string;
     aspectLabel: string;
     aspectYoutube: string;
     aspectShorts: string;
@@ -226,6 +227,48 @@ export interface TutoVideoCopy {
     preloadHint: string;
     keyboardHint: string;
   };
+  exportPanel: {
+    heading: string;
+    subtitle: string;
+    exportMp4Btn: string;
+    exportingBtn: string;
+    cancelBtn: string;
+    downloadMp4AgainBtn: string;
+    downloadThumbnailBtn: string;
+    generatingThumbnailBtn: string;
+    advancedSettingsLabel: string;
+    presetLabel: string;
+    presetUltrafast: string;
+    presetSuperfast: string;
+    presetVeryfast: string;
+    crfLabel: string;
+    crfHigh: string;
+    crfBalanced: string;
+    crfCompact: string;
+    audioBitrateLabel: string;
+    transitionsToggleLabel: string;
+    faststartToggleLabel: string;
+    phaseRasterizing: string;
+    phaseLoadingCore: string;
+    phaseWritingInputs: string;
+    phaseEncoding: string;
+    phaseFinalizing: string;
+    cancelledMsg: string;
+    failedError: string;
+    readyHeading: string;
+    thumbnailHeading: string;
+    kitHeading: string;
+    kitSubtitle: string;
+    titleLabel: string;
+    descriptionLabel: string;
+    chaptersLabel: string;
+    tagsLabel: string;
+    noDescriptionHint: string;
+    noTagsHint: string;
+    copyBtn: string;
+    copyAllKitBtn: string;
+    copiedLabel: string;
+  };
   layoutNames: Record<SlideLayoutType, string>;
   syncModeNames: Record<TutoVideoSyncMode, string>;
   transitionNames: Record<TutoSlideTransitionType, string>;
@@ -248,6 +291,7 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       jsonBackupBtn: 'JSON Backup',
       playPresentationBtn: 'Play Hybrid Preview',
       fullscreenBtn: 'Fullscreen',
+      exportYoutubeBtn: 'Export MP4',
       aspectLabel: 'Aspect ratio',
       aspectYoutube: '16:9 YouTube',
       aspectShorts: '9:16 Shorts',
@@ -422,7 +466,7 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       copyKitBtn: 'Copy YouTube Kit',
       copiedLabel: 'Copied',
       exportSprintNote:
-        'Use Play Hybrid Preview above to rehearse or record in Clean HUD (H). Full browser FFmpeg MP4 rendering arrives in Sprint 4.',
+        'Ready to publish? Scroll to the YouTube MP4 Export & Metadata Kit panel below to render locally via FFmpeg WASM.',
     },
     modals: {
       closeBtn: 'Close',
@@ -462,6 +506,49 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       preloadHint: 'Next slide video preloaded',
       keyboardHint: 'Space / K: Play-Pause · ← →: Slides · H: Clean HUD · F: Fullscreen · Esc: Exit',
     },
+    exportPanel: {
+      heading: 'YouTube MP4 Export & Metadata Kit',
+      subtitle:
+        'Rasterize slides (with transparent video cutouts), mix per-slide voiceovers and ducked music, and encode a fast-start H.264 MP4 100% locally via FFmpeg WASM.',
+      exportMp4Btn: 'Render & Download MP4',
+      exportingBtn: 'Rendering MP4...',
+      cancelBtn: 'Cancel',
+      downloadMp4AgainBtn: 'Download MP4',
+      downloadThumbnailBtn: 'Download Slide 1 PNG',
+      generatingThumbnailBtn: 'Generating PNG...',
+      advancedSettingsLabel: 'Encoding settings',
+      presetLabel: 'x264 speed preset',
+      presetUltrafast: 'Ultrafast',
+      presetSuperfast: 'Superfast',
+      presetVeryfast: 'Veryfast',
+      crfLabel: 'Video quality (CRF)',
+      crfHigh: 'High (20)',
+      crfBalanced: 'Balanced (23)',
+      crfCompact: 'Compact (28)',
+      audioBitrateLabel: 'AAC audio bitrate',
+      transitionsToggleLabel: 'Include slide transitions (xfade)',
+      faststartToggleLabel: 'Optimize for web streaming (faststart)',
+      phaseRasterizing: 'Rasterizing slides',
+      phaseLoadingCore: 'Loading FFmpeg WASM core',
+      phaseWritingInputs: 'Writing media blobs to WASM FS',
+      phaseEncoding: 'Compositing & encoding MP4',
+      phaseFinalizing: 'Finalizing MP4 & thumbnail',
+      cancelledMsg: 'MP4 export cancelled.',
+      failedError: 'FFmpeg MP4 export failed. Verify your media clips and try again.',
+      readyHeading: 'Export ready',
+      thumbnailHeading: 'Slide 1 Thumbnail PNG',
+      kitHeading: 'Copy-Ready YouTube Metadata',
+      kitSubtitle: 'Copy individual fields or the complete upload kit directly into YouTube Studio.',
+      titleLabel: 'Title',
+      descriptionLabel: 'Description',
+      chaptersLabel: 'Chapters (00:00)',
+      tagsLabel: 'Tags & Hashtags',
+      noDescriptionHint: 'Add a project description under Project & Theme.',
+      noTagsHint: 'Add comma-separated tags under Project & Theme.',
+      copyBtn: 'Copy',
+      copyAllKitBtn: 'Copy Full YouTube Kit',
+      copiedLabel: 'Copied',
+    },
     layoutNames: {
       cover: 'Cover / Intro',
       points: 'Key Points',
@@ -500,6 +587,7 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       jsonBackupBtn: 'Sauvegarde JSON',
       playPresentationBtn: 'Lire l’aperçu hybride',
       fullscreenBtn: 'Plein écran',
+      exportYoutubeBtn: 'Exporter MP4',
       aspectLabel: 'Format vidéo',
       aspectYoutube: '16:9 YouTube',
       aspectShorts: '9:16 Shorts',
@@ -674,7 +762,7 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       copyKitBtn: 'Copier le kit YouTube',
       copiedLabel: 'Copié',
       exportSprintNote:
-        'Utilisez l’aperçu hybride ci-dessus pour répéter ou capturer en mode Clean HUD (H). Le rendu MP4 FFmpeg WASM arrive au Sprint 4.',
+        'Prêt à publier ? Utilisez le panneau Export MP4 YouTube & Kit ci-dessous pour générer la vidéo localement via FFmpeg WASM.',
     },
     modals: {
       closeBtn: 'Fermer',
@@ -713,6 +801,49 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       scrubAria: 'Curseur de lecture de la présentation',
       preloadHint: 'Vidéo suivante préchargée',
       keyboardHint: 'Espace / K : Lecture-Pause · ← → : Scènes · H : HUD épuré · F : Plein écran · Échap : Quitter',
+    },
+    exportPanel: {
+      heading: 'Export MP4 YouTube & Kit Métadonnées',
+      subtitle:
+        'Pixellise vos slides (avec découpe transparente pour les vidéos), mixe voix off par scène et musique atténuée, et encode un MP4 H.264 100 % localement via FFmpeg WASM.',
+      exportMp4Btn: 'Générer & Télécharger MP4',
+      exportingBtn: 'Encodage MP4...',
+      cancelBtn: 'Annuler',
+      downloadMp4AgainBtn: 'Télécharger MP4',
+      downloadThumbnailBtn: 'Télécharger Miniature Slide 1 PNG',
+      generatingThumbnailBtn: 'Génération PNG...',
+      advancedSettingsLabel: 'Paramètres d’encodage',
+      presetLabel: 'Vitesse x264',
+      presetUltrafast: 'Ultrarapide',
+      presetSuperfast: 'Très rapide',
+      presetVeryfast: 'Rapide+',
+      crfLabel: 'Qualité vidéo (CRF)',
+      crfHigh: 'Haute (20)',
+      crfBalanced: 'Équilibrée (23)',
+      crfCompact: 'Compacte (28)',
+      audioBitrateLabel: 'Débit audio AAC',
+      transitionsToggleLabel: 'Inclure les transitions (xfade)',
+      faststartToggleLabel: 'Optimiser pour le streaming (faststart)',
+      phaseRasterizing: 'Rendu des diapositives',
+      phaseLoadingCore: 'Chargement du cœur FFmpeg WASM',
+      phaseWritingInputs: 'Écriture des médias en mémoire WASM',
+      phaseEncoding: 'Composition & encodage MP4',
+      phaseFinalizing: 'Finalisation MP4 & miniature',
+      cancelledMsg: 'Export MP4 annulé.',
+      failedError: 'Échec de l’export MP4 FFmpeg. Vérifiez vos clips et réessayez.',
+      readyHeading: 'Export prêt',
+      thumbnailHeading: 'Miniature Slide 1 PNG',
+      kitHeading: 'Kit Métadonnées YouTube',
+      kitSubtitle: 'Copiez chaque champ ou le kit complet directement dans YouTube Studio.',
+      titleLabel: 'Titre',
+      descriptionLabel: 'Description',
+      chaptersLabel: 'Chapitres (00:00)',
+      tagsLabel: 'Tags & Hashtags',
+      noDescriptionHint: 'Ajoutez une description dans l’onglet Projet & Thème.',
+      noTagsHint: 'Ajoutez des tags séparés par virgule dans Projet & Thème.',
+      copyBtn: 'Copier',
+      copyAllKitBtn: 'Copier tout le Kit YouTube',
+      copiedLabel: 'Copié',
     },
     layoutNames: {
       cover: 'Couverture / Intro',

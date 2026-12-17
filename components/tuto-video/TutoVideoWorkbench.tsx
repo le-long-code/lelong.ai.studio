@@ -69,6 +69,7 @@ import {
   formatTimelineClock,
   isSupportedAudioFile,
 } from '@/lib/video-builder-timeline';
+import ExportYouTubePanel from './ExportYouTubePanel';
 import HybridSlidePlayer from './HybridSlidePlayer';
 import SlideSceneEditor from './SlideSceneEditor';
 import TimelineTrackBar from './TimelineTrackBar';
@@ -713,6 +714,20 @@ export default function TutoVideoWorkbench({
               >
                 <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {copy.toolbar.fullscreenBtn}
+              </button>
+
+              <button
+                type="button"
+                data-testid="tuto-jump-export-btn"
+                onClick={() => {
+                  document
+                    .getElementById('tuto-export-panel')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-900 px-3 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                {copy.toolbar.exportYoutubeBtn}
               </button>
             </div>
           </div>
@@ -1507,6 +1522,13 @@ export default function TutoVideoWorkbench({
         onDuplicateSlide={handleDuplicateScene}
         onMoveSlide={handleMoveScene}
         onDeleteSlide={handleDeleteScene}
+      />
+
+      {/* YouTube MP4 Export & Metadata Kit */}
+      <ExportYouTubePanel
+        project={activeProject}
+        copy={copy}
+        sectionId="tuto-export-panel"
       />
 
       {/* LinkedIn Deck Import Modal */}
