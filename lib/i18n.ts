@@ -554,6 +554,12 @@ export function getVideoBuilderHref(locale: Locale): string {
     : '/ai-studio/video-builder';
 }
 
+export function getTutoVideoHref(locale: Locale): string {
+  return locale === 'fr'
+    ? '/fr/ai-studio/tuto-video'
+    : '/ai-studio/tuto-video';
+}
+
 export function getLegalNoticeHref(locale: Locale): string {
   return locale === 'fr' ? '/mentions-legales' : '/legal-notice';
 }
@@ -590,6 +596,13 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
       cleanPath === '/fr/ai-studio/video-builder'
     ) {
       return '/fr/ai-studio/video-builder';
+    }
+    if (
+      cleanPath === '/ai-studio/tuto-video' ||
+      cleanPath === '/en/ai-studio/tuto-video' ||
+      cleanPath === '/fr/ai-studio/tuto-video'
+    ) {
+      return '/fr/ai-studio/tuto-video';
     }
     if (cleanPath === '/cv' || cleanPath === '/fr/cv' || cleanPath === '/en/cv') {
       return '/fr/cv';
@@ -659,6 +672,13 @@ export function getAlternateLocalePath(pathname: string, targetLocale: Locale): 
     cleanPath === '/en/ai-studio/video-builder'
   ) {
     return '/ai-studio/video-builder';
+  }
+  if (
+    cleanPath === '/fr/ai-studio/tuto-video' ||
+    cleanPath === '/ai-studio/tuto-video' ||
+    cleanPath === '/en/ai-studio/tuto-video'
+  ) {
+    return '/ai-studio/tuto-video';
   }
   if (cleanPath === '/fr/cv' || cleanPath === '/cv' || cleanPath === '/en/cv') {
     return '/cv';
