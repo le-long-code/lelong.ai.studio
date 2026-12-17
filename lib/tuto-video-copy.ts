@@ -147,9 +147,20 @@ export interface TutoVideoCopy {
     subtitle: string;
     chooseBtn: string;
     replaceBtn: string;
+    recordBtn: string;
+    retakeBtn: string;
+    stopRecordBtn: string;
+    cancelRecordBtn: string;
+    recordingLabel: string;
+    savingRecordLabel: string;
+    previewPlayBtn: string;
+    previewStopBtn: string;
     removeBtn: string;
     loadingLabel: string;
     unsupportedError: string;
+    micUnsupportedError: string;
+    micDeniedError: string;
+    micEmptyError: string;
     emptyHint: string;
     volumeLabel: string;
   };
@@ -268,6 +279,15 @@ export interface TutoVideoCopy {
     copyBtn: string;
     copyAllKitBtn: string;
     copiedLabel: string;
+    captionsHeading: string;
+    captionsSubtitle: string;
+    captionsFallbackToggle: string;
+    captionsCueUnit: string;
+    captionsEmptyHint: string;
+    downloadSrtBtn: string;
+    downloadVttBtn: string;
+    copySrtBtn: string;
+    captionsPreviewLabel: string;
   };
   layoutNames: Record<SlideLayoutType, string>;
   syncModeNames: Record<TutoVideoSyncMode, string>;
@@ -281,7 +301,7 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
     subtitle:
       'Author structured tutorial slides, embed trimmed screen recordings or 10s AI clips inside any slide, add per-slide voiceover + background music, and preview with gapless hybrid playback—100% locally in your browser.',
     backToStudio: 'Back to AI Studio',
-    readBestPracticesCta: 'AI Studio Best Practices',
+    readBestPracticesCta: 'Hybrid Tutorial Guide',
     toolbar: {
       projectLabel: 'Saved projects',
       newProjectBtn: 'New project',
@@ -422,12 +442,23 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
     },
     voiceover: {
       heading: 'Per-Slide Voiceover',
-      subtitle: 'Optional narration audio (.mp3, .wav, .m4a, .ogg) played when this scene is active.',
-      chooseBtn: 'Upload voiceover',
-      replaceBtn: 'Replace voiceover',
+      subtitle: 'Record directly from your microphone (.webm/.ogg) or upload narration audio (.mp3, .wav, .m4a, .ogg, .webm).',
+      chooseBtn: 'Upload audio',
+      replaceBtn: 'Replace file',
+      recordBtn: 'Record mic',
+      retakeBtn: 'Retake mic',
+      stopRecordBtn: 'Stop & save',
+      cancelRecordBtn: 'Cancel',
+      recordingLabel: 'Recording live',
+      savingRecordLabel: 'Saving take...',
+      previewPlayBtn: 'Play take',
+      previewStopBtn: 'Stop preview',
       removeBtn: 'Remove',
       loadingLabel: 'Loading audio...',
-      unsupportedError: 'Unsupported audio file. Use .mp3, .wav, .m4a, or .ogg.',
+      unsupportedError: 'Unsupported audio file. Use .mp3, .wav, .m4a, .ogg, or .webm.',
+      micUnsupportedError: 'Microphone recording (MediaRecorder) is unavailable in this browser context.',
+      micDeniedError: 'Microphone access was denied or no input device was found.',
+      micEmptyError: 'Recording was empty. Check your microphone input and try again.',
       emptyHint: 'No voiceover attached to this scene yet.',
       volumeLabel: 'Voiceover volume',
     },
@@ -548,6 +579,15 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       copyBtn: 'Copy',
       copyAllKitBtn: 'Copy Full YouTube Kit',
       copiedLabel: 'Copied',
+      captionsHeading: 'Subtitles & Captions (.srt / .vtt)',
+      captionsSubtitle: 'Optional timed caption tracks derived locally from per-slide speaker notes and scene timestamps.',
+      captionsFallbackToggle: 'Use slide headline & body when speaker notes are empty',
+      captionsCueUnit: 'cues',
+      captionsEmptyHint: 'Add speaker notes on any slide (or enable the slide-text fallback above) to generate timed captions.',
+      downloadSrtBtn: 'Download .srt',
+      downloadVttBtn: 'Download .vtt',
+      copySrtBtn: 'Copy .srt',
+      captionsPreviewLabel: 'Preview generated cues',
     },
     layoutNames: {
       cover: 'Cover / Intro',
@@ -577,7 +617,7 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
     subtitle:
       'Concevez vos diapositives de tutoriel, intégrez des captures vidéo découpées ou des clips IA de 10s dans n’importe quelle slide, ajoutez voix off par scène et musique de fond, et lisez le tout sans latence — 100 % localement dans votre navigateur.',
     backToStudio: 'Retour à AI Studio',
-    readBestPracticesCta: 'Bonnes pratiques AI Studio',
+    readBestPracticesCta: 'Guide Tutoriels Hybrides',
     toolbar: {
       projectLabel: 'Projets enregistrés',
       newProjectBtn: 'Nouveau projet',
@@ -718,12 +758,23 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
     },
     voiceover: {
       heading: 'Voix off par scène',
-      subtitle: 'Narration audio optionnelle (.mp3, .wav, .m4a, .ogg) jouée lorsque cette scène est active.',
-      chooseBtn: 'Charger une voix off',
-      replaceBtn: 'Remplacer la voix off',
+      subtitle: 'Enregistrez au micro (.webm/.ogg) ou importez un fichier audio (.mp3, .wav, .m4a, .ogg, .webm).',
+      chooseBtn: 'Importer audio',
+      replaceBtn: 'Remplacer fichier',
+      recordBtn: 'Enregistrer micro',
+      retakeBtn: 'Réenregistrer',
+      stopRecordBtn: 'Arrêter & sauver',
+      cancelRecordBtn: 'Annuler',
+      recordingLabel: 'Enregistrement actif',
+      savingRecordLabel: 'Sauvegarde...',
+      previewPlayBtn: 'Écouter la prise',
+      previewStopBtn: 'Arrêter l’écoute',
       removeBtn: 'Retirer',
       loadingLabel: 'Chargement audio...',
-      unsupportedError: 'Format audio non supporté. Utilisez .mp3, .wav, .m4a ou .ogg.',
+      unsupportedError: 'Format audio non supporté. Utilisez .mp3, .wav, .m4a, .ogg ou .webm.',
+      micUnsupportedError: 'L’enregistrement micro (MediaRecorder) est indisponible dans ce navigateur.',
+      micDeniedError: 'Accès microphone refusé ou aucun périphérique audio détecté.',
+      micEmptyError: 'Enregistrement vide. Vérifiez votre microphone et réessayez.',
       emptyHint: 'Aucune voix off attachée à cette scène.',
       volumeLabel: 'Volume voix off',
     },
@@ -844,6 +895,15 @@ export const TUTO_VIDEO_COPY: Record<Locale, TutoVideoCopy> = {
       copyBtn: 'Copier',
       copyAllKitBtn: 'Copier tout le Kit YouTube',
       copiedLabel: 'Copié',
+      captionsHeading: 'Sous-titres (.srt / .vtt)',
+      captionsSubtitle: 'Pistes de sous-titres générées localement depuis les notes orateur et horodatages des scènes.',
+      captionsFallbackToggle: 'Utiliser titres et textes des slides si les notes orateur sont vides',
+      captionsCueUnit: 'sous-titres',
+      captionsEmptyHint: 'Ajoutez des notes orateur sur une scène (ou activez le repli sur le texte de la slide) pour générer les sous-titres.',
+      downloadSrtBtn: 'Télécharger .srt',
+      downloadVttBtn: 'Télécharger .vtt',
+      copySrtBtn: 'Copier .srt',
+      captionsPreviewLabel: 'Aperçu des sous-titres générés',
     },
     layoutNames: {
       cover: 'Couverture / Intro',

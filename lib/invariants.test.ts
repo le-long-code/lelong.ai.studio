@@ -193,6 +193,17 @@ test('Markdown tutorials parse cleanly and include paired EN/FR Docker deploymen
   assert.ok(frVideoFormats, 'Expected French video formats & streaming tutorial');
   assert.equal(enVideoFormats.frontmatter.alternateSlug, frVideoFormats.frontmatter.slug);
   assert.equal(frVideoFormats.frontmatter.alternateSlug, enVideoFormats.frontmatter.slug);
+
+  const enTutoHybrid = enMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'tutovideo-hybrid-tutorials'
+  );
+  const frTutoHybrid = frMarkdownTutorials.find(
+    (doc) => doc.frontmatter.slug === 'tutovideo-tutoriels-hybrides'
+  );
+  assert.ok(enTutoHybrid, 'Expected English TutoVideo hybrid tutorials guide');
+  assert.ok(frTutoHybrid, 'Expected French TutoVideo hybrid tutorials guide');
+  assert.equal(enTutoHybrid.frontmatter.alternateSlug, frTutoHybrid.frontmatter.slug);
+  assert.equal(frTutoHybrid.frontmatter.alternateSlug, enTutoHybrid.frontmatter.slug);
 });
 
 test('every bespoke and Markdown tutorial includes bilingual Useful Links with official websites, docs, and GitHub repos', () => {

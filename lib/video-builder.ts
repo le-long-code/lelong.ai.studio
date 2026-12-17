@@ -31,7 +31,7 @@ export interface AudioOverlayTrack {
   clipVolume: number;
   fadeOutSec: number;
   loop: boolean;
-  fileExtension?: 'mp3' | 'wav' | 'm4a' | 'ogg';
+  fileExtension?: 'mp3' | 'wav' | 'm4a' | 'ogg' | 'webm';
 }
 
 export interface VideoProject {

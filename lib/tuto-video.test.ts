@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { buildArchitectureSeedDeck } from './linkedin-slides';
 import {
   buildSeedTutoVideoProject,
+  buildTutoCaptionCues,
+  buildTutoCaptionFilename,
   clampSlideDurationSec,
   clampTransitionDurationSec,
   clampVideoLayerTrims,
@@ -10,7 +12,11 @@ import {
   computeTutoVideoSlotRect,
   createBlankTutoSlide,
   duplicateTutoSlideAt,
+  formatSrtTimestamp,
   formatTutoYouTubeMetadataText,
+  formatVttTimestamp,
+  generateTutoSrt,
+  generateTutoVtt,
   generateTutoYouTubeChapters,
   getEffectiveSlideDurationSec,
   getEffectiveSlideTransitionSec,
@@ -441,4 +447,200 @@ test('importLinkedInDeckToTutoVideo defaults to 16:9 1080p and handles empty sli
   assert.equal(imported.defaultTransition, 'none');
   assert.equal(imported.defaultTransitionDurationSec, 0);
   assert.ok(imported.slides.length > 0);
+});
+
+test('formatSrtTimestamp and formatVttTimestamp format sub-second, rollover, >1h, and clamped timestamps', () => {
+  assert.equal(formatSrtTimestamp(0), '00:00:00,000');
+  assert.equal(formatVttTimestamp(0), '00:00:00.000');
+
+  assert.equal(formatSrtTimestamp(5.9999), '00:00:06,000');
+  assert.equal(formatVttTimestamp(5.9999), '00:00:06.000');
+
+  assert.equal(formatSrtTimestamp(65.432), '00:01:05,432');
+  assert.equal(formatVttTimestamp(65.432), '00:01:05.432');
+
+  assert.equal(formatSrtTimestamp(3661.25), '01:01:01,250');
+  assert.equal(formatVttTimestamp(3661.25), '01:01:01.250');
+
+  assert.equal(formatSrtTimestamp(-3.5), '00:00:00,000');
+  assert.equal(formatVttTimestamp(Number.NaN), '00:00:00.000');
+});
+
+test('buildTutoCaptionCues, generateTutoSrt, and generateTutoVtt align with transitions and match-video trims', () => {
+  const slides: TutoSlideScene[] = [
+    makeSlide({
+      id: 'cap-1',
+      durationSec: 5,
+      transition: 'fade',
+      transitionDurationSec: 0.5,
+      speakerNotes: 'Welcome to TutoVideo Builder.',
+    }),
+    makeSlide({
+      id: 'cap-2',
+      durationSec: 4, // overridden by match-video (9.5 - 3 = 6.5s)
+      transition: 'wipeleft',
+      transitionDurationSec: 0.5,
+      speakerNotes: 'Trimmed demo runs right inside the slide frame.',
+      media: {
+        kind: 'video',
+        blobId: 'v-cap-2',
+        label: 'Demo clip',
+        sourceDurationSec: 12,
+        trimStartSec: 3,
+        trimEndSec: 9.5,
+        syncMode: 'match-video',
+        fit: 'contain',
+        volume: 1,
+        muted: false,
+        loop: false,
+      },
+    }),
+    makeSlide({
+      id: 'cap-3',
+      headline: 'Fallback Slide Headline',
+      body: 'Fallback body text',
+      durationSec: 4,
+      transition: 'none',
+      transitionDurationSec: 0,
+      speakerNotes: '',
+    }),
+  ];
+
+  const project = makeProject({ slides });
+
+  // With transitionsEnabled = true (default):
+  // Slide 0 window: [0, 5 - 0.5] = [0, 4.5]
+  // Slide 1 window: [4.5, 4.5 + (6.5 - 0.5)] = [4.5, 10.5]
+  // Slide 2 window: [10.5, 14.5] (skipped in 'speaker-notes' mode)
+  const cuesWithTransitions = buildTutoCaptionCues(project, { transitionsEnabled: true });
+  assert.equal(cuesWithTransitions.length, 2);
+  assert.deepEqual(
+    cuesWithTransitions.map((c) => ({
+      index: c.index,
+      startSec: c.startSec,
+      endSec: c.endSec,
+      startSrt: c.startTimestampSrt,
+      endSrt: c.endTimestampSrt,
+    })),
+    [
+      { index: 1, startSec: 0, endSec: 4.5, startSrt: '00:00:00,000', endSrt: '00:00:04,500' },
+      { index: 2, startSec: 4.5, endSec: 10.5, startSrt: '00:00:04,500', endSrt: '00:00:10,500' },
+    ]
+  );
+
+  // With transitionsEnabled = false and source = 'notes-or-slide':
+  // Slide 0: [0, 5], Slide 1: [5, 11.5], Slide 2: [11.5, 15.5]
+  const cuesWithFallback = buildTutoCaptionCues(project, {
+    transitionsEnabled: false,
+    source: 'notes-or-slide',
+  });
+  assert.equal(cuesWithFallback.length, 4); // Slide 2 splits 2 paragraphs ('Fallback Slide Headline' + 'Fallback body text')
+  assert.equal(cuesWithFallback[0].endSec, 5);
+  assert.equal(cuesWithFallback[1].startSec, 5);
+  assert.equal(cuesWithFallback[1].endSec, 11.5);
+  assert.equal(cuesWithFallback[2].startSec, 11.5);
+  assert.equal(cuesWithFallback[3].endSec, 15.5);
+
+  const srt = generateTutoSrt(project, { transitionsEnabled: true });
+  assert.match(srt, /^1\n00:00:00,000 --> 00:00:04,500\nWelcome to TutoVideo Builder\./);
+  assert.match(srt, /\n\n2\n00:00:04,500 --> 00:00:10,500\n/);
+
+  const vtt = generateTutoVtt(project, { transitionsEnabled: true });
+  assert.ok(vtt.startsWith('WEBVTT\n\n'));
+  assert.match(vtt, /00:00:00\.000 --> 00:00:04\.500\nWelcome to TutoVideo Builder\./);
+  assert.match(vtt, /00:00:04\.500 --> 00:00:10\.500\n/);
+});
+
+test('caption generator splits long scripts into bounded lines, escapes arrows, and formats empty/filenames cleanly', () => {
+  const longProject = makeProject({
+    title: 'Tutoriel Vidéo : Voix & Sous-titres!',
+    slides: [
+      makeSlide({
+        id: 'long-1',
+        durationSec: 12,
+        transition: 'none',
+        speakerNotes:
+          'First sentence demonstrates arrow --> sanitization cleanly.\r\n\r\n' +
+          'Second paragraph contains enough detailed words to wrap nicely across multiple subtitle cues without exceeding reading limits per screen.',
+      }),
+    ],
+  });
+
+  const cues = buildTutoCaptionCues(longProject, {
+    maxCharsPerLine: 42,
+    maxLinesPerCue: 2,
+  });
+  assert.ok(cues.length >= 3);
+  assert.equal(cues[0].startSec, 0);
+  assert.equal(cues[cues.length - 1].endSec, 12);
+
+  for (let i = 0; i < cues.length; i += 1) {
+    const cue = cues[i];
+    assert.ok(cue.startSec < cue.endSec, 'Cue duration must be strictly positive');
+    if (i > 0) {
+      assert.ok(cue.startSec >= cues[i - 1].endSec, 'Cues must never overlap');
+    }
+    assert.equal(cue.text.includes('-->'), false, 'Embedded --> must be escaped');
+    assert.ok(cue.text.split('\n').length <= 2, 'Cue must not exceed maxLinesPerCue');
+  }
+
+  const emptyProject = makeProject({
+    slides: [makeSlide({ id: 'empty-1', speakerNotes: '   ' })],
+  });
+  assert.equal(generateTutoSrt(emptyProject), '');
+  assert.equal(generateTutoVtt(emptyProject), 'WEBVTT\n');
+
+  assert.equal(
+    buildTutoCaptionFilename(longProject, 'srt', 'fr'),
+    'tutoriel-video-voix-sous-titres.fr.srt'
+  );
+  assert.equal(buildTutoCaptionFilename({ title: '   ' }, 'vtt'), 'tuto-video.vtt');
+});
+
+test('sanitizeTutoVideoProject preserves webm voiceover and background audio extensions while dropping unsupported ones', () => {
+  const sanitized = sanitizeTutoVideoProject(
+    {
+      slides: [
+        {
+          id: 'vo-slide',
+          headline: 'Recorded Voiceover',
+          durationSec: 6,
+          voiceover: {
+            blobId: 'vo-blob-webm',
+            label: 'Mic take 1',
+            durationSec: 4.35,
+            volume: 0.9,
+            fileExtension: 'webm',
+          },
+        },
+        {
+          id: 'vo-slide-bad',
+          headline: 'Unknown audio ext',
+          durationSec: 5,
+          voiceover: {
+            blobId: 'vo-blob-bad',
+            label: 'Bad ext',
+            durationSec: 2,
+            volume: 1,
+            fileExtension: 'flac',
+          },
+        },
+      ],
+      backgroundAudio: {
+        blobId: 'bg-webm',
+        label: 'Ambient loop',
+        durationSec: 20,
+        volume: 0.25,
+        duckedVolume: 0.1,
+        fadeOutSec: 1.5,
+        loop: true,
+        fileExtension: 'webm',
+      },
+    },
+    'en'
+  );
+
+  assert.equal(sanitized.slides[0].voiceover?.fileExtension, 'webm');
+  assert.equal(sanitized.slides[1].voiceover?.fileExtension, undefined);
+  assert.equal(sanitized.backgroundAudio?.fileExtension, 'webm');
 });

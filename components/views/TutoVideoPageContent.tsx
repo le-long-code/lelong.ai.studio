@@ -27,7 +27,9 @@ export default function TutoVideoPageContent({
   const appHref = getTutoVideoHref(locale);
   const alternateHref = getTutoVideoHref(locale === 'fr' ? 'en' : 'fr');
   const tutorialHref = getTutorialHref(
-    'google-ai-studio-best-practices',
+    locale === 'fr'
+      ? 'tutovideo-tutoriels-hybrides'
+      : 'tutovideo-hybrid-tutorials',
     locale
   );
 

@@ -70,7 +70,7 @@ export interface TutoVideoExportPlan {
 }
 
 const VALID_VIDEO_EXTS = new Set<TutoVideoExtension>(['mp4', 'webm', 'mov']);
-const VALID_AUDIO_EXTS = new Set<TutoAudioExtension>(['mp3', 'wav', 'm4a', 'ogg']);
+const VALID_AUDIO_EXTS = new Set<TutoAudioExtension>(['mp3', 'wav', 'm4a', 'ogg', 'webm']);
 
 const round3 = (n: number): number => Math.round(n * 1000) / 1000;
 

@@ -417,8 +417,8 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       description:
         'Combine structured tutorial slides with trimmed screen recordings or 10s AI clips inside any slide, mix per-slide voiceover + ducked background music, and export 16:9 or 9:16 YouTube MP4s via FFmpeg WASM.',
       href: '/ai-studio/tuto-video',
-      tutorialHref: '/tutorials/google-ai-studio-best-practices',
-      tutorialLabel: 'AI Studio Playbook',
+      tutorialHref: '/tutorials/tutovideo-hybrid-tutorials',
+      tutorialLabel: 'Hybrid Tutorials Guide',
       storageBadge: 'IndexedDB · Canvas + FFmpeg WASM',
       accentKey: 'ai-studio-network',
       blueprint: {
@@ -427,8 +427,8 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         capabilities: [
           '16:9 YouTube and 9:16 Shorts projects with 1-click import from LinkedIn Slides decks',
           'Embedded .mp4/.webm/.mov clips inside slide slots or full-bleed background loops with trim & sync modes',
-          'Per-slide voiceover upload, continuous ducked background audio, and gapless Hybrid Slide Player (HUD H)',
-          'Client-side FFmpeg WASM MP4 export with transparent video cutouts, Slide 1 thumbnail PNG, and 00:00 YouTube chapters',
+          'In-browser MediaRecorder mic voiceover (waveform + retake), audio upload, ducked background music, and Hybrid Slide Player (HUD H)',
+          'Client-side FFmpeg WASM MP4 export with transparent video cutouts, Slide 1 PNG thumbnail, 00:00 chapters, and .srt / .vtt captions',
         ],
         architecture:
           'Pure timeline & FFmpeg filtergraph planner in lib/tuto-video.ts & lib/tuto-video-export.ts + shared Canvas cutout renderer + IndexedDB lelong-tuto-video-db.',
@@ -743,8 +743,8 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
       description:
         'Associez des diapositives techniques structurées et des clips vidéo découpés dans n’importe quelle scène, mixez voix off par slide + musique atténuée, et exportez en MP4 YouTube 16:9 ou 9:16 via FFmpeg WASM.',
       href: '/fr/ai-studio/tuto-video',
-      tutorialHref: '/tutoriels/google-ai-studio-best-practices',
-      tutorialLabel: 'Bonnes pratiques AI Studio',
+      tutorialHref: '/tutoriels/tutovideo-tutoriels-hybrides',
+      tutorialLabel: 'Guide Tutoriels Hybrides',
       storageBadge: 'IndexedDB · Canvas + FFmpeg WASM',
       accentKey: 'ai-studio-network',
       blueprint: {
@@ -753,8 +753,8 @@ export const STUDIO_APPS: Record<Locale, StudioAppItem[]> = {
         capabilities: [
           'Projets 16:9 YouTube et 9:16 Shorts avec import en 1 clic depuis LinkedIn Slides',
           'Incrustation de clips .mp4/.webm/.mov dans une slide ou en boucle plein cadre avec découpe et modes de synchro',
-          'Voix off par scène, musique de fond avec atténuation automatique et lecteur hybride fluide (HUD H)',
-          'Export MP4 FFmpeg WASM côté client avec découpe canvas transparente, miniature PNG et chapitres YouTube 00:00',
+          'Enregistrement voix off au micro MediaRecorder (forme d’onde + reprise), import audio, musique atténuée et lecteur hybride (HUD H)',
+          'Export MP4 FFmpeg WASM côté client avec découpe canvas transparente, miniature PNG, chapitres 00:00 et sous-titres .srt / .vtt',
         ],
         architecture:
           'Moteur pur et planificateur FFmpeg dans lib/tuto-video.ts & lib/tuto-video-export.ts + moteur canvas partagé + IndexedDB lelong-tuto-video-db.',

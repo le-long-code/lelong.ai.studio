@@ -273,3 +273,33 @@ test('buildTutoVideoExportPlan handles xfade transitions, mixed transitions, and
   assert.doesNotMatch(noFadePlan.filterComplex, /xfade=/);
   assert.match(noFadePlan.filterComplex, /concat=n=3:v=1:a=1\[vcat\]\[acat\]/);
 });
+
+test('buildTutoVideoExportPlan handles in-browser recorded .webm voiceover tracks cleanly', () => {
+  const project = makeProject({
+    slides: [
+      makeSlide({
+        id: 's-mic',
+        durationSec: 4.5,
+        voiceover: {
+          blobId: 'vo-mic-1',
+          label: 'Mic take 1 (00:04)',
+          durationSec: 4.2,
+          volume: 0.95,
+          fileExtension: 'webm',
+        },
+      }),
+    ],
+  });
+
+  const plan = buildTutoVideoExportPlan(project);
+  assert.equal(plan.voiceoverInputs.length, 1);
+  assert.equal(plan.voiceoverInputs[0].filename, 'vo_0.webm');
+  assert.match(
+    plan.filterComplex,
+    /\[1:a\]atrim=duration=4\.5,asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=0\.950\[voa0\]/
+  );
+  assert.match(
+    plan.filterComplex,
+    /\[asil0\]\[voa0\]amix=inputs=2:duration=first:dropout_transition=0:normalize=0\[a0\]/
+  );
+});

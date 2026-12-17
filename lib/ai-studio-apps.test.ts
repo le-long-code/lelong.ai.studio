@@ -53,6 +53,9 @@ test('AI Studio catalog keeps EN and FR apps aligned in IDs, order, and live rou
   assert.equal(enTuto.status, 'live');
   assert.equal(enTuto.href, '/ai-studio/tuto-video');
   assert.equal(frTuto.href, '/fr/ai-studio/tuto-video');
+  assert.equal(enTuto.tutorialHref, '/tutorials/tutovideo-hybrid-tutorials');
+  assert.equal(frTuto.tutorialHref, '/tutoriels/tutovideo-tutoriels-hybrides');
+  assert.ok(enTuto.tutorialLabel && frTuto.tutorialLabel);
 
   for (const app of [...enApps, ...frApps]) {
     if (app.status === 'live') {

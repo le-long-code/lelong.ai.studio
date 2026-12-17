@@ -24,8 +24,30 @@ export type TutoVideoAspectRatio = AspectRatioPreset;
 export type TutoVideoResolution = ExportResolution;
 export type TutoVideoSyncMode = 'match-video' | 'clip-to-slide' | 'background-loop';
 export type TutoSlideTransitionType = 'none' | 'fade' | 'slideleft' | 'wipeleft';
-export type TutoAudioExtension = 'mp3' | 'wav' | 'm4a' | 'ogg';
+export type TutoAudioExtension = 'mp3' | 'wav' | 'm4a' | 'ogg' | 'webm';
 export type TutoVideoExtension = 'mp4' | 'webm' | 'mov';
+export type TutoCaptionFormat = 'srt' | 'vtt';
+export type TutoCaptionTextSource = 'speaker-notes' | 'notes-or-slide';
+
+export interface TutoCaptionCue {
+  index: number;
+  slideIndex: number;
+  slideId: string;
+  startSec: number;
+  endSec: number;
+  startTimestampSrt: string;
+  endTimestampSrt: string;
+  startTimestampVtt: string;
+  endTimestampVtt: string;
+  text: string;
+}
+
+export interface TutoCaptionOptions {
+  transitionsEnabled?: boolean;
+  source?: TutoCaptionTextSource;
+  maxCharsPerLine?: number;
+  maxLinesPerCue?: number;
+}
 
 export interface TutoSlideImageLayer {
   kind: 'image';
@@ -180,7 +202,7 @@ const VALID_LAYOUTS = new Set<SlideLayoutType>([
   'cta',
 ]);
 const VALID_VIDEO_EXTS = new Set<TutoVideoExtension>(['mp4', 'webm', 'mov']);
-const VALID_AUDIO_EXTS = new Set<TutoAudioExtension>(['mp3', 'wav', 'm4a', 'ogg']);
+const VALID_AUDIO_EXTS = new Set<TutoAudioExtension>(['mp3', 'wav', 'm4a', 'ogg', 'webm']);
 
 const roundSec = (value: number): number => Math.round(value * 1000) / 1000;
 const roundEven = (value: number): number => Math.max(2, Math.round(value / 2) * 2);
@@ -380,6 +402,277 @@ export function formatTutoYouTubeMetadataText(project: TutoVideoProject): string
   ]
     .filter((section): section is string => Boolean(section))
     .join('\n\n');
+}
+
+function formatCaptionTimestamp(seconds: number, decimalSeparator: ',' | '.'): string {
+  const safeMs = Math.max(0, Math.round((Number.isFinite(seconds) ? seconds : 0) * 1000));
+  const ms = safeMs % 1000;
+  const totalSec = Math.floor(safeMs / 1000);
+  const secs = totalSec % 60;
+  const totalMin = Math.floor(totalSec / 60);
+  const mins = totalMin % 60;
+  const hrs = Math.floor(totalSec / 3600);
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const pad3 = (n: number) => String(n).padStart(3, '0');
+  return `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}${decimalSeparator}${pad3(ms)}`;
+}
+
+export function formatSrtTimestamp(seconds: number): string {
+  return formatCaptionTimestamp(seconds, ',');
+}
+
+export function formatVttTimestamp(seconds: number): string {
+  return formatCaptionTimestamp(seconds, '.');
+}
+
+function sanitizeCaptionRawText(raw: string): string {
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/-->/g, '→')
+    .trim();
+}
+
+function wrapCaptionLines(text: string, maxCharsPerLine: number, maxLinesPerCue: number): string[] {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (!normalized) return [];
+  const words = normalized.split(' ');
+  const chunks: string[] = [];
+  const maxBlockChars = Math.max(20, maxCharsPerLine * maxLinesPerCue);
+
+  let currentWords: string[] = [];
+  let currentLen = 0;
+
+  const flushBlock = (blockWords: string[]) => {
+    if (blockWords.length === 0) return;
+    const lines: string[] = [];
+    let line = '';
+    for (const w of blockWords) {
+      if (!line) {
+        line = w;
+      } else if (line.length + 1 + w.length <= maxCharsPerLine || lines.length + 1 >= maxLinesPerCue) {
+        line = `${line} ${w}`;
+      } else {
+        lines.push(line);
+        line = w;
+      }
+    }
+    if (line) lines.push(line);
+    chunks.push(lines.join('\n'));
+  };
+
+  for (const word of words) {
+    const nextLen = currentLen === 0 ? word.length : currentLen + 1 + word.length;
+    if (nextLen > maxBlockChars && currentWords.length > 0) {
+      flushBlock(currentWords);
+      currentWords = [word];
+      currentLen = word.length;
+    } else {
+      currentWords.push(word);
+      currentLen = nextLen;
+    }
+  }
+  flushBlock(currentWords);
+  return chunks;
+}
+
+function splitSlideCaptionSegments(
+  rawText: string,
+  maxCharsPerLine: number,
+  maxLinesPerCue: number
+): string[] {
+  const cleaned = sanitizeCaptionRawText(rawText);
+  if (!cleaned) return [];
+
+  const maxBlockChars = Math.max(20, maxCharsPerLine * maxLinesPerCue);
+  const paragraphs = cleaned
+    .split(/\n\s*\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const segments: string[] = [];
+  for (const para of paragraphs) {
+    const explicitLines = para
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (
+      explicitLines.length <= maxLinesPerCue &&
+      explicitLines.every((l) => l.length <= maxCharsPerLine) &&
+      para.length <= maxBlockChars
+    ) {
+      segments.push(explicitLines.join('\n'));
+      continue;
+    }
+
+    const sentences = para
+      .replace(/\n+/g, ' ')
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    let pendingSentence = '';
+    for (const sentence of sentences) {
+      const candidate = pendingSentence ? `${pendingSentence} ${sentence}` : sentence;
+      if (candidate.length <= maxBlockChars) {
+        pendingSentence = candidate;
+      } else {
+        if (pendingSentence) {
+          segments.push(...wrapCaptionLines(pendingSentence, maxCharsPerLine, maxLinesPerCue));
+        }
+        if (sentence.length <= maxBlockChars) {
+          pendingSentence = sentence;
+        } else {
+          segments.push(...wrapCaptionLines(sentence, maxCharsPerLine, maxLinesPerCue));
+          pendingSentence = '';
+        }
+      }
+    }
+    if (pendingSentence) {
+      segments.push(...wrapCaptionLines(pendingSentence, maxCharsPerLine, maxLinesPerCue));
+    }
+  }
+
+  return segments.filter(Boolean);
+}
+
+function resolveSlideCaptionSourceText(
+  scene: TutoSlideScene,
+  source: TutoCaptionTextSource
+): string {
+  const notes = scene.speakerNotes?.trim() ?? '';
+  if (notes) return notes;
+  if (source !== 'notes-or-slide') return '';
+
+  const parts: string[] = [];
+  const headline = scene.headline.trim();
+  const body = scene.body.trim();
+  if (headline) parts.push(headline);
+  if (body && body !== headline) parts.push(body);
+  if (parts.length === 0 && scene.items.length > 0) {
+    parts.push(scene.items.slice(0, 4).join('. '));
+  }
+  if (parts.length === 0 && scene.codeCaption.trim()) {
+    parts.push(scene.codeCaption.trim());
+  }
+  if (parts.length === 0 && scene.ctaLabel.trim()) {
+    parts.push(scene.ctaLabel.trim());
+  }
+  return parts.join('\n\n');
+}
+
+export function buildTutoCaptionCues(
+  project: TutoVideoProject,
+  options: TutoCaptionOptions = {}
+): TutoCaptionCue[] {
+  if (project.slides.length === 0) return [];
+  const transitionsEnabled = options.transitionsEnabled !== false;
+  const source: TutoCaptionTextSource = options.source ?? 'speaker-notes';
+  const maxCharsPerLine = Math.max(20, Math.min(80, Math.round(options.maxCharsPerLine ?? 42)));
+  const maxLinesPerCue = Math.max(1, Math.min(4, Math.round(options.maxLinesPerCue ?? 2)));
+
+  const cues: TutoCaptionCue[] = [];
+  let cursor = 0;
+
+  for (let slideIndex = 0; slideIndex < project.slides.length; slideIndex += 1) {
+    const scene = project.slides[slideIndex];
+    const startSec = roundSec(cursor);
+    const effDur = getEffectiveSlideDurationSec(scene);
+    const overlap =
+      transitionsEnabled && slideIndex < project.slides.length - 1
+        ? getEffectiveSlideTransitionSec(scene, project.slides[slideIndex + 1])
+        : 0;
+    const stepDur = Math.max(0.2, effDur - overlap);
+    const windowEndSec =
+      slideIndex < project.slides.length - 1
+        ? roundSec(startSec + stepDur)
+        : roundSec(startSec + effDur);
+    cursor += stepDur;
+
+    const rawText = resolveSlideCaptionSourceText(scene, source);
+    if (!rawText) continue;
+
+    const segments = splitSlideCaptionSegments(rawText, maxCharsPerLine, maxLinesPerCue);
+    if (segments.length === 0) continue;
+
+    const totalWindowSec = Math.max(0.2, roundSec(windowEndSec - startSec));
+    const weights = segments.map((seg) => Math.max(1, seg.replace(/\s+/g, ' ').length));
+    const totalWeight = weights.reduce((sum, w) => sum + w, 0);
+
+    let subStart = startSec;
+    for (let j = 0; j < segments.length; j += 1) {
+      const isLastSeg = j === segments.length - 1;
+      const sliceDur = (totalWindowSec * weights[j]) / Math.max(1, totalWeight);
+      const subEnd = isLastSeg
+        ? windowEndSec
+        : roundSec(Math.min(windowEndSec, subStart + Math.max(0.25, sliceDur)));
+      if (Math.round(subEnd * 1000) <= Math.round(subStart * 1000)) {
+        continue;
+      }
+
+      const index = cues.length + 1;
+      cues.push({
+        index,
+        slideIndex,
+        slideId: scene.id,
+        startSec: roundSec(subStart),
+        endSec: roundSec(subEnd),
+        startTimestampSrt: formatSrtTimestamp(subStart),
+        endTimestampSrt: formatSrtTimestamp(subEnd),
+        startTimestampVtt: formatVttTimestamp(subStart),
+        endTimestampVtt: formatVttTimestamp(subEnd),
+        text: segments[j],
+      });
+      subStart = subEnd;
+    }
+  }
+
+  return cues;
+}
+
+export function generateTutoSrt(
+  project: TutoVideoProject,
+  options: TutoCaptionOptions = {}
+): string {
+  const cues = buildTutoCaptionCues(project, options);
+  if (cues.length === 0) return '';
+  return (
+    cues
+      .map(
+        (cue) =>
+          `${cue.index}\n${cue.startTimestampSrt} --> ${cue.endTimestampSrt}\n${cue.text}`
+      )
+      .join('\n\n') + '\n'
+  );
+}
+
+export function generateTutoVtt(
+  project: TutoVideoProject,
+  options: TutoCaptionOptions = {}
+): string {
+  const cues = buildTutoCaptionCues(project, options);
+  if (cues.length === 0) return 'WEBVTT\n';
+  const body = cues
+    .map((cue) => `${cue.startTimestampVtt} --> ${cue.endTimestampVtt}\n${cue.text}`)
+    .join('\n\n');
+  return `WEBVTT\n\n${body}\n`;
+}
+
+export function buildTutoCaptionFilename(
+  project: Pick<TutoVideoProject, 'title'>,
+  format: TutoCaptionFormat,
+  locale?: Locale
+): string {
+  const slug = project.title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48)
+    .replace(/-+$/g, '');
+  const base = slug || 'tuto-video';
+  const suffix = locale ? `.${locale}` : '';
+  return `${base}${suffix}.${format}`;
 }
 
 export function reorderTutoSlides(

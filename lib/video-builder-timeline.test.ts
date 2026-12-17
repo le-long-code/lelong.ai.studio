@@ -118,11 +118,17 @@ test('formatting and audio file helpers handle edge cases cleanly', () => {
 
   assert.equal(isSupportedAudioFile({ name: 'voiceover.mp3', type: 'audio/mpeg' }), true);
   assert.equal(isSupportedAudioFile({ name: 'bed.wav', type: '' }), true);
+  assert.equal(isSupportedAudioFile({ name: 'mic-take.webm', type: 'audio/webm;codecs=opus' }), true);
+  assert.equal(isSupportedAudioFile({ name: 'mic-take.ogg', type: 'audio/ogg;codecs=opus' }), true);
+  assert.equal(isSupportedAudioFile({ name: 'recording', type: 'audio/opus' }), true);
   assert.equal(isSupportedAudioFile({ name: 'notes.txt', type: 'text/plain' }), false);
 
   assert.equal(detectAudioExtension({ name: 'track.wav', type: '' }), 'wav');
   assert.equal(detectAudioExtension({ name: 'voice.m4a', type: 'audio/mp4' }), 'm4a');
   assert.equal(detectAudioExtension({ name: 'loop.ogg', type: '' }), 'ogg');
+  assert.equal(detectAudioExtension({ name: 'mic-take.webm', type: 'audio/webm;codecs=opus' }), 'webm');
+  assert.equal(detectAudioExtension({ name: 'mic-blob', type: 'audio/webm;codecs=opus' }), 'webm');
+  assert.equal(detectAudioExtension({ name: 'mic-blob', type: 'audio/ogg;codecs=opus' }), 'ogg');
   assert.equal(detectAudioExtension({ name: 'bgm.mp3', type: 'audio/mpeg' }), 'mp3');
 
   assert.equal(calculateProjectMediaBytes(makeProject()), 24_000_000);

@@ -10,8 +10,10 @@ import {
   Film,
   Image as ImageIcon,
   Mic,
+  Play,
   Plus,
   QrCode,
+  Square,
   Trash2,
   Upload,
   Volume2,
@@ -73,6 +75,7 @@ interface SlideSceneEditorProps {
   onMoveSlide: (direction: -1 | 1) => void;
   onDeleteSlide: () => void;
   onMediaBlobSaved?: (blobId: string, blob: Blob) => void;
+  voiceoverUrl?: string;
 }
 
 type MediaTabMode = 'none' | 'image' | 'qr' | 'video';
@@ -141,6 +144,20 @@ function probeAudioDuration(file: Blob): Promise<number> {
   });
 }
 
+const RECORD_MIME_CANDIDATES = [
+  'audio/webm;codecs=opus',
+  'audio/webm',
+  'audio/ogg;codecs=opus',
+  'audio/ogg',
+  'audio/mp4',
+] as const;
+
+function pickSupportedAudioRecorderMime(): string | undefined {
+  if (typeof MediaRecorder === 'undefined') return undefined;
+  if (typeof MediaRecorder.isTypeSupported !== 'function') return undefined;
+  return RECORD_MIME_CANDIDATES.find((mime) => MediaRecorder.isTypeSupported(mime));
+}
+
 export default function SlideSceneEditor({
   scene,
   slideIndex,
@@ -153,10 +170,24 @@ export default function SlideSceneEditor({
   onMoveSlide,
   onDeleteSlide,
   onMediaBlobSaved,
+  voiceoverUrl,
 }: SlideSceneEditorProps) {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
   const voInputRef = useRef<HTMLInputElement | null>(null);
+  const voPreviewRef = useRef<HTMLAudioElement | null>(null);
+  const waveformCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const recStreamRef = useRef<MediaStream | null>(null);
+  const recAudioCtxRef = useRef<AudioContext | null>(null);
+  const recRafRef = useRef<number | null>(null);
+  const recTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const recChunksRef = useRef<Blob[]>([]);
+  const recStartMsRef = useRef<number>(0);
+  const discardRecRef = useRef<boolean>(false);
+  const levelBarsRef = useRef<number[]>(new Array(32).fill(0.06));
+  const mountedRef = useRef<boolean>(true);
 
   const currentMediaKind: MediaTabMode = scene.media?.kind ?? 'none';
   const [selectedMediaTab, setSelectedMediaTab] =
@@ -165,6 +196,13 @@ export default function SlideSceneEditor({
   const [imageBusy, setImageBusy] = useState(false);
   const [videoBusy, setVideoBusy] = useState(false);
   const [voBusy, setVoBusy] = useState(false);
+  const [recState, setRecState] = useState<'idle' | 'recording' | 'saving'>('idle');
+  const [recElapsedSec, setRecElapsedSec] = useState(0);
+  const [recLevelPct, setRecLevelPct] = useState(0);
+  const [voPlayingBlobId, setVoPlayingBlobId] = useState<string | null>(null);
+  const voPlaying = Boolean(
+    scene.voiceover?.blobId && voPlayingBlobId === scene.voiceover.blobId
+  );
   const [mediaDragActive, setMediaDragActive] = useState(false);
   const [mediaWarning, setMediaWarning] = useState<string | null>(null);
   const [voError, setVoError] = useState<string | null>(null);
@@ -297,6 +335,302 @@ export default function SlideSceneEditor({
     } finally {
       setVideoBusy(false);
       if (videoInputRef.current) videoInputRef.current.value = '';
+    }
+  }
+
+  const cleanupMicResources = useCallback(() => {
+    if (recRafRef.current !== null) {
+      cancelAnimationFrame(recRafRef.current);
+      recRafRef.current = null;
+    }
+    if (recTimerRef.current !== null) {
+      clearInterval(recTimerRef.current);
+      recTimerRef.current = null;
+    }
+    if (recStreamRef.current) {
+      for (const track of recStreamRef.current.getTracks()) {
+        try {
+          track.stop();
+        } catch {
+          // Ignore track stop errors
+        }
+      }
+      recStreamRef.current = null;
+    }
+    if (recAudioCtxRef.current) {
+      void recAudioCtxRef.current.close().catch(() => {});
+      recAudioCtxRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      discardRecRef.current = true;
+      if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+        try {
+          recorderRef.current.stop();
+        } catch {
+          // Ignore stop on unmount
+        }
+      }
+      cleanupMicResources();
+    };
+  }, [cleanupMicResources]);
+
+  useEffect(() => {
+    const audioEl = voPreviewRef.current;
+    if (!audioEl) return;
+    audioEl.volume = clampVolume(scene.voiceover?.volume ?? 1, 1);
+  }, [scene.voiceover?.volume]);
+
+  useEffect(() => {
+    const audioEl = voPreviewRef.current;
+    return () => {
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+    };
+  }, [scene.voiceover?.blobId]);
+
+  const startWaveformLoop = useCallback((analyser: AnalyserNode) => {
+    const timeData = new Uint8Array(analyser.fftSize);
+    const drawFrame = () => {
+      if (!mountedRef.current || recStreamRef.current === null) return;
+      analyser.getByteTimeDomainData(timeData);
+
+      let sumSquares = 0;
+      for (let i = 0; i < timeData.length; i += 1) {
+        const norm = (timeData[i] - 128) / 128;
+        sumSquares += norm * norm;
+      }
+      const rms = Math.sqrt(sumSquares / Math.max(1, timeData.length));
+      const level = Math.min(1, Math.max(0.05, rms * 3.2));
+      setRecLevelPct(Math.round(level * 100));
+
+      const bars = levelBarsRef.current;
+      bars.shift();
+      bars.push(level);
+
+      const canvas = waveformCanvasRef.current;
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          const count = bars.length;
+          const gap = 3;
+          const barW = Math.max(2, (w - gap * (count - 1)) / count);
+          for (let i = 0; i < count; i += 1) {
+            const amp = bars[i];
+            const barH = Math.max(4, Math.round(amp * (h - 6)));
+            const x = i * (barW + gap);
+            const y = Math.round((h - barH) / 2);
+            ctx.fillStyle = i === count - 1 ? '#ef4444' : '#0284c7';
+            ctx.fillRect(x, y, barW, barH);
+          }
+        }
+      }
+
+      recRafRef.current = requestAnimationFrame(drawFrame);
+    };
+
+    recRafRef.current = requestAnimationFrame(drawFrame);
+  }, []);
+
+  async function handleStartMicRecording() {
+    if (recState !== 'idle' || voBusy) return;
+    setVoError(null);
+
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.mediaDevices?.getUserMedia ||
+      typeof MediaRecorder === 'undefined'
+    ) {
+      setVoError(copy.voiceover.micUnsupportedError);
+      return;
+    }
+
+    if (voPreviewRef.current && !voPreviewRef.current.paused) {
+      voPreviewRef.current.pause();
+      setVoPlayingBlobId(null);
+    }
+
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      setVoError(copy.voiceover.micDeniedError);
+      return;
+    }
+
+    if (!mountedRef.current) {
+      for (const track of stream.getTracks()) track.stop();
+      return;
+    }
+
+    recStreamRef.current = stream;
+    recChunksRef.current = [];
+    discardRecRef.current = false;
+    levelBarsRef.current = new Array(32).fill(0.06);
+
+    const preferredMime = pickSupportedAudioRecorderMime();
+    let recorder: MediaRecorder;
+    try {
+      recorder = preferredMime
+        ? new MediaRecorder(stream, { mimeType: preferredMime })
+        : new MediaRecorder(stream);
+    } catch {
+      cleanupMicResources();
+      setVoError(copy.voiceover.micUnsupportedError);
+      return;
+    }
+
+    recorderRef.current = recorder;
+
+    recorder.ondataavailable = (event) => {
+      if (event.data && event.data.size > 0) {
+        recChunksRef.current.push(event.data);
+      }
+    };
+
+    recorder.onstop = () => {
+      const elapsedSec = Math.max(0.1, (Date.now() - recStartMsRef.current) / 1000);
+      const shouldDiscard = discardRecRef.current || !mountedRef.current;
+      const recordedMime = recorder.mimeType || preferredMime || 'audio/webm';
+      const chunks = [...recChunksRef.current];
+      recChunksRef.current = [];
+      recorderRef.current = null;
+      cleanupMicResources();
+
+      if (shouldDiscard) {
+        if (mountedRef.current) {
+          setRecState('idle');
+          setRecElapsedSec(0);
+          setRecLevelPct(0);
+        }
+        return;
+      }
+
+      const blob = new Blob(chunks, { type: recordedMime });
+      if (blob.size <= 0) {
+        if (mountedRef.current) {
+          setRecState('idle');
+          setRecElapsedSec(0);
+          setRecLevelPct(0);
+          setVoError(copy.voiceover.micEmptyError);
+        }
+        return;
+      }
+
+      setRecState('saving');
+      void (async () => {
+        try {
+          const probedDuration = await probeAudioDuration(blob);
+          const durationSec =
+            probedDuration > 0
+              ? probedDuration
+              : Math.round(elapsedSec * 100) / 100;
+          const fileExt = detectAudioExtension({ type: blob.type }) ?? 'webm';
+          const filename = `scene-${slideIndex + 1}-voiceover.${fileExt}`;
+          const blobId = `tvo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+          await saveTutoMediaBlob(blobId, blob, filename);
+          if (!mountedRef.current) return;
+
+          onMediaBlobSaved?.(blobId, blob);
+          onUpdateScene({
+            voiceover: {
+              blobId,
+              label: filename,
+              durationSec,
+              volume: scene.voiceover?.volume ?? 1,
+              fileExtension: fileExt,
+            },
+          });
+        } catch {
+          if (mountedRef.current) {
+            setVoError(copy.voiceover.unsupportedError);
+          }
+        } finally {
+          if (mountedRef.current) {
+            setRecState('idle');
+            setRecElapsedSec(0);
+            setRecLevelPct(0);
+          }
+        }
+      })();
+    };
+
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (AudioCtx) {
+        const audioCtx = new AudioCtx();
+        recAudioCtxRef.current = audioCtx;
+        const source = audioCtx.createMediaStreamSource(stream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.78;
+        source.connect(analyser);
+        startWaveformLoop(analyser);
+      }
+    } catch {
+      // Analyser visualization is optional if Web Audio is unavailable
+    }
+
+    recStartMsRef.current = Date.now();
+    setRecElapsedSec(0);
+    setRecState('recording');
+    recTimerRef.current = setInterval(() => {
+      if (!mountedRef.current) return;
+      setRecElapsedSec((Date.now() - recStartMsRef.current) / 1000);
+    }, 100);
+
+    try {
+      recorder.start(250);
+    } catch {
+      discardRecRef.current = true;
+      cleanupMicResources();
+      setRecState('idle');
+      setVoError(copy.voiceover.micUnsupportedError);
+    }
+  }
+
+  function handleStopMicRecording(discard = false) {
+    discardRecRef.current = discard;
+    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+      try {
+        recorderRef.current.stop();
+      } catch {
+        cleanupMicResources();
+        setRecState('idle');
+      }
+    } else {
+      cleanupMicResources();
+      setRecState('idle');
+    }
+  }
+
+  function handleTogglePreviewVoiceover() {
+    const audioEl = voPreviewRef.current;
+    const blobId = scene.voiceover?.blobId;
+    if (!audioEl || !voiceoverUrl || !blobId) return;
+    if (voPlaying) {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      setVoPlayingBlobId(null);
+    } else {
+      audioEl.volume = clampVolume(scene.voiceover?.volume ?? 1, 1);
+      audioEl.currentTime = 0;
+      void audioEl
+        .play()
+        .then(() => setVoPlayingBlobId(blobId))
+        .catch(() => setVoPlayingBlobId(null));
     }
   }
 
@@ -1383,7 +1717,7 @@ export default function SlideSceneEditor({
         )}
       </div>
 
-      {/* Per-Slide Voiceover Upload */}
+      {/* Per-Slide Voiceover Recording & Upload */}
       <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
@@ -1398,62 +1732,182 @@ export default function SlideSceneEditor({
           <input
             ref={voInputRef}
             type="file"
-            accept=".mp3,.wav,.m4a,.ogg,audio/mpeg,audio/wav,audio/mp4,audio/ogg"
+            accept=".mp3,.wav,.m4a,.ogg,.webm,audio/mpeg,audio/wav,audio/mp4,audio/ogg,audio/webm"
             className="hidden"
             tabIndex={-1}
             aria-hidden="true"
             onChange={(e) => void handleUploadVoiceover(e.target.files?.[0])}
           />
 
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              disabled={voBusy}
-              onClick={() => voInputRef.current?.click()}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-800 whitespace-nowrap hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
-            >
-              <Mic className="h-3.5 w-3.5" aria-hidden="true" />
-              {voBusy
-                ? copy.voiceover.loadingLabel
-                : scene.voiceover
-                  ? copy.voiceover.replaceBtn
-                  : copy.voiceover.chooseBtn}
-            </button>
-            {scene.voiceover && (
-              <button
-                type="button"
-                onClick={() => onUpdateScene({ voiceover: null })}
-                aria-label={copy.voiceover.removeBtn}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-white text-rose-600 hover:bg-rose-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-rose-400 dark:hover:bg-rose-950/30"
-              >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {recState === 'recording' ? (
+              <>
+                <button
+                  type="button"
+                  data-testid="tuto-vo-stop-btn"
+                  onClick={() => handleStopMicRecording(false)}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-md bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap shrink-0 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600"
+                >
+                  <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+                  {copy.voiceover.stopRecordBtn}
+                </button>
+                <button
+                  type="button"
+                  data-testid="tuto-vo-cancel-btn"
+                  onClick={() => handleStopMicRecording(true)}
+                  className="inline-flex min-h-8 items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 whitespace-nowrap shrink-0 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  {copy.voiceover.cancelRecordBtn}
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  data-testid={scene.voiceover ? 'tuto-vo-retake-btn' : 'tuto-vo-record-btn'}
+                  disabled={voBusy || recState === 'saving'}
+                  onClick={() => void handleStartMicRecording()}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap shrink-0 hover:bg-blue-700 disabled:opacity-50 dark:bg-blue-500 dark:hover:bg-blue-600"
+                >
+                  <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+                  {recState === 'saving'
+                    ? copy.voiceover.savingRecordLabel
+                    : scene.voiceover
+                      ? copy.voiceover.retakeBtn
+                      : copy.voiceover.recordBtn}
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="tuto-vo-upload-btn"
+                  disabled={voBusy || recState !== 'idle'}
+                  onClick={() => voInputRef.current?.click()}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-800 whitespace-nowrap shrink-0 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                >
+                  <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                  {voBusy
+                    ? copy.voiceover.loadingLabel
+                    : scene.voiceover
+                      ? copy.voiceover.replaceBtn
+                      : copy.voiceover.chooseBtn}
+                </button>
+
+                {scene.voiceover && (
+                  <button
+                    type="button"
+                    data-testid="tuto-vo-remove-btn"
+                    disabled={recState !== 'idle'}
+                    onClick={() => {
+                      if (voPreviewRef.current) {
+                        voPreviewRef.current.pause();
+                        setVoPlayingBlobId(null);
+                      }
+                      onUpdateScene({ voiceover: null });
+                    }}
+                    aria-label={copy.voiceover.removeBtn}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-white text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-rose-400 dark:hover:bg-rose-950/30"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </>
             )}
           </div>
         </div>
 
+        {/* Live Microphone Waveform & Elapsed Timer */}
+        {recState === 'recording' && (
+          <div
+            data-testid="tuto-vo-recorder-live"
+            className="mt-3 space-y-2 rounded-lg border border-rose-200 bg-white p-3 dark:border-rose-900/60 dark:bg-zinc-900"
+          >
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-rose-600 dark:text-rose-400">
+                {copy.voiceover.recordingLabel}
+              </span>
+              <div className="flex items-center gap-2.5 font-mono tabular-nums text-zinc-700 dark:text-zinc-300">
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {recLevelPct}%
+                </span>
+                <span data-testid="tuto-vo-timer" className="font-semibold text-zinc-950 dark:text-zinc-50">
+                  {formatTimelineClock(recElapsedSec)}
+                </span>
+              </div>
+            </div>
+            <canvas
+              ref={waveformCanvasRef}
+              data-testid="tuto-vo-waveform"
+              width={320}
+              height={40}
+              aria-hidden="true"
+              className="h-10 w-full rounded bg-zinc-50 dark:bg-zinc-950"
+            />
+          </div>
+        )}
+
         {voError && (
-          <p role="alert" className="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">
+          <p role="alert" data-testid="tuto-vo-error" className="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">
             {voError}
           </p>
         )}
 
         {!scene.voiceover ? (
-          <p className="mt-2.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-            {copy.voiceover.emptyHint}
-          </p>
+          recState === 'idle' && (
+            <p className="mt-2.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+              {copy.voiceover.emptyHint}
+            </p>
+          )
         ) : (
-          <div className="mt-3 space-y-2.5 rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
+          <div
+            data-testid="tuto-vo-attached"
+            className="mt-3 space-y-2.5 rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
+          >
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="truncate font-medium text-zinc-900 dark:text-zinc-100">
-                {scene.voiceover.label}
-              </span>
+              <div className="flex min-w-0 items-center gap-2">
+                {voiceoverUrl && (
+                  <button
+                    type="button"
+                    data-testid="tuto-vo-preview-btn"
+                    onClick={handleTogglePreviewVoiceover}
+                    aria-label={
+                      voPlaying
+                        ? copy.voiceover.previewStopBtn
+                        : copy.voiceover.previewPlayBtn
+                    }
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+                  >
+                    {voPlaying ? (
+                      <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+                    ) : (
+                      <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
+                <span className="truncate font-medium text-zinc-900 dark:text-zinc-100">
+                  {scene.voiceover.label}
+                </span>
+              </div>
+
               {scene.voiceover.durationSec > 0 && (
                 <span className="font-mono tabular-nums text-zinc-500 shrink-0 dark:text-zinc-400">
                   {formatTimelineClock(scene.voiceover.durationSec)}
                 </span>
               )}
             </div>
+
+            {voiceoverUrl && (
+              <audio
+                key={scene.voiceover.blobId}
+                ref={voPreviewRef}
+                src={voiceoverUrl}
+                preload="metadata"
+                onPause={() => setVoPlayingBlobId(null)}
+                onEnded={() => setVoPlayingBlobId(null)}
+                className="hidden"
+              />
+            )}
+
             <div>
               <div className="flex items-center justify-between text-[11px] text-zinc-600 dark:text-zinc-400">
                 <label htmlFor="tuto-vo-volume">{copy.voiceover.volumeLabel}</label>

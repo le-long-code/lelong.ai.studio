@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Captions,
   Check,
   ChevronDown,
   Copy,
@@ -12,7 +13,15 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { getEffectiveSlideDurationSec, type TutoVideoProject } from '@/lib/tuto-video';
+import {
+  buildTutoCaptionCues,
+  buildTutoCaptionFilename,
+  generateTutoSrt,
+  generateTutoVtt,
+  getEffectiveSlideDurationSec,
+  type TutoCaptionFormat,
+  type TutoVideoProject,
+} from '@/lib/tuto-video';
 import type { TutoVideoCopy } from '@/lib/tuto-video-copy';
 import type { TutoVideoExportOptions } from '@/lib/tuto-video-export';
 import {
@@ -45,7 +54,7 @@ interface ExportedArtifactUrls {
   thumbSizeBytes: number;
 }
 
-type CopyFieldKey = 'title' | 'description' | 'chapters' | 'tags' | 'full';
+type CopyFieldKey = 'title' | 'description' | 'chapters' | 'tags' | 'full' | 'srt';
 
 function triggerBlobDownload(url: string, filename: string) {
   const anchor = document.createElement('a');
@@ -83,6 +92,8 @@ export default function ExportYouTubePanel({
   const [exported, setExported] = useState<ExportedArtifactUrls | null>(null);
   const [thumbBusy, setThumbBusy] = useState(false);
   const [copiedField, setCopiedField] = useState<CopyFieldKey | null>(null);
+  const [captionFallbackSlideText, setCaptionFallbackSlideText] = useState(false);
+  const [showCaptionPreview, setShowCaptionPreview] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
   const activeUrlsRef = useRef<{ mp4Url?: string; thumbUrl?: string }>({});
@@ -96,6 +107,33 @@ export default function ExportYouTubePanel({
   }, []);
 
   const youtubeKit = useMemo(() => buildTutoYouTubeMetadataKit(project), [project]);
+
+  const captionCues = useMemo(
+    () =>
+      buildTutoCaptionCues(project, {
+        transitionsEnabled: exportOptions.transitionsEnabled,
+        source: captionFallbackSlideText ? 'notes-or-slide' : 'speaker-notes',
+      }),
+    [project, exportOptions.transitionsEnabled, captionFallbackSlideText]
+  );
+
+  const srtText = useMemo(
+    () =>
+      generateTutoSrt(project, {
+        transitionsEnabled: exportOptions.transitionsEnabled,
+        source: captionFallbackSlideText ? 'notes-or-slide' : 'speaker-notes',
+      }),
+    [project, exportOptions.transitionsEnabled, captionFallbackSlideText]
+  );
+
+  const vttText = useMemo(
+    () =>
+      generateTutoVtt(project, {
+        transitionsEnabled: exportOptions.transitionsEnabled,
+        source: captionFallbackSlideText ? 'notes-or-slide' : 'speaker-notes',
+      }),
+    [project, exportOptions.transitionsEnabled, captionFallbackSlideText]
+  );
 
   const totalDurationSec = useMemo(
     () =>
@@ -205,6 +243,18 @@ export default function ExportYouTubePanel({
         }, 1800);
       })
       .catch(() => {});
+  }
+
+  function handleDownloadCaptions(format: TutoCaptionFormat) {
+    if (captionCues.length === 0) return;
+    const content = format === 'srt' ? srtText : vttText;
+    const mimeType =
+      format === 'srt' ? 'text/plain;charset=utf-8' : 'text/vtt;charset=utf-8';
+    const blob = new Blob([content], { type: mimeType });
+    const filename = buildTutoCaptionFilename(project, format);
+    const url = URL.createObjectURL(blob);
+    triggerBlobDownload(url, filename);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   function renderPhaseLabel(prog: TutoFfmpegExportProgress): string {
@@ -549,6 +599,117 @@ export default function ExportYouTubePanel({
                   </label>
                 </div>
               </div>
+            )}
+          </div>
+
+          {/* Optional Subtitles / Captions (.srt / .vtt) */}
+          <div
+            data-testid="tuto-captions-panel"
+            className="space-y-3 border-t border-zinc-200 pt-3.5 dark:border-zinc-800"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  <Captions className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" aria-hidden="true" />
+                  {copy.exportPanel.captionsHeading}
+                </h3>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {copy.exportPanel.captionsSubtitle}
+                </p>
+              </div>
+              <span
+                data-testid="tuto-captions-cue-count"
+                className="font-mono text-[11px] font-semibold tabular-nums text-zinc-500 whitespace-nowrap shrink-0 dark:text-zinc-400"
+              >
+                {captionCues.length} {copy.exportPanel.captionsCueUnit}
+              </span>
+            </div>
+
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
+              <input
+                type="checkbox"
+                data-testid="tuto-captions-fallback-toggle"
+                checked={captionFallbackSlideText}
+                onChange={(e) => setCaptionFallbackSlideText(e.target.checked)}
+                className="h-4 w-4 rounded border-zinc-300 accent-blue-600 dark:border-zinc-700"
+              />
+              <span>{copy.exportPanel.captionsFallbackToggle}</span>
+            </label>
+
+            {captionCues.length === 0 ? (
+              <p
+                data-testid="tuto-captions-empty"
+                className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400"
+              >
+                {copy.exportPanel.captionsEmptyHint}
+              </p>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    data-testid="tuto-download-srt-btn"
+                    onClick={() => handleDownloadCaptions('srt')}
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-semibold text-zinc-800 whitespace-nowrap shrink-0 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    {copy.exportPanel.downloadSrtBtn}
+                  </button>
+
+                  <button
+                    type="button"
+                    data-testid="tuto-download-vtt-btn"
+                    onClick={() => handleDownloadCaptions('vtt')}
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-semibold text-zinc-800 whitespace-nowrap shrink-0 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    {copy.exportPanel.downloadVttBtn}
+                  </button>
+
+                  <button
+                    type="button"
+                    data-testid="tuto-copy-srt-btn"
+                    onClick={() => handleCopyField('srt', srtText)}
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-semibold text-zinc-800 whitespace-nowrap shrink-0 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  >
+                    {copiedField === 'srt' ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    {copiedField === 'srt'
+                      ? copy.exportPanel.copiedLabel
+                      : copy.exportPanel.copySrtBtn}
+                  </button>
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={showCaptionPreview}
+                    aria-controls="tuto-captions-preview"
+                    onClick={() => setShowCaptionPreview((prev) => !prev)}
+                    className="flex min-h-8 w-full items-center justify-between gap-2 text-[11px] font-semibold text-zinc-600 hover:text-blue-600 dark:text-zinc-400 dark:hover:text-cyan-400"
+                  >
+                    <span>{copy.exportPanel.captionsPreviewLabel}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                        showCaptionPreview ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {showCaptionPreview && (
+                    <pre
+                      id="tuto-captions-preview"
+                      data-testid="tuto-captions-preview"
+                      className="mt-1.5 max-h-40 overflow-y-auto rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 font-mono text-[11px] leading-relaxed text-zinc-700 whitespace-pre-wrap dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                    >
+                      {srtText}
+                    </pre>
+                  )}
+                </div>
+              </>
             )}
           </div>
         </div>

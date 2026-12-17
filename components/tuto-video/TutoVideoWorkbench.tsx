@@ -877,6 +877,11 @@ export default function TutoVideoWorkbench({
               onMoveSlide={(dir) => handleMoveScene(safeSlideIndex, dir)}
               onDeleteSlide={() => handleDeleteScene(safeSlideIndex)}
               onMediaBlobSaved={handleMediaBlobSaved}
+              voiceoverUrl={
+                activeScene.voiceover?.blobId
+                  ? blobUrls[activeScene.voiceover.blobId]
+                  : undefined
+              }
             />
           )}
 
@@ -1229,7 +1234,7 @@ export default function TutoVideoWorkbench({
                   <input
                     ref={bgAudioInputRef}
                     type="file"
-                    accept=".mp3,.wav,.m4a,.ogg,audio/mpeg,audio/wav,audio/mp4,audio/ogg"
+                    accept=".mp3,.wav,.m4a,.ogg,.webm,audio/mpeg,audio/wav,audio/mp4,audio/ogg,audio/webm"
                     className="hidden"
                     tabIndex={-1}
                     aria-hidden="true"

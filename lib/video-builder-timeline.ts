@@ -8,7 +8,7 @@ import {
 } from './video-builder';
 
 export const LARGE_MEDIA_WARNING_BYTES = 250 * 1024 * 1024;
-export const SUPPORTED_AUDIO_EXTENSIONS = ['.mp3', '.wav', '.m4a', '.ogg'] as const;
+export const SUPPORTED_AUDIO_EXTENSIONS = ['.mp3', '.wav', '.m4a', '.ogg', '.webm'] as const;
 export const SUPPORTED_AUDIO_MIME_TYPES = [
   'audio/mpeg',
   'audio/mp3',
@@ -19,6 +19,8 @@ export const SUPPORTED_AUDIO_MIME_TYPES = [
   'audio/x-m4a',
   'audio/aac',
   'audio/ogg',
+  'audio/opus',
+  'audio/webm',
 ] as const;
 
 export interface TimelineClipSpan {
@@ -146,8 +148,14 @@ export function formatStorageBytes(bytes: number): string {
 }
 
 export function isSupportedAudioFile(file: { name?: string; type?: string }): boolean {
-  const mime = (file.type ?? '').trim().toLowerCase();
-  if ((SUPPORTED_AUDIO_MIME_TYPES as readonly string[]).includes(mime)) return true;
+  const rawMime = (file.type ?? '').trim().toLowerCase();
+  const baseMime = rawMime.split(';')[0].trim();
+  if (
+    (SUPPORTED_AUDIO_MIME_TYPES as readonly string[]).includes(rawMime) ||
+    (SUPPORTED_AUDIO_MIME_TYPES as readonly string[]).includes(baseMime)
+  ) {
+    return true;
+  }
   const name = (file.name ?? '').trim().toLowerCase();
   return SUPPORTED_AUDIO_EXTENSIONS.some((ext) => name.endsWith(ext));
 }
@@ -159,12 +167,14 @@ export function detectAudioExtension(
   if (name.endsWith('.wav')) return 'wav';
   if (name.endsWith('.m4a')) return 'm4a';
   if (name.endsWith('.ogg')) return 'ogg';
+  if (name.endsWith('.webm')) return 'webm';
   if (name.endsWith('.mp3')) return 'mp3';
 
   const mime = (file.type ?? '').trim().toLowerCase();
   if (mime.includes('wav')) return 'wav';
   if (mime.includes('mp4') || mime.includes('m4a') || mime.includes('aac')) return 'm4a';
-  if (mime.includes('ogg')) return 'ogg';
+  if (mime.includes('webm')) return 'webm';
+  if (mime.includes('ogg') || mime.includes('opus')) return 'ogg';
   return 'mp3';
 }
 
